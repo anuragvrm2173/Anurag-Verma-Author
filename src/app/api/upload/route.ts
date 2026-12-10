@@ -5,7 +5,8 @@ import crypto from "node:crypto";
 import { isAdminAuthenticated } from "@/lib/auth";
 
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
-const ALLOWED_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+const AUDIO_EXT = new Set([".mp3", ".wav", ".m4a", ".ogg", ".aac"]);
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -16,10 +17,14 @@ export async function GET() {
   }
   const files = fs
     .readdirSync(UPLOAD_DIR)
-    .filter((f) => ALLOWED_EXT.has(path.extname(f).toLowerCase()))
+    .filter((f) => {
+      const ext = path.extname(f).toLowerCase();
+      return IMAGE_EXT.has(ext) || AUDIO_EXT.has(ext);
+    })
     .map((f) => ({
       name: f,
       url: `/uploads/${f}`,
+      kind: AUDIO_EXT.has(path.extname(f).toLowerCase()) ? "audio" : "image",
     }));
   return NextResponse.json(files);
 }
@@ -37,16 +42,26 @@ export async function POST(request: NextRequest) {
     }
 
     const ext = path.extname(file.name).toLowerCase();
-    if (!ALLOWED_EXT.has(ext)) {
+    const isImage = IMAGE_EXT.has(ext);
+    const isAudio = AUDIO_EXT.has(ext);
+    if (!isImage && !isAudio) {
       return NextResponse.json(
-        { error: "Only JPG, PNG, WEBP, and AVIF images are allowed." },
+        {
+          error:
+            "Supported formats: JPG, PNG, WEBP, AVIF images or MP3, WAV, M4A, OGG audio.",
+        },
         { status: 400 }
       );
     }
 
-    if (file.size > 10 * 1024 * 1024) {
+    const maxBytes = isAudio ? 25 * 1024 * 1024 : 10 * 1024 * 1024;
+    if (file.size > maxBytes) {
       return NextResponse.json(
-        { error: "Image must be smaller than 10MB." },
+        {
+          error: isAudio
+            ? "Audio file must be smaller than 25MB."
+            : "Image must be smaller than 10MB.",
+        },
         { status: 400 }
       );
     }
@@ -60,7 +75,7 @@ export async function POST(request: NextRequest) {
       .toLowerCase()
       .replace(/[^a-z0-9-_]/g, "-")
       .slice(0, 40);
-    const filename = `${safeBase || "image"}-${crypto
+    const filename = `${safeBase || (isAudio ? "audio" : "image")}-${crypto
       .randomBytes(4)
       .toString("hex")}${ext}`;
 
@@ -70,10 +85,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       name: filename,
       url: `/uploads/${filename}`,
+      kind: isAudio ? "audio" : "image",
     });
   } catch {
     return NextResponse.json(
-      { error: "Failed to upload image." },
+      { error: "Failed to upload file." },
       { status: 500 }
     );
   }

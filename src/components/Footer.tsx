@@ -64,13 +64,20 @@ export function Footer({ books }: { books: Book[] }) {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Author Intro */}
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-block">
-              <p className="font-literary text-2xl tracking-[0.18em] text-[#F1EBDD] uppercase">
-                {pickText(settings.authorName, locale)}
-              </p>
-              <p className="mt-1 text-[10px] tracking-[0.26em] text-[#D4C5A5] uppercase">
-                {pickText(settings.authorTitle, locale)}
-              </p>
+            <Link href="/" className="inline-flex items-center gap-3">
+              <img
+                src="/images/av-emblem.jpg"
+                alt="Anurag Verma Emblem"
+                className="h-11 w-11 rounded-full border border-[#D4C5A5]/40 object-cover"
+              />
+              <div>
+                <p className="font-literary text-2xl tracking-[0.18em] text-[#F1EBDD] uppercase">
+                  {pickText(settings.authorName, locale)}
+                </p>
+                <p className="mt-1 text-[10px] tracking-[0.26em] text-[#D4C5A5] uppercase">
+                  {pickText(settings.authorTitle, locale)}
+                </p>
+              </div>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-[#F1EBDD]/70">
               <EditableBilingual

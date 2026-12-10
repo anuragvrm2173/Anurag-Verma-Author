@@ -19,6 +19,8 @@ export interface BookEdition {
   sampleExcerpt: string;
   frontCoverUrl: string;
   backCoverUrl: string;
+  spreadCoverUrl?: string;
+  audioUrl?: string;
   amazonUrl: string;
   flipkartUrl: string;
   publisherUrl: string;
@@ -64,6 +66,7 @@ export interface Story {
   featured: boolean;
   views: number;
   coverAccent: string;
+  audioUrl?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -137,7 +140,13 @@ export interface Enquiry {
   id: string;
   name: string;
   email: string;
-  enquiryType: "book" | "collaboration" | "publisher_media" | "reader";
+  enquiryType:
+    | "book"
+    | "signed_copy"
+    | "speaking"
+    | "collaboration"
+    | "publisher_media"
+    | "reader";
   subject: string;
   message: string;
   status: "unread" | "read" | "archived";
@@ -149,5 +158,6 @@ export interface Subscriber {
   email: string;
   name: string;
   preferredLanguage: Locale;
+  bookInterests?: string[];
   createdAt: string;
 }

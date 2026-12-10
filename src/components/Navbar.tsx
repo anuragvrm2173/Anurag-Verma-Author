@@ -35,15 +35,22 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex flex-col leading-none"
+          className="group flex items-center gap-3 leading-none"
           onClick={() => setOpen(false)}
         >
-          <span className="font-literary text-xl tracking-[0.18em] text-[#F1EBDD] uppercase transition-colors group-hover:text-[#D4C5A5] sm:text-2xl">
-            {pickText(settings.authorName, locale)}
-          </span>
-          <span className="mt-1 text-[9px] tracking-[0.28em] text-[#D4C5A5]/80 uppercase">
-            {pickText(settings.authorTitle, locale)}
-          </span>
+          <img
+            src="/images/av-emblem.jpg"
+            alt="Anurag Verma Emblem"
+            className="h-10 w-10 rounded-full border border-[#D4C5A5]/40 object-cover shadow-sm"
+          />
+          <div className="flex flex-col">
+            <span className="font-literary text-xl tracking-[0.18em] text-[#F1EBDD] uppercase transition-colors group-hover:text-[#D4C5A5] sm:text-2xl">
+              {pickText(settings.authorName, locale)}
+            </span>
+            <span className="mt-1 text-[9px] tracking-[0.28em] text-[#D4C5A5]/80 uppercase">
+              {pickText(settings.authorTitle, locale)}
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Nav */}

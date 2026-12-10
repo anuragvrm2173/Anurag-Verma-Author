@@ -104,6 +104,7 @@ function initializeSchema(db: DatabaseSync) {
       email TEXT UNIQUE NOT NULL,
       name TEXT NOT NULL DEFAULT '',
       preferred_language TEXT NOT NULL DEFAULT 'en',
+      book_interests TEXT NOT NULL DEFAULT '[]',
       created_at TEXT NOT NULL
     );
 
@@ -112,6 +113,16 @@ function initializeSchema(db: DatabaseSync) {
       count INTEGER NOT NULL DEFAULT 0
     );
   `);
+
+  // Safe migration for existing databases missing book_interests
+  const subCols = db
+    .prepare("PRAGMA table_info(subscribers)")
+    .all() as { name: string }[];
+  if (!subCols.some((c) => c.name === "book_interests")) {
+    db.exec(
+      "ALTER TABLE subscribers ADD COLUMN book_interests TEXT NOT NULL DEFAULT '[]';"
+    );
+  }
 
   const now = new Date().toISOString();
 
@@ -465,25 +476,52 @@ export function updateEnquiryStatus(
 export function addSubscriber(
   email: string,
   name = "",
-  preferredLanguage: Locale = "en"
+  preferredLanguage: Locale = "en",
+  bookInterest = ""
 ): Subscriber {
   const db = getDb();
+  const normalized = email.toLowerCase().trim();
+  const existing = db
+    .prepare("SELECT book_interests FROM subscribers WHERE email = ?")
+    .get(normalized) as { book_interests?: string } | undefined;
+
+  let interests: string[] = [];
+  if (existing?.book_interests) {
+    try {
+      interests = JSON.parse(existing.book_interests) as string[];
+    } catch {
+      interests = [];
+    }
+  }
+  if (bookInterest && !interests.includes(bookInterest)) {
+    interests.push(bookInterest);
+  }
+
   const id = `sub-${crypto.randomUUID().slice(0, 8)}`;
   const now = new Date().toISOString();
   db.prepare(
-    `INSERT INTO subscribers (id, email, name, preferred_language, created_at)
-     VALUES (?, ?, ?, ?, ?)
+    `INSERT INTO subscribers (id, email, name, preferred_language, book_interests, created_at)
+     VALUES (?, ?, ?, ?, ?, ?)
      ON CONFLICT(email) DO UPDATE SET
        name = CASE WHEN excluded.name != '' THEN excluded.name ELSE subscribers.name END,
-       preferred_language = excluded.preferred_language`
-  ).run(id, email.toLowerCase().trim(), name.trim(), preferredLanguage, now);
+       preferred_language = excluded.preferred_language,
+       book_interests = excluded.book_interests`
+  ).run(
+    id,
+    normalized,
+    name.trim(),
+    preferredLanguage,
+    JSON.stringify(interests),
+    now
+  );
   const row = db
     .prepare("SELECT * FROM subscribers WHERE email = ?")
-    .get(email.toLowerCase().trim()) as {
+    .get(normalized) as {
     id: string;
     email: string;
     name: string;
     preferred_language: Locale;
+    book_interests: string;
     created_at: string;
   };
   return {
@@ -491,6 +529,7 @@ export function addSubscriber(
     email: row.email,
     name: row.name,
     preferredLanguage: row.preferred_language,
+    bookInterests: JSON.parse(row.book_interests || "[]") as string[],
     createdAt: row.created_at,
   };
 }
@@ -504,6 +543,7 @@ export function getSubscribers(): Subscriber[] {
     email: string;
     name: string;
     preferred_language: Locale;
+    book_interests?: string;
     created_at: string;
   }[];
   return rows.map((r) => ({
@@ -511,6 +551,7 @@ export function getSubscribers(): Subscriber[] {
     email: r.email,
     name: r.name,
     preferredLanguage: r.preferred_language,
+    bookInterests: JSON.parse(r.book_interests || "[]") as string[],
     createdAt: r.created_at,
   }));
 }

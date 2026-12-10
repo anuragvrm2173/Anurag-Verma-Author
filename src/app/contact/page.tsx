@@ -7,10 +7,21 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact the Author",
   description:
-    "Contact Anurag Verma for book enquiries, interviews, collaborations, and publisher or media requests.",
+    "Contact Anurag Verma for book enquiries, signed copies, literary talks, interviews, collaborations, and publisher or media requests.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string; book?: string }>;
+}) {
   const settings = getSiteSettings();
-  return <ContactClient settings={settings} />;
+  const sp = await searchParams;
+  return (
+    <ContactClient
+      settings={settings}
+      initialType={sp.type}
+      initialBook={sp.book}
+    />
+  );
 }

@@ -48,19 +48,42 @@ function YoutubeIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 
 export function ContactClient({
   settings: initialSettings,
+  initialType,
+  initialBook,
 }: {
   settings: SiteSettings;
+  initialType?: string;
+  initialBook?: string;
 }) {
   const { locale } = useLocale();
   const { settings, saveSettings, editMode } = useAdminEdit();
   const activeSettings = settings || initialSettings;
   const t = UI_COPY[locale].contact;
 
+  const validTypes = new Set<Enquiry["enquiryType"]>([
+    "book",
+    "signed_copy",
+    "speaking",
+    "collaboration",
+    "publisher_media",
+    "reader",
+  ]);
+  const defaultType: Enquiry["enquiryType"] =
+    initialType && validTypes.has(initialType as Enquiry["enquiryType"])
+      ? (initialType as Enquiry["enquiryType"])
+      : "book";
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [enquiryType, setEnquiryType] =
-    useState<Enquiry["enquiryType"]>("book");
-  const [subject, setSubject] = useState("");
+    useState<Enquiry["enquiryType"]>(defaultType);
+  const [subject, setSubject] = useState(
+    initialBook
+      ? defaultType === "signed_copy"
+        ? `Signed Copy Request: ${initialBook}`
+        : initialBook
+      : ""
+  );
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "done" | "error"
@@ -187,6 +210,12 @@ export function ContactClient({
                         className="w-full rounded-lg border border-[#D4C5A5]/25 bg-[#151515] px-4 py-3 text-sm text-[#F1EBDD] focus:border-[#D4C5A5] focus:outline-none"
                       >
                         <option value="book">{t.enquiryTypes.book}</option>
+                        <option value="signed_copy">
+                          {t.enquiryTypes.signed_copy}
+                        </option>
+                        <option value="speaking">
+                          {t.enquiryTypes.speaking}
+                        </option>
                         <option value="collaboration">
                           {t.enquiryTypes.collaboration}
                         </option>

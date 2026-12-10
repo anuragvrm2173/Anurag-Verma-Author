@@ -6,6 +6,8 @@ import {
   BookOpen,
   Building2,
   ExternalLink,
+  Feather,
+  Maximize2,
   Quote,
   ShoppingBag,
   X,
@@ -14,6 +16,8 @@ import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
 import { BookCoverCard } from "./BookCoverCard";
 import { NewsletterForm } from "./NewsletterForm";
+import { AudioReadingPlayer } from "./AudioReadingPlayer";
+import { QuoteCardButton } from "./QuoteCardModal";
 import { EditableBilingual, EditableText } from "./inline/EditableText";
 import { BookInlineEditorButton } from "./inline/BookInlineModal";
 import { pickText, UI_COPY } from "@/lib/i18n";
@@ -39,6 +43,7 @@ export function BookDetailClient({
     locale === "hi" && initialBook.editions.hi.enabled ? "hi" : "en"
   );
   const [excerptOpen, setExcerptOpen] = useState(false);
+  const [spreadOpen, setSpreadOpen] = useState(false);
 
   if (initialBook !== prevBook) {
     setPrevBook(initialBook);
@@ -85,7 +90,7 @@ export function BookDetailClient({
         </div>
 
         <div className="mt-10 grid items-start gap-12 lg:grid-cols-12">
-          <div className="flex flex-col items-center lg:sticky lg:top-28 lg:col-span-5">
+          <div className="flex flex-col items-center gap-3 lg:sticky lg:top-28 lg:col-span-5">
             <BookCoverCard
               edition={edition}
               authorName={pickText(activeSettings.authorName, locale)}
@@ -94,6 +99,16 @@ export function BookDetailClient({
               locale={locale}
               size="lg"
             />
+            {edition.spreadCoverUrl && (
+              <button
+                type="button"
+                onClick={() => setSpreadOpen(true)}
+                className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#D4C5A5]/85 uppercase hover:text-[#D4C5A5] hover:underline"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                <span>{t.book.viewFullSpread}</span>
+              </button>
+            )}
           </div>
 
           <div className="space-y-8 lg:col-span-7">
@@ -292,25 +307,67 @@ export function BookDetailClient({
                     <span>{t.book.previewExcerpt}</span>
                   </button>
                 )}
+                <Link
+                  href={`/contact?type=signed_copy&book=${encodeURIComponent(
+                    edition.title
+                  )}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/35 px-5 py-3.5 text-xs tracking-[0.14em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5]/10"
+                >
+                  <Feather className="h-3.5 w-3.5" />
+                  <span>{t.book.requestSignedCopy}</span>
+                </Link>
+                <QuoteCardButton
+                  defaultQuote={
+                    edition.authorNote ||
+                    edition.sampleExcerpt ||
+                    edition.description
+                  }
+                  sourceTitle={edition.title}
+                  authorName={pickText(activeSettings.authorName, locale)}
+                  buttonLabel={t.book.createQuoteCard}
+                />
               </div>
             ) : (
               <div className="space-y-4 rounded-2xl border border-[#D4C5A5]/25 bg-[#292725]/45 p-6">
                 <p className="text-sm leading-relaxed text-[#D4C5A5]">
                   {t.book.comingSoonNote}
                 </p>
-                {edition.sampleExcerpt && (
-                  <button
-                    type="button"
-                    onClick={() => setExcerptOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/40 px-5 py-2.5 text-xs tracking-[0.16em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5] hover:text-[#151515]"
-                  >
-                    <BookOpen className="h-3.5 w-3.5" />
-                    <span>{t.book.previewExcerpt}</span>
-                  </button>
-                )}
-                <NewsletterForm compact />
+                <div className="flex flex-wrap gap-3">
+                  {edition.sampleExcerpt && (
+                    <button
+                      type="button"
+                      onClick={() => setExcerptOpen(true)}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/40 px-5 py-2.5 text-xs tracking-[0.16em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5] hover:text-[#151515]"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      <span>{t.book.previewExcerpt}</span>
+                    </button>
+                  )}
+                  <QuoteCardButton
+                    defaultQuote={
+                      edition.authorNote ||
+                      edition.sampleExcerpt ||
+                      edition.description
+                    }
+                    sourceTitle={edition.title}
+                    authorName={pickText(activeSettings.authorName, locale)}
+                    buttonLabel={t.book.createQuoteCard}
+                    compact
+                  />
+                </div>
+                <NewsletterForm
+                  compact
+                  bookInterest={book.slug}
+                  buttonLabel={t.book.notifyRelease}
+                />
               </div>
             )}
+
+            <AudioReadingPlayer
+              audioUrl={edition.audioUrl}
+              title={edition.title}
+              onSaveAudio={(nextUrl) => updateEditionField("audioUrl", nextUrl)}
+            />
 
             {edition.authorNote && (
               <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#191817] p-7">
@@ -391,6 +448,38 @@ export function BookDetailClient({
                 <p key={i}>{para}</p>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {spreadOpen && edition.spreadCoverUrl && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setSpreadOpen(false)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-[#D4C5A5]/30 bg-[#151515] p-4 sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <p className="text-xs tracking-[0.2em] text-[#D4C5A5] uppercase">
+                {edition.title} — {t.book.viewFullSpread}
+              </p>
+              <button
+                type="button"
+                onClick={() => setSpreadOpen(false)}
+                className="rounded-full border border-[#D4C5A5]/25 p-1.5 text-[#F1EBDD]/80 hover:text-[#D4C5A5]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              src={edition.spreadCoverUrl}
+              alt={`${edition.title} Full Cover Spread`}
+              className="max-h-[78vh] w-full rounded-lg object-contain"
+            />
           </div>
         </div>
       )}

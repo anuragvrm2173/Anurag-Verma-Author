@@ -16,6 +16,7 @@ export async function POST(request: NextRequest) {
       email?: string;
       name?: string;
       preferredLanguage?: Locale;
+      bookInterest?: string;
     };
     const email = body.email?.trim() || "";
     if (!email || !email.includes("@")) {
@@ -27,7 +28,8 @@ export async function POST(request: NextRequest) {
     const sub = addSubscriber(
       email,
       body.name || "",
-      body.preferredLanguage === "hi" ? "hi" : "en"
+      body.preferredLanguage === "hi" ? "hi" : "en",
+      body.bookInterest?.trim() || ""
     );
     return NextResponse.json(sub, { status: 201 });
   } catch {

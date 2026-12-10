@@ -1876,7 +1876,7 @@ export function AdminDashboardClient({
                     {subscribers.map((sub) => (
                       <li
                         key={sub.id}
-                        className="flex items-center justify-between py-3"
+                        className="flex items-center justify-between gap-2 py-3"
                       >
                         <div>
                           <p className="font-medium text-[#F1EBDD]">
@@ -1884,6 +1884,18 @@ export function AdminDashboardClient({
                           </p>
                           {sub.name && (
                             <p className="text-[#F1EBDD]/60">{sub.name}</p>
+                          )}
+                          {sub.bookInterests && sub.bookInterests.length > 0 && (
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {sub.bookInterests.map((slug) => (
+                                <span
+                                  key={slug}
+                                  className="rounded border border-[#D4C5A5]/30 px-1.5 py-0.5 text-[10px] text-[#D4C5A5]"
+                                >
+                                  Waitlist: {slug}
+                                </span>
+                              ))}
+                            </div>
                           )}
                         </div>
                         <span className="rounded bg-[#151515] px-2 py-0.5 uppercase text-[#D4C5A5]">

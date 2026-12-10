@@ -16,6 +16,8 @@ import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
 import { EditableText } from "./inline/EditableText";
 import { StoryInlineEditorButton } from "./inline/StoryInlineModal";
+import { AudioReadingPlayer } from "./AudioReadingPlayer";
+import { QuoteCardButton } from "./QuoteCardModal";
 import { STORY_CATEGORIES, UI_COPY } from "@/lib/i18n";
 import type { Story } from "@/lib/types";
 
@@ -203,6 +205,17 @@ export function StoryReaderClient({
           </div>
         </header>
 
+        <div className="mt-8">
+          <AudioReadingPlayer
+            audioUrl={story.audioUrl}
+            title={story.title}
+            onSaveAudio={async (nextUrl) => {
+              const saved = await saveStory({ ...story, audioUrl: nextUrl });
+              if (saved) setStory(saved);
+            }}
+          />
+        </div>
+
         <div
           className={`mt-10 space-y-6 font-literary whitespace-pre-line ${sizeClass}`}
         >
@@ -236,6 +249,14 @@ export function StoryReaderClient({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <QuoteCardButton
+              defaultQuote={story.excerpt || story.content.slice(0, 220)}
+              sourceTitle={story.title}
+              authorName={
+                story.language === "hi" ? "अनुराग वर्मा" : "Anurag Verma"
+              }
+              compact
+            />
             <button
               type="button"
               onClick={handleWhatsApp}

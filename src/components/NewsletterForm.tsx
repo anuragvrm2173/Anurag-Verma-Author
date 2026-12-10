@@ -5,7 +5,15 @@ import { CheckCircle2, Send } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { UI_COPY } from "@/lib/i18n";
 
-export function NewsletterForm({ compact = false }: { compact?: boolean }) {
+export function NewsletterForm({
+  compact = false,
+  bookInterest = "",
+  buttonLabel,
+}: {
+  compact?: boolean;
+  bookInterest?: string;
+  buttonLabel?: string;
+}) {
   const { locale } = useLocale();
   const t = UI_COPY[locale].newsletter;
   const [name, setName] = useState("");
@@ -29,6 +37,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           name,
           email,
           preferredLanguage: locale,
+          bookInterest,
         }),
       });
       if (!res.ok) {
@@ -48,7 +57,13 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     return (
       <div className="flex items-center gap-3 rounded-xl border border-[#D4C5A5]/35 bg-[#292725]/70 px-5 py-4 text-sm text-[#D4C5A5]">
         <CheckCircle2 className="h-5 w-5 shrink-0" />
-        <span>{t.subscribedMsg}</span>
+        <span>
+          {bookInterest
+            ? locale === "hi"
+              ? "आपको इस पुस्तक के विमोचन की प्रतीक्षा सूची में जोड़ लिया गया है।"
+              : "You're on the release waitlist — we'll notify you on launch."
+            : t.subscribedMsg}
+        </span>
       </div>
     );
   }
@@ -83,7 +98,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D4C5A5] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#151515] uppercase transition hover:bg-[#e6d8ba] disabled:opacity-60"
         >
           <Send className="h-3.5 w-3.5" />
-          <span>{t.subscribeBtn}</span>
+          <span>{buttonLabel || t.subscribeBtn}</span>
         </button>
       </div>
       {status === "error" && (

@@ -1005,9 +1005,12 @@ export function HomeClient({
                     multiline
                   />
                 </p>
-                <div className="mt-6 grid grid-cols-1 gap-2.5 text-xs text-[#F1EBDD]/80 sm:grid-cols-3">
+                <div className="mt-6 grid grid-cols-1 gap-2.5 text-xs text-[#F1EBDD]/80 sm:grid-cols-2">
                   <div className="rounded-lg border border-[#D4C5A5]/15 bg-[#151515]/70 px-3.5 py-2.5">
-                    {t.contact.enquiryTypes.book}
+                    {t.contact.enquiryTypes.signed_copy}
+                  </div>
+                  <div className="rounded-lg border border-[#D4C5A5]/15 bg-[#151515]/70 px-3.5 py-2.5">
+                    {t.contact.enquiryTypes.speaking}
                   </div>
                   <div className="rounded-lg border border-[#D4C5A5]/15 bg-[#151515]/70 px-3.5 py-2.5">
                     {t.contact.enquiryTypes.collaboration}

@@ -32,9 +32,11 @@ export function BookCoverCard({
       ? "w-[200px] h-[300px]"
       : "w-[235px] h-[352px] sm:w-[265px] sm:h-[398px]";
 
-  // Detect whether the cover image is a custom uploaded photo vs our generated art plates
+  // Detect whether the cover image is a designed cover with baked typography
   const hasCustomFront = Boolean(
-    edition.frontCoverUrl && edition.frontCoverUrl.startsWith("/uploads/")
+    edition.frontCoverUrl &&
+      (edition.frontCoverUrl.startsWith("/uploads/") ||
+        edition.frontCoverUrl.startsWith("/images/covers/"))
   );
   const hasCustomBack = Boolean(edition.backCoverUrl);
 
