@@ -181,7 +181,7 @@ export function AboutClient({
                         }}
                       />
                     </h2>
-                    <p className="mt-3 text-sm leading-[1.9] text-[#F1EBDD]/80 sm:text-base">
+                    <p className="mt-3 whitespace-pre-line text-sm leading-[1.9] text-[#F1EBDD]/80 sm:text-base">
                       <EditableBilingual
                         value={section.content}
                         label={`Bio Section ${idx + 1} Content`}
@@ -212,6 +212,131 @@ export function AboutClient({
                 </button>
               )}
             </div>
+
+            {/* Literary Interests */}
+            {(activeSettings.literaryInterests?.length > 0 || editMode) && (
+              <Reveal delay={120}>
+                <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#191817] p-7 sm:p-8">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="text-xs tracking-[0.24em] text-[#D4C5A5] uppercase">
+                      {locale === "hi" ? "साहित्यिक रुचियाँ" : "Literary Interests"}
+                    </p>
+                    {editMode && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await saveSettings({
+                            ...activeSettings,
+                            literaryInterests: [
+                              ...(activeSettings.literaryInterests || []),
+                              { en: "New Literary Interest", hi: "नई साहित्यिक रुचि" },
+                            ],
+                          });
+                        }}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#D4C5A5]/40 px-3 py-1 text-[10px] text-[#D4C5A5] uppercase hover:bg-[#D4C5A5] hover:text-[#151515]"
+                      >
+                        <Plus className="h-3 w-3" />
+                        <span>Add Interest</span>
+                      </button>
+                    )}
+                  </div>
+                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    {(activeSettings.literaryInterests || []).map(
+                      (interest, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/45 px-4 py-3 text-sm text-[#F1EBDD]/90"
+                        >
+                          <EditableBilingual
+                            value={interest}
+                            label={`Literary Interest ${idx + 1}`}
+                            onSave={async (next) => {
+                              const updated = (
+                                activeSettings.literaryInterests || []
+                              ).map((item, i) => (i === idx ? next : item));
+                              await saveSettings({
+                                ...activeSettings,
+                                literaryInterests: updated,
+                              });
+                            }}
+                          />
+                          {editMode && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                const updated = (
+                                  activeSettings.literaryInterests || []
+                                ).filter((_, i) => i !== idx);
+                                await saveSettings({
+                                  ...activeSettings,
+                                  literaryInterests: updated,
+                                });
+                              }}
+                              className="text-rose-300 hover:text-rose-200"
+                              title="Remove interest"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            )}
+
+            {/* Author Profile Basic Details */}
+            {activeSettings.authorFacts?.length > 0 && (
+              <Reveal delay={160}>
+                <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#292725]/30 p-7 sm:p-8">
+                  <p className="text-xs tracking-[0.24em] text-[#D4C5A5] uppercase">
+                    {locale === "hi" ? "लेखक प्रोफ़ाइल विवरण" : "Author Profile"}
+                  </p>
+                  <dl className="mt-5 divide-y divide-[#D4C5A5]/12 text-sm">
+                    {activeSettings.authorFacts.map((fact) => (
+                      <div
+                        key={fact.id}
+                        className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center"
+                      >
+                        <dt className="text-xs tracking-wider text-[#D4C5A5]/80 uppercase">
+                          <EditableBilingual
+                            value={fact.label}
+                            label="Fact Label"
+                            onSave={async (next) => {
+                              const updated = activeSettings.authorFacts.map(
+                                (f) =>
+                                  f.id === fact.id ? { ...f, label: next } : f
+                              );
+                              await saveSettings({
+                                ...activeSettings,
+                                authorFacts: updated,
+                              });
+                            }}
+                          />
+                        </dt>
+                        <dd className="text-[#F1EBDD]">
+                          <EditableBilingual
+                            value={fact.value}
+                            label={`Profile: ${fact.label.en}`}
+                            onSave={async (next) => {
+                              const updated = activeSettings.authorFacts.map(
+                                (f) =>
+                                  f.id === fact.id ? { ...f, value: next } : f
+                              );
+                              await saveSettings({
+                                ...activeSettings,
+                                authorFacts: updated,
+                              });
+                            }}
+                          />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </Reveal>
+            )}
 
             <div className="flex flex-wrap gap-4 pt-4">
               <Link

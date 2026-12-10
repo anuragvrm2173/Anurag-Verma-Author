@@ -96,6 +96,12 @@ export interface BioSection {
   content: BilingualText;
 }
 
+export interface AuthorFact {
+  id: string;
+  label: BilingualText;
+  value: BilingualText;
+}
+
 export interface SiteSettings {
   authorName: BilingualText;
   authorTitle: BilingualText;
@@ -107,6 +113,8 @@ export interface SiteSettings {
   authorPhotoCaption: BilingualText;
   shortBio: BilingualText;
   bioSections: BioSection[];
+  literaryInterests: BilingualText[];
+  authorFacts: AuthorFact[];
   publisherName: BilingualText;
   publisherTagline: BilingualText;
   publisherDescription: BilingualText;

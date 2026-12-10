@@ -28,75 +28,129 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     hi: "प्रेम, विरह, जीवन और उनके बीच छिपी अनकही कहानियों को शब्दों में पिरोते हुए।",
   },
   heroQuote: {
-    en: "Some stories are written to be read. Others are written because they cannot remain untold.",
-    hi: "कुछ कहानियाँ पढ़े जाने के लिए लिखी जाती हैं। कुछ इसलिए लिखी जाती हैं क्योंकि वे अनकही नहीं रह सकतीं।",
+    en: "Some stories never really end. They simply find new ways to be remembered.",
+    hi: "कुछ कहानियाँ कभी सचमुच समाप्त नहीं होतीं। वे बस याद रखे जाने के नए रास्ते खोज लेती हैं।",
   },
   authorPhotoUrl: "/images/author-studio.jpg",
   authorPhotoCaption: {
-    en: "Editorial Studio Preview — Replace with your portrait anytime in the Author Dashboard",
-    hi: "स्टूडियो पूर्वावलोकन — लेखक डैशबोर्ड से अपनी वास्तविक तस्वीर कभी भी जोड़ें",
+    en: "Editorial Studio Preview — Replace with your portrait anytime in Visual Edit Mode",
+    hi: "स्टूडियो पूर्वावलोकन — लाइव एडिट मोड से अपनी वास्तविक तस्वीर कभी भी जोड़ें",
   },
   shortBio: {
-    en: "Anurag Verma writes at the quiet intersection of memory, longing, and human resilience. His prose lingers on the unspoken—the letters never posted, the goodbyes left unfinished, and the quiet wisdom that emerges after heartbreak. Writing in both English and Hindi, he crafts intimate literary works for readers who still believe in the staying power of honest words.",
-    hi: "अनुराग वर्मा स्मृति, संवेदना और मानवीय धैर्य के शांत संगम पर लिखते हैं। उनकी रचनाएँ उन अनकहे पलों को छूती हैं—वे पत्र जो कभी भेजे नहीं गए, वे विदाइयाँ जो अधूरी रह गईं, और टूटने के बाद उपजने वाली शांत समझ। अंग्रेज़ी और हिंदी दोनों भाषाओं में लिखते हुए, वे उन पाठकों के लिए आत्मीय साहित्य रचते हैं जो सच्चे शब्दों की शक्ति में विश्वास रखते हैं।",
+    en: "Anurag Verma is an Indian author and storyteller whose writing explores the complexities of love, loss, relationships, memories and the experiences that shape human life. Through emotionally driven narratives and reflective storytelling, he seeks to give words to feelings that often remain unspoken. For Anurag, writing is more than a creative expression; it is a way of preserving memories, understanding emotions and sharing stories that readers may find a part of themselves in.",
+    hi: "अनुराग वर्मा एक भारतीय लेखक और कथाकार हैं, जिनका लेखन प्रेम, विरह, रिश्तों, स्मृतियों और मानव जीवन को आकार देने वाले अनुभवों की गहराइयों को टटोलता है। संवेदनशील कथाओं और चिंतनशील शैली के माध्यम से वे उन भावनाओं को शब्द देते हैं जो अक्सर अनकही रह जाती हैं। अनुराग के लिए लेखन केवल रचनात्मक अभिव्यक्ति नहीं, बल्कि स्मृतियों को सहेजने और पाठकों से आत्मीय जुड़ाव बनाने का माध्यम है।",
   },
   bioSections: [
     {
       id: "bio-1",
-      key: "the_author",
-      title: { en: "The Author", hi: "लेखक परिचय" },
+      key: "about_the_author",
+      title: { en: "About the Author", hi: "लेखक परिचय" },
       content: {
-        en: "Anurag Verma is a contemporary Indian author and bilingual storyteller whose work explores love, loss, memory, and the quiet architecture of human relationships. Rather than chasing fleeting noise, his writing moves at the unhurried pace of reflection—inviting readers into rooms where silence speaks as loudly as dialogue.",
-        hi: "अनुराग वर्मा एक समकालीन भारतीय लेखक और द्विभाषी कथाकार हैं, जिनकी रचनाएँ प्रेम, विरह, स्मृति और मानवीय रिश्तों की कोमल बुनावट को टटोलती हैं। क्षणिक कोलाहल से दूर, उनका लेखन आत्मचिंतन की सहज गति से चलता है—पाठकों को ऐसे भाव-लोक में ले जाता है जहाँ मौन भी संवाद की तरह बोलता है।",
+        en: "Anurag Verma is an Indian author whose literary journey is rooted in observation, emotions, personal experiences and an enduring interest in human relationships.\n\nHis writing explores the many dimensions of life — love and separation, hope and disappointment, memories and acceptance, and the lessons people discover through their experiences. Rather than treating emotions as simple subjects, Anurag approaches them as stories worth understanding. His work reflects on the things people say, the things they leave unsaid, and the moments that quietly change the course of a life.",
+        hi: "अनुराग वर्मा एक भारतीय लेखक हैं, जिनकी साहित्यिक यात्रा गहन अवलोकन, संवेदनाओं, व्यक्तिगत अनुभवों और मानवीय रिश्तों की समझ में रची-बसी है।\n\nउनका लेखन जीवन के विविध आयामों को छूता है—प्रेम और विछोह, आशा और निराशा, स्मृतियाँ और स्वीकारोक्ति, तथा वे सीख जो मनुष्य अपने अनुभवों से पाता है। वे भावनाओं को केवल विषय नहीं मानते, बल्कि उन्हें समझने योग्य जीवंत कहानियों के रूप में देखते हैं—उन अनकही बातों और पलों की पड़ताल जो चुपचाप जीवन की दिशा बदल देते हैं।",
       },
     },
     {
       id: "bio-2",
-      key: "the_beginning",
-      title: { en: "The Beginning", hi: "लेखन की शुरुआत" },
+      key: "writing_philosophy",
+      title: { en: "Writing Philosophy", hi: "लेखन दर्शन" },
       content: {
-        en: "Before there were manuscripts or chapters, there were late-night notebooks—pages filled with fragments of overheard conversations, half-remembered dreams, and questions too heavy for ordinary speech. What began as private sanctuary slowly grew into disciplined literary craft, shaped by years of observation and emotional honesty.",
-        hi: "पांडुलिपियों और अध्यायों से पहले देर रात लिखी जाने वाली डायरियाँ थीं—अनसुनी बातचीत के टुकड़े, अधूरे सपने और ऐसे प्रश्न जो साधारण बोलचाल से कहीं अधिक गहरे थे। जो एकांत के सहारे के रूप में शुरू हुआ, वह वर्षों के अवलोकन और भावनात्मक ईमानदारी से एक साधित साहित्यिक यात्रा बन गया।",
+        en: "Writing is a way of giving permanence to moments that time cannot preserve.\n\nI believe every person carries stories that are rarely told. Some are filled with love, some with loss, some with unanswered questions, and some with lessons that only time can reveal. I write to explore those stories — honestly, thoughtfully and without losing the emotions behind them.",
+        hi: "लेखन उन पलों को स्थायित्व देने का एक माध्यम है जिन्हें समय सहेज नहीं पाता।\n\nमेरा मानना है कि हर व्यक्ति के भीतर ऐसी कहानियाँ होती हैं जो बहुत कम कही जाती हैं। कुछ प्रेम से भरी होती हैं, कुछ विरह से, कुछ अनुत्तरित प्रश्नों से और कुछ उन सीखों से जिन्हें केवल समय ही उजागर करता है। मैं उन्हीं कहानियों को ईमानदारी और संवेदनशीलता के साथ लिखने का प्रयास करता हूँ।",
       },
     },
     {
       id: "bio-3",
-      key: "inspiration",
+      key: "literary_voice",
       title: {
-        en: "The Inspiration Behind Writing",
-        hi: "लेखन के पीछे की प्रेरणा",
+        en: "Reader Connection & Voice",
+        hi: "पाठक संवाद एवं साहित्यिक स्वर",
       },
       content: {
-        en: "Anurag draws inspiration from ordinary lives carrying extraordinary emotional weight: a train platform at dusk, an unanswered message, a parent's unspoken sacrifice, or the courage it takes to begin again after grief. Every story seeks the universal pulse hidden inside deeply personal moments.",
-        hi: "अनुराग को प्रेरणा उन साधारण जीवन-प्रसंगों से मिलती है जो भीतर असाधारण भावनात्मक भार लिए होते हैं: गोधूलि वेला का एक रेलवे प्लेटफॉर्म, एक अनुत्तरित संदेश, किसी अपने का अनकहा त्याग, या दुःख के बाद फिर से संभलने का साहस। हर कहानी नितांत व्यक्तिगत क्षणों में छिपी सार्वभौमिक संवेदना को खोजती है।",
+        en: "His literary interests include emotional storytelling, autobiographical narratives, reflective writing, short stories and poetry. Through his books and writings, Anurag hopes to create a connection with readers who recognise their own thoughts, memories and experiences in the stories they read. His journey as a writer continues through published works, upcoming books and new stories.",
+        hi: "उनकी साहित्यिक रुचियों में भावनात्मक कथा-लेखन, आत्मकथात्मक आख्यान, चिंतनशील गद्य, लघु कथाएँ और कविता शामिल हैं। अपनी पुस्तकों और रचनाओं के माध्यम से अनुराग उन पाठकों से जुड़ना चाहते हैं जो पढ़े गए शब्दों में अपने ही विचारों, स्मृतियों और अनुभवों की झलक पाते हैं।",
       },
     },
     {
       id: "bio-4",
-      key: "philosophy",
-      title: { en: "Literary Philosophy", hi: "साहित्यिक दृष्टिकोण" },
+      key: "published_upcoming",
+      title: {
+        en: "Published & Upcoming Works",
+        hi: "प्रकाशित एवं आगामी कृतियाँ",
+      },
       content: {
-        en: "To write well is to refuse emotional shortcuts. Whether composing a full-length book in English or a four-line Hindi reflection, Anurag believes literature is not an ornament—it is a mirror held steadily to the heart so that readers feel less alone in what they carry.",
-        hi: "सच्चा लेखन भावनात्मक बनावट से परहेज़ करता है। चाहे वह अंग्रेज़ी में एक पूर्ण पुस्तक हो या हिंदी में चार पंक्तियों की कोई संवेदना, अनुराग मानते हैं कि साहित्य केवल अलंकरण नहीं है—यह हृदय के सामने रखा एक शांत दर्पण है, ताकि पाठक अपने भीतर के भावों में स्वयं को अकेला न पाएँ।",
+        en: "His literary catalogue centers on The Last Goodbye I Never Got—exploring love, loss, memories and emotional experiences—alongside two forthcoming companion books: Lessons of the Heart (Love, Loss, Life, and the Wisdom Behind The Last Goodbye I Never Got) and The Missing Chapters (The Untold Stories Behind The Last Goodbye I Never Got).",
+        hi: "उनकी प्रमुख कृति 'The Last Goodbye I Never Got' प्रेम, विरह, स्मृतियों और भावनात्मक अनुभवों को समेटती है। इसके साथ ही दो आगामी कृतियाँ—'Lessons of the Heart' और 'The Missing Chapters'—इस भावनात्मक यात्रा के अनकहे पहलुओं और जीवन-दर्शन को आगे बढ़ाती हैं।",
+      },
+    },
+  ],
+  literaryInterests: [
+    {
+      en: "Emotional and literary fiction",
+      hi: "भावनात्मक एवं साहित्यिक कथा-लेखन",
+    },
+    {
+      en: "Love, relationships and human connections",
+      hi: "प्रेम, रिश्ते और मानवीय संबंध",
+    },
+    {
+      en: "Life experiences and personal reflections",
+      hi: "जीवन के अनुभव और आत्मचिंतन",
+    },
+    {
+      en: "Autobiographical storytelling",
+      hi: "आत्मकथात्मक कथावाचन",
+    },
+    {
+      en: "Short stories and poetry",
+      hi: "लघु कथाएँ और कविता",
+    },
+    {
+      en: "Philosophical and inspirational writing",
+      hi: "दार्शनिक एवं प्रेरक लेखन",
+    },
+  ],
+  authorFacts: [
+    {
+      id: "fact-1",
+      label: { en: "Full Name", hi: "पूरा नाम" },
+      value: { en: "Anurag Verma", hi: "अनुराग वर्मा" },
+    },
+    {
+      id: "fact-2",
+      label: { en: "Country", hi: "देश" },
+      value: { en: "India", hi: "भारत" },
+    },
+    {
+      id: "fact-3",
+      label: { en: "Profession", hi: "पेशा" },
+      value: { en: "Author & Writer", hi: "लेखक एवं साहित्यकार" },
+    },
+    {
+      id: "fact-4",
+      label: { en: "Website Language", hi: "वेबसाइट भाषा" },
+      value: {
+        en: "English (Hindi supported)",
+        hi: "अंग्रेज़ी (हिंदी समर्थित)",
       },
     },
     {
-      id: "bio-5",
-      key: "published_works",
-      title: { en: "Published Works", hi: "प्रकाशित कृतियाँ" },
-      content: {
-        en: "His flagship literary work, The Last Goodbye I Never Got, traces the tender reckoning of unfinished farewells and enduring remembrance—crafted for readers across both English and Hindi editions.",
-        hi: "उनकी प्रमुख कृति 'The Last Goodbye I Never Got' अधूरी विदाइयों और अमिट स्मृतियों की कोमल पड़ताल करती है—जिसे अंग्रेज़ी और हिंदी दोनों पाठकों के लिए संवेदनशीलता के साथ रचा गया है।",
+      id: "fact-5",
+      label: { en: "Writing Languages", hi: "लेखन भाषाएँ" },
+      value: { en: "Hindi and English", hi: "हिंदी और अंग्रेज़ी" },
+    },
+    {
+      id: "fact-6",
+      label: { en: "Literary Focus", hi: "साहित्यिक केंद्र" },
+      value: {
+        en: "Emotional, autobiographical and reflective writing",
+        hi: "भावनात्मक, आत्मकथात्मक और चिंतनशील लेखन",
       },
     },
     {
-      id: "bio-6",
-      key: "upcoming_works",
-      title: { en: "Upcoming Works", hi: "आगामी कृतियाँ" },
-      content: {
-        en: "Two companion volumes are currently in development: Lessons of the Heart—distilling the emotional wisdom behind love and loss—and The Missing Chapters, uncovering the untold stories that lived in the margins of The Last Goodbye I Never Got.",
-        hi: "दो आगामी पुस्तकें इस समय सृजन के चरण में हैं: 'Lessons of the Heart'—जो प्रेम और विरह के पीछे छिपे जीवन-दर्शन को समेटती है—और 'The Missing Chapters', जो 'The Last Goodbye I Never Got' के हाशिये पर रह गई अनकही कहानियों को सामने लाती है।",
-      },
+      id: "fact-7",
+      label: { en: "Official Identity", hi: "आधिकारिक पहचान" },
+      value: { en: "Author / Storyteller", hi: "लेखक / कथाकार" },
     },
   ],
   publisherName: {
@@ -501,111 +555,93 @@ Love, in its truest form, is rarely a grand speech. It is a series of small, unr
 export const DEFAULT_JOURNEY: JourneyMilestone[] = [
   {
     id: "j-1",
-    year: "Early Years",
-    phase: { en: "01 · Origins", hi: "01 · प्रारंभ" },
+    year: "Stage 01",
+    phase: { en: "Beginnings", hi: "प्रारंभ" },
     title: {
-      en: "Early Life & Silent Notebooks",
-      hi: "प्रारंभिक जीवन और खामोश डायरियाँ",
+      en: "Interest in Writing & Expressing Emotions",
+      hi: "लेखन और भावनाओं की अभिव्यक्ति की शुरुआत",
     },
     description: {
-      en: "Growing up amidst everyday conversations, timeless Hindi poetry, and late-evening observations, writing began as a quiet way to make sense of unspoken feelings.",
-      hi: "रोज़मर्रा के संवादों, हिंदी काव्य और शाम की शांत स्मृतियों के बीच लेखन की शुरुआत उन भावनाओं को समझने के एक माध्यम के रूप में हुई जिन्हें ज़ुबान पर लाना कठिन था।",
+      en: "Every journey begins with noticing what others walk past—quietly turning observations, memories, and unspoken human feelings into early notes on paper.",
+      hi: "हर यात्रा उन बारीकियों को महसूस करने से शुरू होती है जिन्हें अक्सर लोग अनदेखा कर देते हैं—अवलोकन, स्मृतियों और अनकही भावनाओं को काग़ज़ पर उतारने की शुरुआती चाह।",
     },
     highlight: {
-      en: "Private journals & early verses",
-      hi: "निजी डायरियाँ और शुरुआती कविताएँ",
+      en: "Beginnings · Observation & Empathy",
+      hi: "प्रारंभ · अवलोकन एवं संवेदना",
     },
     sortOrder: 1,
   },
   {
     id: "j-2",
-    year: "First Writings",
-    phase: { en: "02 · Craft", hi: "02 · साधना" },
+    year: "Stage 02",
+    phase: { en: "Early Writing", hi: "प्रारंभिक लेखन" },
     title: {
-      en: "First Stories & Bilingual Reflections",
-      hi: "प्रथम कहानियाँ और द्विभाषी चिंतन",
+      en: "Personal Reflections, Poetry & Storytelling",
+      hi: "व्यक्तिगत चिंतन, कविता और कथा-लेखन",
     },
     description: {
-      en: "Moving from personal fragments to complete short stories and reflections—discovering a distinct literary voice equally grounded in English clarity and Hindi emotional depth.",
-      hi: "निजी नोट्स से आगे बढ़कर पूर्ण लघु कथाओं और निबंधों की रचना—एक ऐसी साहित्यिक आवाज़ की खोज जो अंग्रेज़ी की स्पष्टता और हिंदी की गहराई दोनों में रची-बसी थी।",
+      en: "Shaping an honest bilingual voice across personal reflections, short stories, and poetry—exploring how love, separation, and memory intertwine.",
+      hi: "व्यक्तिगत चिंतन, लघु कथाओं और कविता के माध्यम से एक ईमानदार द्विभाषी स्वर को आकार देना—प्रेम, विछोह और स्मृति के आपसी संबंध को समझना।",
     },
     highlight: {
-      en: "Short fiction, shayari & essays",
-      hi: "लघु कथाएँ, शायरी और निबंध",
+      en: "Reflections · Poetry · Short Stories",
+      hi: "चिंतन · कविता · लघु कथाएँ",
     },
     sortOrder: 2,
   },
   {
     id: "j-3",
-    year: "The Manuscript",
-    phase: { en: "03 · Turning Point", hi: "03 · निर्णायक मोड़" },
+    year: "Stage 03",
+    phase: { en: "First Publication", hi: "प्रथम प्रकाशन" },
     title: {
-      en: "Writing The Last Goodbye I Never Got",
-      hi: "'The Last Goodbye I Never Got' का सृजन",
+      en: "The Last Goodbye I Never Got",
+      hi: "The Last Goodbye I Never Got",
     },
     description: {
-      en: "Years of lived emotion, memory, and grief crystallized into a full-length book exploring love, loss, and what remains when a farewell is left unfinished.",
-      hi: "वर्षों की संवेदना, स्मृति और विरह की अनुभूति ने एक पूर्ण पुस्तक का रूप लिया—जो प्रेम, विछोह और अधूरी विदाइयों के अर्थ को टटोलती है।",
+      en: "Bringing together years of emotional depth into a dedicated literary work exploring love, loss, memories, and the farewells that never found their moment.",
+      hi: "प्रेम, विरह, स्मृतियों और अनकही विदाइयों को समर्पित प्रथम पूर्ण पुस्तक का प्रकाशन और पाठकों तक यात्रा।",
     },
     highlight: {
-      en: "First full-length manuscript completed",
-      hi: "प्रथम पूर्ण पुस्तक पांडुलिपि पूर्ण",
+      en: "Published Literary Work",
+      hi: "प्रकाशित साहित्यिक कृति",
     },
     sortOrder: 3,
   },
   {
     id: "j-4",
-    year: "2025",
-    phase: { en: "04 · Publication", hi: "04 · प्रकाशन" },
+    year: "Stage 04",
+    phase: { en: "Literary Development", hi: "साहित्यिक विकास" },
     title: {
-      en: "Becoming a Published Author",
-      hi: "प्रकाशित लेखक के रूप में पहचान",
+      en: "Lessons of the Heart",
+      hi: "Lessons of the Heart",
     },
     description: {
-      en: "With the release of The Last Goodbye I Never Got across English and Hindi editions, private pages found their way into the hands and hearts of readers everywhere.",
-      hi: "अंग्रेज़ी और हिंदी संस्करणों में 'The Last Goodbye I Never Got' के प्रकाशन के साथ, एकांत में लिखे पन्ने देश-विदेश के पाठकों के हाथों और हृदयों तक पहुँचे।",
+      en: "Developing the companion work that reflects on Love, Loss, Life, and the quiet wisdom discovered behind The Last Goodbye I Never Got.",
+      hi: "प्रेम, विरह, जीवन और 'The Last Goodbye I Never Got' के पीछे छिपे जीवन-दर्शन पर केंद्रित आगामी कृति का सृजन।",
     },
     highlight: {
-      en: "Bilingual print & reader community",
-      hi: "द्विभाषी प्रकाशन एवं पाठक संवाद",
+      en: "Upcoming Literary Project",
+      hi: "आगामी साहित्यिक कृति",
     },
     sortOrder: 4,
   },
   {
     id: "j-5",
-    year: "2026–2027",
-    phase: { en: "05 · Forthcoming", hi: "05 · आगामी अध्याय" },
+    year: "Stage 05",
+    phase: { en: "Continuing Journey", hi: "निरंतर यात्रा" },
     title: {
-      en: "Lessons of the Heart & The Missing Chapters",
-      hi: "'Lessons of the Heart' और 'The Missing Chapters'",
+      en: "The Missing Chapters & Future Writings",
+      hi: "The Missing Chapters और आगामी रचनाएँ",
     },
     description: {
-      en: "Expanding the literary universe with two upcoming titles—one distilling the wisdom behind love and loss, and the other revealing the untold stories hidden in the margins.",
-      hi: "दो आगामी कृतियों के साथ साहित्यिक यात्रा का विस्तार—एक जो प्रेम और विरह के जीवन-दर्शन को समेटती है, और दूसरी जो हाशिये पर छूटी अनकही कहानियाँ कहती है।",
+      en: "Continuing the story with The Missing Chapters—the untold stories behind The Last Goodbye I Never Got—alongside new short stories, poetry, and reflections in The Reading Room.",
+      hi: "'The Missing Chapters' (अनकही कहानियाँ) के साथ-साथ रीडिंग रूम में नई लघु कथाओं, कविताओं और चिंतन के माध्यम से अनवरत साहित्यिक सफ़र।",
     },
     highlight: {
-      en: "Two companion books in progress",
-      hi: "दो सह-पुस्तकें प्रकाशन की ओर",
+      en: "The Missing Chapters · Reading Room",
+      hi: "आगामी अध्याय · रीडिंग रूम",
     },
     sortOrder: 5,
-  },
-  {
-    id: "j-6",
-    year: "Ahead",
-    phase: { en: "06 · Horizon", hi: "06 · भविष्य की राह" },
-    title: {
-      en: "The Reading Room & Future Literary Works",
-      hi: "द रीडिंग रूम और आगामी साहित्यिक सफ़र",
-    },
-    description: {
-      en: "Building an enduring bilingual home for short stories, poetry, reader conversations, and new novels that honor emotional truth over passing trends.",
-      hi: "लघु कथाओं, कविताओं, पाठक संवादों और नए उपन्यासों के लिए एक स्थायी द्विभाषी मंच का निर्माण, जो क्षणिक प्रचलन से ऊपर भावनात्मक सत्य को समर्पित है।",
-    },
-    highlight: {
-      en: "Ongoing stories & new manuscripts",
-      hi: "निरंतर कहानियाँ और नई पांडुलिपियाँ",
-    },
-    sortOrder: 6,
   },
 ];
 

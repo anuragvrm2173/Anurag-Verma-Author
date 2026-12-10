@@ -155,6 +155,9 @@ export function HomeClient({
                 }}
               />
               ”
+              <footer className="mt-2 font-sans text-xs not-italic tracking-[0.2em] text-[#D4C5A5] uppercase">
+                — {pickText(activeSettings.authorName, locale)}
+              </footer>
             </blockquote>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
