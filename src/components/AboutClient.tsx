@@ -339,6 +339,58 @@ export function AboutClient({
               </Reveal>
             )}
 
+            {/* Author Moments Gallery */}
+            <Reveal delay={180}>
+              <div className="space-y-4">
+                <p className="text-xs tracking-[0.24em] text-[#D4C5A5] uppercase">
+                  {locale === "hi"
+                    ? "लेखक की झलकियाँ"
+                    : "In Frame — Author Moments"}
+                </p>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {[
+                    {
+                      src: "/images/author/author-side.jpg",
+                      caption:
+                        locale === "hi"
+                          ? "विचारमग्न पल"
+                          : "Quiet Reflections",
+                    },
+                    {
+                      src: "/images/author-portrait.jpg",
+                      caption:
+                        locale === "hi"
+                          ? "आधिकारिक लेखक पोर्ट्रेट"
+                          : "Official Portrait",
+                    },
+                    {
+                      src: "/images/author/author-courtyard.jpg",
+                      caption:
+                        locale === "hi"
+                          ? "यात्रा के क्षण"
+                          : "Moments Along the Way",
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.src}
+                      className="literary-card overflow-hidden rounded-xl"
+                    >
+                      <div className="aspect-[3/4] overflow-hidden bg-[#f4efe4]">
+                        <img
+                          src={item.src}
+                          alt={item.caption}
+                          className="h-full w-full object-cover object-top transition duration-500 hover:scale-105"
+                        />
+                      </div>
+                      <p className="px-3.5 py-2.5 text-center text-[11px] tracking-wider text-[#D4C5A5]">
+                        {item.caption}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
             <div className="flex flex-wrap gap-4 pt-4">
               <Link
                 href="/books"

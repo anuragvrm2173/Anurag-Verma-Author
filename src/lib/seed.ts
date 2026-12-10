@@ -31,7 +31,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     en: "Some stories never really end. They simply find new ways to be remembered.",
     hi: "कुछ कहानियाँ कभी सचमुच समाप्त नहीं होतीं। वे बस याद रखे जाने के नए रास्ते खोज लेती हैं।",
   },
-  authorPhotoUrl: "/images/author-portrait.jpg",
+  authorPhotoUrl: "/images/author/author-reading.jpg",
   authorPhotoCaption: {
     en: "Anurag Verma — Author · Writer · Storyteller",
     hi: "अनुराग वर्मा — लेखक · साहित्यकार · कथाकार",
@@ -174,10 +174,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   },
   publisherLogoUrl: "",
   contactEmail: "vanuragverma2173@gmail.com",
-  instagramUrl: "https://www.instagram.com/Anuragvrm2173",
+  instagramUrl: "https://www.instagram.com/anuragvrm2173/",
   youtubeUrl: "https://www.youtube.com/@Anuragvermavlog",
   xUrl: "https://x.com",
-  goodreadsUrl: "https://goodreads.com/anuragvrm2173",
+  goodreadsUrl: "https://www.goodreads.com/author/show/14547500.Anurag_Verma",
   seoTitle: "Anurag Verma — Official Author Website | Books, Stories & Writings",
   seoDescription:
     "Official bilingual author website of Anurag Verma. Explore The Last Goodbye I Never Got, upcoming books, short stories, reflections, and poetry in English and Hindi.",
