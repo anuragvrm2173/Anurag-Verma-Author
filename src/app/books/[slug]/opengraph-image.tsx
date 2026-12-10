@@ -12,7 +12,7 @@ export default async function BookOpenGraphImage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getBookBySlug(slug);
   const title = book?.editions.en.title || "Anurag Verma";
   const subtitle =
     book?.editions.en.subtitle || "Stories that stay. Words that remember.";

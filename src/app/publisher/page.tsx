@@ -10,8 +10,7 @@ export const metadata: Metadata = {
     "Publisher details, imprint information, and published editions for Anurag Verma.",
 };
 
-export default function PublisherPage() {
-  const settings = getSiteSettings();
-  const books = getBooks();
+export default async function PublisherPage() {
+  const [settings, books] = await Promise.all([getSiteSettings(), getBooks()]);
   return <PublisherClient settings={settings} books={books} />;
 }

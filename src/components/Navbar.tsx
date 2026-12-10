@@ -31,8 +31,11 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D4C5A5]/15 bg-[#131211]/97">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-[#E5DACB] bg-[#FFFDF9]/98 shadow-[0_2px_16px_-10px_rgba(45,32,18,0.12)]">
+      {/* Subtle colourful top literary hairline */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#C2592B] via-[#D9A441] via-[#2E6F5E] to-[#2B4C7E]" />
+
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="group flex items-center gap-3 leading-none"
@@ -41,13 +44,13 @@ export function Navbar() {
           <img
             src="/images/av-emblem.jpg"
             alt="Anurag Verma Emblem"
-            className="h-10 w-10 rounded-full border border-[#D4C5A5]/40 object-cover shadow-sm"
+            className="h-10 w-10 rounded-full border border-[#C2592B]/35 object-cover shadow-sm ring-2 ring-[#FFF1E6]"
           />
           <div className="flex flex-col">
-            <span className="font-literary text-xl tracking-[0.18em] text-[#F1EBDD] uppercase transition-colors group-hover:text-[#D4C5A5] sm:text-2xl">
+            <span className="font-literary text-xl font-semibold tracking-[0.16em] text-[#1F1B18] uppercase transition-colors group-hover:text-[#C2592B] sm:text-2xl">
               {pickText(settings.authorName, locale)}
             </span>
-            <span className="mt-1 text-[9px] tracking-[0.28em] text-[#D4C5A5]/80 uppercase">
+            <span className="mt-1 text-[9px] font-medium tracking-[0.26em] text-[#9E3B52] uppercase">
               {pickText(settings.authorTitle, locale)}
             </span>
           </div>
@@ -64,21 +67,21 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group flex items-baseline gap-1.5 text-xs tracking-[0.12em] uppercase transition-colors ${
+                className={`group flex items-baseline gap-1.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
                   active
-                    ? "text-[#D4C5A5]"
-                    : "text-[#F1EBDD]/75 hover:text-[#F1EBDD]"
+                    ? "text-[#C2592B]"
+                    : "text-[#4E463F] hover:text-[#1F1B18]"
                 }`}
               >
                 {item.num && (
-                  <span className="text-[10px] font-light text-[#D4C5A5]/55">
+                  <span className="text-[10px] font-semibold text-[#B8862D]">
                     {item.num}
                   </span>
                 )}
                 <span className="relative py-1">
                   {item.label}
                   <span
-                    className={`absolute bottom-0 left-0 h-px bg-[#D4C5A5] transition-all duration-300 ${
+                    className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#C2592B] to-[#D9A441] transition-all duration-200 ${
                       active ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                   />
@@ -93,15 +96,15 @@ export function Navbar() {
           <div
             role="group"
             aria-label="Language switcher"
-            className="flex items-center rounded-full border border-[#D4C5A5]/25 bg-[#292725]/70 p-0.5 text-[11px]"
+            className="flex items-center rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-0.5 text-[11px]"
           >
             <button
               type="button"
               onClick={() => setLocale("en")}
               className={`rounded-full px-2.5 py-1 tracking-wider transition-all ${
                 locale === "en"
-                  ? "bg-[#D4C5A5] font-medium text-[#151515]"
-                  : "text-[#F1EBDD]/75 hover:text-[#F1EBDD]"
+                  ? "bg-[#C2592B] font-semibold text-white shadow-sm"
+                  : "text-[#4E463F] hover:text-[#1F1B18]"
               }`}
             >
               EN
@@ -111,8 +114,8 @@ export function Navbar() {
               onClick={() => setLocale("hi")}
               className={`rounded-full px-2.5 py-1 transition-all ${
                 locale === "hi"
-                  ? "bg-[#D4C5A5] font-medium text-[#151515]"
-                  : "text-[#F1EBDD]/75 hover:text-[#F1EBDD]"
+                  ? "bg-[#2B4C7E] font-semibold text-white shadow-sm"
+                  : "text-[#4E463F] hover:text-[#1F1B18]"
               }`}
             >
               हिंदी
@@ -123,7 +126,7 @@ export function Navbar() {
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center justify-center rounded-md border border-[#D4C5A5]/20 p-2 text-[#F1EBDD] transition-colors hover:border-[#D4C5A5]/50 hover:text-[#D4C5A5] lg:hidden"
+            className="inline-flex items-center justify-center rounded-md border border-[#DFD1BE] bg-white p-2 text-[#1F1B18] transition-colors hover:border-[#C2592B] hover:text-[#C2592B] lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -132,8 +135,8 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {open && (
-        <div className="border-t border-[#D4C5A5]/15 bg-[#151515] px-4 py-6 lg:hidden">
-          <nav className="flex flex-col space-y-3">
+        <div className="border-t border-[#E5DACB] bg-[#FFFDF9] px-4 py-6 lg:hidden">
+          <nav className="flex flex-col space-y-2.5">
             {navItems.map((item) => {
               const active = isActive(item.href);
               return (
@@ -141,13 +144,13 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm tracking-[0.12em] uppercase transition-colors ${
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium tracking-[0.1em] uppercase transition-colors ${
                     active
-                      ? "bg-[#292725] text-[#D4C5A5]"
-                      : "text-[#F1EBDD]/85 hover:bg-[#292725]/60"
+                      ? "bg-[#FFF1E6] text-[#C2592B]"
+                      : "text-[#4E463F] hover:bg-[#F4ECE0]"
                   }`}
                 >
-                  <span className="w-6 text-xs text-[#D4C5A5]/60">
+                  <span className="w-6 text-xs font-semibold text-[#B8862D]">
                     {item.num || "00"}
                   </span>
                   <span>{item.label}</span>

@@ -64,10 +64,10 @@ export function EditableBilingual({
           if (e.key === "Enter") handleOpen(e as unknown as React.MouseEvent);
         }}
         title={`Click to edit: ${label}`}
-        className={`group/edit relative inline cursor-pointer rounded outline-1 outline-dashed outline-[#D4C5A5]/45 transition hover:bg-[#D4C5A5]/10 hover:outline-[#D4C5A5] ${className}`}
+        className={`group/edit relative inline cursor-pointer rounded outline-1 outline-dashed outline-[#C2592B]/50 transition hover:bg-[#FFF1E6]/80 hover:outline-[#C2592B] ${className}`}
       >
         {display}
-        <Pencil className="ml-1.5 inline h-3 w-3 text-[#D4C5A5] opacity-70 group-hover/edit:opacity-100" />
+        <Pencil className="ml-1.5 inline h-3 w-3 text-[#C2592B] opacity-75 group-hover/edit:opacity-100" />
       </span>
 
       {open && (
@@ -251,10 +251,10 @@ export function EditableText({
           if (e.key === "Enter") handleOpen(e as unknown as React.MouseEvent);
         }}
         title={`Click to edit: ${label}`}
-        className={`group/edit relative inline cursor-pointer rounded outline-1 outline-dashed outline-[#D4C5A5]/45 transition hover:bg-[#D4C5A5]/10 hover:outline-[#D4C5A5] ${className}`}
+        className={`group/edit relative inline cursor-pointer rounded outline-1 outline-dashed outline-[#C2592B]/50 transition hover:bg-[#FFF1E6]/80 hover:outline-[#C2592B] ${className}`}
       >
         {value}
-        <Pencil className="ml-1.5 inline h-3 w-3 text-[#D4C5A5] opacity-70 group-hover/edit:opacity-100" />
+        <Pencil className="ml-1.5 inline h-3 w-3 text-[#C2592B] opacity-75 group-hover/edit:opacity-100" />
       </span>
 
       {open && (

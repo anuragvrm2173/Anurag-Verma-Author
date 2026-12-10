@@ -20,7 +20,7 @@ export function QuoteCardButton({
   const { locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [quoteText, setQuoteText] = useState(defaultQuote);
-  const [theme, setTheme] = useState<"midnight" | "ivory">("midnight");
+  const [theme, setTheme] = useState<"midnight" | "ivory">("ivory");
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -147,7 +147,7 @@ export function QuoteCardButton({
           setQuoteText(defaultQuote);
           setOpen(true);
         }}
-        className={`inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/40 text-xs tracking-[0.14em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5] hover:text-[#151515] ${
+        className={`inline-flex items-center gap-2 rounded-full border border-[#7A3E8F]/30 bg-[#F5EEFA] text-xs font-semibold tracking-[0.14em] text-[#7A3E8F] uppercase transition hover:bg-[#7A3E8F] hover:text-white ${
           compact ? "px-4 py-2" : "px-5 py-2.5"
         }`}
       >

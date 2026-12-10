@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Biography, literary philosophy, and inspiration behind Anurag Verma's English and Hindi writings.",
 };
 
-export default function AboutPage() {
-  const settings = getSiteSettings();
+export default async function AboutPage() {
+  const settings = await getSiteSettings();
   return <AboutClient settings={settings} />;
 }

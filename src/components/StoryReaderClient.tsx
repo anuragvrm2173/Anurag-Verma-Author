@@ -35,7 +35,7 @@ export function StoryReaderClient({
   const [story, setStory] = useState<Story>(initialStory);
   const [prevStory, setPrevStory] = useState<Story>(initialStory);
   const [fontSize, setFontSize] = useState<"sm" | "md" | "lg">("md");
-  const [paperMode, setPaperMode] = useState<"dark" | "ivory">("dark");
+  const [paperMode, setPaperMode] = useState<"ivory" | "dark">("ivory");
   const [copied, setCopied] = useState(false);
 
   if (initialStory !== prevStory) {
@@ -74,20 +74,20 @@ export function StoryReaderClient({
     );
   }
 
+  const isDark = paperMode === "dark";
+
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
-        paperMode === "ivory"
-          ? "bg-[#F1EBDD] text-[#1D1B19]"
-          : "cinematic-vignette text-[#F1EBDD]"
+      className={`min-h-screen transition-colors duration-200 ${
+        isDark ? "bg-[#191714] text-[#F1EBDD]" : "cinematic-vignette text-[#1F1B18]"
       }`}
     >
       <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/stories"
-            className={`text-xs tracking-[0.18em] uppercase hover:underline ${
-              paperMode === "ivory" ? "text-[#5E4E34]" : "text-[#D4C5A5]"
+            className={`text-xs font-semibold tracking-[0.18em] uppercase hover:underline ${
+              isDark ? "text-[#D4C5A5]" : "text-[#C2592B]"
             }`}
           >
             {t.backToRoom}
@@ -101,9 +101,9 @@ export function StoryReaderClient({
             />
             <div
               className={`inline-flex items-center rounded-full border p-0.5 text-[11px] ${
-                paperMode === "ivory"
-                  ? "border-[#292725]/20 bg-white/60"
-                  : "border-[#D4C5A5]/25 bg-[#292725]/70"
+                isDark
+                  ? "border-[#D4C5A5]/25 bg-[#292725]"
+                  : "border-[#DFD1BE] bg-[#F4ECE0]"
               }`}
             >
               {(["sm", "md", "lg"] as const).map((sz) => (
@@ -113,8 +113,10 @@ export function StoryReaderClient({
                   onClick={() => setFontSize(sz)}
                   className={`rounded-full px-2.5 py-1 uppercase transition ${
                     fontSize === sz
-                      ? "bg-[#D4C5A5] font-semibold text-[#151515]"
-                      : "opacity-70 hover:opacity-100"
+                      ? isDark
+                        ? "bg-[#D4C5A5] font-semibold text-[#151515]"
+                        : "bg-[#2B4C7E] font-semibold text-white"
+                      : "opacity-75 hover:opacity-100"
                   }`}
                 >
                   {sz === "sm" ? "A-" : sz === "md" ? "A" : "A+"}
@@ -129,40 +131,43 @@ export function StoryReaderClient({
               }
               aria-label="Toggle reading theme"
               className={`rounded-full border p-2 transition ${
-                paperMode === "ivory"
-                  ? "border-[#292725]/20 bg-white/70 text-[#292725]"
-                  : "border-[#D4C5A5]/25 bg-[#292725]/70 text-[#D4C5A5]"
+                isDark
+                  ? "border-[#D4C5A5]/25 bg-[#292725] text-[#D4C5A5]"
+                  : "border-[#DFD1BE] bg-white text-[#2B4C7E] hover:border-[#C2592B]"
               }`}
             >
-              {paperMode === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
         <header
           className={`mt-10 border-b pb-8 ${
-            paperMode === "ivory"
-              ? "border-[#292725]/15"
-              : "border-[#D4C5A5]/20"
+            isDark ? "border-[#D4C5A5]/20" : "border-[#E5DACB]"
           }`}
         >
-          <div className="flex flex-wrap items-center gap-3 text-xs tracking-[0.18em] uppercase">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold tracking-[0.16em] uppercase">
             <span
               className={
-                paperMode === "ivory" ? "text-[#7A6440]" : "text-[#D4C5A5]"
+                isDark
+                  ? "text-[#D4C5A5]"
+                  : "rounded-full bg-[#EEF4FC] px-3 py-1 text-[#2B4C7E]"
               }
             >
               {STORY_CATEGORIES[story.category]?.[locale] ?? story.category}
             </span>
-            <span>·</span>
-            <span>{story.language === "hi" ? "हिंदी" : "English"}</span>
+            <span
+              className={
+                isDark
+                  ? "text-[#F1EBDD]/70"
+                  : "rounded-full bg-[#FFF1E6] px-3 py-1 text-[#C2592B]"
+              }
+            >
+              {story.language === "hi" ? "हिंदी" : "English"}
+            </span>
           </div>
 
-          <h1 className="mt-4 font-literary text-4xl leading-tight sm:text-5xl">
+          <h1 className="mt-4 font-literary text-4xl leading-tight font-semibold sm:text-5xl">
             <EditableText
               value={story.title}
               label="Story Title"
@@ -175,7 +180,7 @@ export function StoryReaderClient({
           {story.subtitle && (
             <p
               className={`mt-3 font-literary text-xl italic ${
-                paperMode === "ivory" ? "text-[#5A5247]" : "text-[#D4C5A5]/90"
+                isDark ? "text-[#D4C5A5]/90" : "text-[#9E3B52]"
               }`}
             >
               <EditableText
@@ -191,7 +196,7 @@ export function StoryReaderClient({
 
           <div
             className={`mt-6 flex flex-wrap items-center gap-5 text-xs ${
-              paperMode === "ivory" ? "text-[#5A5247]" : "text-[#F1EBDD]/60"
+              isDark ? "text-[#F1EBDD]/60" : "text-[#7A6F64]"
             }`}
           >
             <span className="inline-flex items-center gap-1.5">
@@ -217,7 +222,9 @@ export function StoryReaderClient({
         </div>
 
         <div
-          className={`mt-10 space-y-6 font-literary whitespace-pre-line ${sizeClass}`}
+          className={`mt-10 space-y-6 font-literary whitespace-pre-line ${sizeClass} ${
+            isDark ? "text-[#F1EBDD]/92" : "text-[#2A241F]"
+          }`}
         >
           <EditableText
             value={story.content}
@@ -232,20 +239,18 @@ export function StoryReaderClient({
 
         <div
           className={`mt-14 flex flex-col justify-between gap-6 border-y py-7 sm:flex-row sm:items-center ${
-            paperMode === "ivory"
-              ? "border-[#292725]/15"
-              : "border-[#D4C5A5]/20"
+            isDark ? "border-[#D4C5A5]/20" : "border-[#E5DACB]"
           }`}
         >
           <div>
             <p
-              className={`text-xs tracking-[0.2em] uppercase ${
-                paperMode === "ivory" ? "text-[#7A6440]" : "text-[#D4C5A5]"
+              className={`text-xs font-semibold tracking-[0.2em] uppercase ${
+                isDark ? "text-[#D4C5A5]" : "text-[#C2592B]"
               }`}
             >
               {story.language === "hi" ? "अनुराग वर्मा" : "Anurag Verma"}
             </p>
-            <p className="mt-1 text-xs opacity-70">{t.shareStory}</p>
+            <p className="mt-1 text-xs opacity-75">{t.shareStory}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -260,7 +265,7 @@ export function StoryReaderClient({
             <button
               type="button"
               onClick={handleWhatsApp}
-              className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-5 py-2.5 text-xs font-semibold tracking-wider text-[#151515] uppercase transition hover:bg-[#e6d8ba]"
+              className="gold-shimmer-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wider uppercase"
             >
               <Share2 className="h-3.5 w-3.5" />
               <span>{t.shareWhatsApp}</span>
@@ -268,14 +273,14 @@ export function StoryReaderClient({
             <button
               type="button"
               onClick={handleCopy}
-              className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs tracking-wider uppercase transition ${
-                paperMode === "ivory"
-                  ? "border-[#292725]/30 text-[#1D1B19] hover:bg-black/5"
-                  : "border-[#D4C5A5]/35 text-[#F1EBDD] hover:border-[#D4C5A5]"
+              className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold tracking-wider uppercase transition ${
+                isDark
+                  ? "border-[#D4C5A5]/35 text-[#F1EBDD] hover:border-[#D4C5A5]"
+                  : "border-[#2B4C7E]/30 bg-[#EEF4FC] text-[#2B4C7E] hover:bg-[#2B4C7E] hover:text-white"
               }`}
             >
               {copied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -286,7 +291,7 @@ export function StoryReaderClient({
 
         {related.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-literary text-2xl sm:text-3xl">
+            <h2 className="font-literary text-2xl font-semibold sm:text-3xl">
               {t.relatedStories}
             </h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -295,25 +300,23 @@ export function StoryReaderClient({
                   key={item.id}
                   href={`/stories/${item.slug}`}
                   className={`group rounded-2xl border p-6 transition ${
-                    paperMode === "ivory"
-                      ? "border-[#292725]/15 bg-white/50 hover:border-[#7A6440]"
-                      : "border-[#D4C5A5]/15 bg-[#292725]/35 hover:border-[#D4C5A5]/45"
+                    isDark
+                      ? "border-[#D4C5A5]/15 bg-[#292725]/45 hover:border-[#D4C5A5]/45"
+                      : "literary-card"
                   }`}
                 >
                   <span
-                    className={`text-[10px] tracking-[0.18em] uppercase ${
-                      paperMode === "ivory"
-                        ? "text-[#7A6440]"
-                        : "text-[#D4C5A5]"
+                    className={`text-[10px] font-semibold tracking-[0.18em] uppercase ${
+                      isDark ? "text-[#D4C5A5]" : "text-[#2B4C7E]"
                     }`}
                   >
                     {item.language === "hi" ? "हिंदी" : "English"} ·{" "}
                     {item.readingTimeMinutes} {t.minRead}
                   </span>
-                  <h3 className="mt-2 font-literary text-xl group-hover:underline">
+                  <h3 className="mt-2 font-literary text-xl font-semibold group-hover:text-[#C2592B]">
                     {item.title}
                   </h3>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs opacity-75">
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C2592B]">
                     <span>{t.readFull}</span>
                     <ArrowRight className="h-3 w-3" />
                   </span>

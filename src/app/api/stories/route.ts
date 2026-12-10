@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { deleteStory, getStories, saveStory } from "@/lib/db";
@@ -7,7 +8,7 @@ export async function GET(request: NextRequest) {
   const includeAll =
     request.nextUrl.searchParams.get("all") === "true" &&
     (await isAdminAuthenticated());
-  return NextResponse.json(getStories(includeAll));
+  return NextResponse.json(await getStories(includeAll));
 }
 
 export async function POST(request: NextRequest) {
@@ -22,7 +23,10 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    const saved = saveStory(body);
+    const saved = await saveStory(body);
+    revalidatePath("/", "layout");
+    revalidatePath("/stories");
+    revalidatePath(`/stories/${saved.slug}`);
     return NextResponse.json(saved);
   } catch {
     return NextResponse.json(
@@ -40,6 +44,8 @@ export async function DELETE(request: NextRequest) {
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 });
   }
-  deleteStory(id);
+  await deleteStory(id);
+  revalidatePath("/", "layout");
+  revalidatePath("/stories");
   return NextResponse.json({ deleted: true });
 }

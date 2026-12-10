@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getBookBySlug(slug);
   if (!book) return { title: "Book Not Found" };
   return {
     title: book.editions.en.title,
@@ -25,11 +25,14 @@ export default async function BookDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const book = getBookBySlug(slug);
+  const book = await getBookBySlug(slug);
   if (!book) notFound();
 
-  const settings = getSiteSettings();
-  const reviews = getReviews().filter((r) => r.bookSlug === book.slug);
+  const [settings, allReviews] = await Promise.all([
+    getSiteSettings(),
+    getReviews(),
+  ]);
+  const reviews = allReviews.filter((r) => r.bookSlug === book.slug);
 
   return (
     <BookDetailClient book={book} settings={settings} reviews={reviews} />

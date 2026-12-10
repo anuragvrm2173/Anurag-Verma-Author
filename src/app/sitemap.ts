@@ -3,10 +3,9 @@ import { getBooks, getStories } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anuragverma.com";
-  const books = getBooks();
-  const stories = getStories(false);
+  const [books, stories] = await Promise.all([getBooks(), getStories(false)]);
 
   const staticRoutes = [
     "",

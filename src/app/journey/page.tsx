@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Chronological literary journey of Anurag Verma — from early notebooks to published books and forthcoming stories.",
 };
 
-export default function JourneyPage() {
-  const milestones = getJourney();
+export default async function JourneyPage() {
+  const milestones = await getJourney();
   return <JourneyClient milestones={milestones} />;
 }

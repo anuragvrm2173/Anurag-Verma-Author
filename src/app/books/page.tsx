@@ -10,8 +10,7 @@ export const metadata: Metadata = {
     "Published and upcoming books by Anurag Verma in English and Hindi editions.",
 };
 
-export default function BooksPage() {
-  const books = getBooks();
-  const settings = getSiteSettings();
+export default async function BooksPage() {
+  const [books, settings] = await Promise.all([getBooks(), getSiteSettings()]);
   return <BooksClient books={books} settings={settings} />;
 }

@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
-  const settings = getSiteSettings();
+export default async function OpenGraphImage() {
+  const settings = await getSiteSettings();
   return new ImageResponse(
     (
       <div

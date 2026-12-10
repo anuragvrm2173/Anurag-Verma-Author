@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import fs from "node:fs";
-import path from "node:path";
 import { isAdminAuthenticated } from "@/lib/auth";
 import {
   getAnalyticsSummary,
@@ -12,6 +10,7 @@ import {
   getStories,
   getSubscribers,
 } from "@/lib/db";
+import { listUploadedMedia } from "@/lib/uploads";
 import { AdminDashboardClient } from "@/components/AdminDashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -25,10 +24,11 @@ export default async function AdminPage() {
   const authenticated = await isAdminAuthenticated();
 
   if (!authenticated) {
+    const settings = await getSiteSettings();
     return (
       <AdminDashboardClient
         initiallyAuthenticated={false}
-        initialSettings={getSiteSettings()}
+        initialSettings={settings}
         initialBooks={[]}
         initialStories={[]}
         initialJourney={[]}
@@ -48,25 +48,39 @@ export default async function AdminPage() {
     );
   }
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads");
-  const uploads = fs.existsSync(uploadDir)
-    ? fs
-        .readdirSync(uploadDir)
-        .filter((f) => /\.(jpg|jpeg|png|webp|avif)$/i.test(f))
-        .map((f) => ({ name: f, url: `/uploads/${f}` }))
-    : [];
+  const [
+    settings,
+    books,
+    stories,
+    journey,
+    reviews,
+    enquiries,
+    subscribers,
+    analytics,
+    uploads,
+  ] = await Promise.all([
+    getSiteSettings(),
+    getBooks(),
+    getStories(true),
+    getJourney(),
+    getReviews(),
+    getEnquiries(),
+    getSubscribers(),
+    getAnalyticsSummary(),
+    listUploadedMedia(),
+  ]);
 
   return (
     <AdminDashboardClient
       initiallyAuthenticated={true}
-      initialSettings={getSiteSettings()}
-      initialBooks={getBooks()}
-      initialStories={getStories(true)}
-      initialJourney={getJourney()}
-      initialReviews={getReviews()}
-      initialEnquiries={getEnquiries()}
-      initialSubscribers={getSubscribers()}
-      initialAnalytics={getAnalyticsSummary()}
+      initialSettings={settings}
+      initialBooks={books}
+      initialStories={stories}
+      initialJourney={journey}
+      initialReviews={reviews}
+      initialEnquiries={enquiries}
+      initialSubscribers={subscribers}
+      initialAnalytics={analytics}
       initialUploads={uploads}
     />
   );

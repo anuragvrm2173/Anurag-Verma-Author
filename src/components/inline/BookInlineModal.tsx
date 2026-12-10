@@ -72,7 +72,7 @@ export function BookInlineEditorButton({
       <button
         type="button"
         onClick={handleOpen}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C5A5] bg-[#151515]/90 px-4 py-1.5 text-[11px] font-semibold tracking-wider text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5] hover:text-[#151515]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#C2592B]/40 bg-[#FFF1E6] px-4 py-1.5 text-[11px] font-semibold tracking-wider text-[#C2592B] uppercase shadow-xs transition hover:bg-[#C2592B] hover:text-white"
       >
         <Pencil className="h-3 w-3" />
         <span>Edit Book, Covers & Purchase Links</span>

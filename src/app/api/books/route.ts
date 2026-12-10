@@ -1,10 +1,11 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { deleteBook, getBooks, saveBook } from "@/lib/db";
 import type { Book } from "@/lib/types";
 
 export async function GET() {
-  return NextResponse.json(getBooks());
+  return NextResponse.json(await getBooks());
 }
 
 export async function POST(request: NextRequest) {
@@ -19,7 +20,10 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    const saved = saveBook(body);
+    const saved = await saveBook(body);
+    revalidatePath("/", "layout");
+    revalidatePath("/books");
+    revalidatePath(`/books/${saved.slug}`);
     return NextResponse.json(saved);
   } catch {
     return NextResponse.json({ error: "Failed to save book" }, { status: 400 });
@@ -34,6 +38,8 @@ export async function DELETE(request: NextRequest) {
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 });
   }
-  deleteBook(id);
+  await deleteBook(id);
+  revalidatePath("/", "layout");
+  revalidatePath("/books");
   return NextResponse.json({ deleted: true });
 }

@@ -7,7 +7,7 @@ export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  return NextResponse.json(getSubscribers());
+  return NextResponse.json(await getSubscribers());
 }
 
 export async function POST(request: NextRequest) {
@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    const sub = addSubscriber(
+    const sub = await addSubscriber(
       email,
       body.name || "",
       body.preferredLanguage === "hi" ? "hi" : "en",

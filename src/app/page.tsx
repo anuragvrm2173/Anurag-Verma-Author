@@ -9,12 +9,14 @@ import { HomeClient } from "@/components/HomeClient";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const settings = getSiteSettings();
-  const books = getBooks();
-  const stories = getStories(false);
-  const journey = getJourney();
-  const reviews = getReviews();
+export default async function HomePage() {
+  const [settings, books, stories, journey, reviews] = await Promise.all([
+    getSiteSettings(),
+    getBooks(),
+    getStories(false),
+    getJourney(),
+    getReviews(),
+  ]);
 
   return (
     <HomeClient

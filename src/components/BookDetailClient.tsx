@@ -74,12 +74,12 @@ export function BookDetailClient({
   }
 
   return (
-    <div className="cinematic-vignette py-14 md:py-22">
+    <div className="cinematic-vignette py-14 text-[#1F1B18] md:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/books"
-            className="inline-flex items-center text-xs tracking-[0.18em] text-[#D4C5A5] uppercase hover:underline"
+            className="inline-flex items-center text-xs font-semibold tracking-[0.18em] text-[#C2592B] uppercase hover:underline"
           >
             {t.book.backToBooks}
           </Link>
@@ -103,7 +103,7 @@ export function BookDetailClient({
               <button
                 type="button"
                 onClick={() => setSpreadOpen(true)}
-                className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#D4C5A5]/85 uppercase hover:text-[#D4C5A5] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#2B4C7E] uppercase hover:underline"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
                 <span>{t.book.viewFullSpread}</span>
@@ -113,20 +113,26 @@ export function BookDetailClient({
 
           <div className="space-y-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <span className="rounded-full border border-[#D4C5A5]/40 bg-[#D4C5A5]/10 px-4 py-1.5 text-[11px] tracking-[0.2em] text-[#D4C5A5] uppercase">
+              <span
+                className={`rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase ${
+                  book.status === "published"
+                    ? "bg-[#EAF6F1] text-[#2E6F5E]"
+                    : "bg-[#FFF1E6] text-[#C2592B]"
+                }`}
+              >
                 {book.status === "published"
                   ? t.home.publishedBadge
                   : t.home.comingSoonBadge}
               </span>
 
-              <div className="inline-flex rounded-full border border-[#D4C5A5]/25 bg-[#292725]/70 p-1 text-xs">
+              <div className="inline-flex rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-1 text-xs">
                 <button
                   type="button"
                   onClick={() => setEditionLang("en")}
                   className={`rounded-full px-4 py-1.5 transition ${
                     editionLang === "en"
-                      ? "bg-[#D4C5A5] font-medium text-[#151515]"
-                      : "text-[#F1EBDD]/75 hover:text-[#F1EBDD]"
+                      ? "bg-[#2B4C7E] font-semibold text-white shadow-sm"
+                      : "text-[#4E463F] hover:text-[#1F1B18]"
                   }`}
                 >
                   {t.book.englishEdition}
@@ -137,8 +143,8 @@ export function BookDetailClient({
                     onClick={() => setEditionLang("hi")}
                     className={`rounded-full px-4 py-1.5 transition ${
                       editionLang === "hi"
-                        ? "bg-[#D4C5A5] font-medium text-[#151515]"
-                        : "text-[#F1EBDD]/75 hover:text-[#F1EBDD]"
+                        ? "bg-[#C2592B] font-semibold text-white shadow-sm"
+                        : "text-[#4E463F] hover:text-[#1F1B18]"
                     }`}
                   >
                     {t.book.hindiEdition}
@@ -148,7 +154,7 @@ export function BookDetailClient({
             </div>
 
             <div>
-              <p className="text-xs tracking-[0.2em] text-[#D4C5A5]/85 uppercase">
+              <p className="inline-block rounded-full bg-[#FCEEF2] px-3 py-0.5 text-xs font-semibold tracking-[0.18em] text-[#9E3B52] uppercase">
                 <EditableBilingual
                   value={book.genre}
                   label="Book Genre"
@@ -158,14 +164,14 @@ export function BookDetailClient({
                   }}
                 />
               </p>
-              <h1 className="mt-2 font-literary text-4xl leading-tight text-[#F1EBDD] sm:text-5xl">
+              <h1 className="mt-2.5 font-literary text-4xl leading-tight font-semibold text-[#1F1B18] sm:text-5xl">
                 <EditableText
                   value={edition.title}
                   label="Book Title"
                   onSave={(next) => updateEditionField("title", next)}
                 />
               </h1>
-              <p className="mt-2 font-literary text-xl italic text-[#D4C5A5]">
+              <p className="mt-2 font-literary text-xl italic text-[#C2592B]">
                 <EditableText
                   value={edition.subtitle}
                   label="Book Subtitle"
@@ -174,7 +180,7 @@ export function BookDetailClient({
               </p>
             </div>
 
-            <p className="text-base leading-[1.9] text-[#F1EBDD]/85">
+            <p className="text-base leading-[1.9] text-[#4E463F]">
               <EditableText
                 value={edition.description}
                 label="Book Description"
@@ -183,20 +189,20 @@ export function BookDetailClient({
               />
             </p>
 
-            <div className="grid grid-cols-2 gap-5 rounded-2xl border border-[#D4C5A5]/15 bg-[#292725]/35 p-6 text-xs sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4 rounded-2xl border border-[#DFD1BE] bg-white p-6 text-xs shadow-xs sm:grid-cols-3">
               <div>
-                <p className="text-[#D4C5A5]/65 uppercase">
+                <p className="font-semibold text-[#7A6F64] uppercase">
                   {t.book.genreLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">
+                <p className="mt-1 text-sm font-medium text-[#1F1B18]">
                   {pickText(book.genre, locale)}
                 </p>
               </div>
               <div>
-                <p className="text-[#D4C5A5]/65 uppercase">
+                <p className="font-semibold text-[#7A6F64] uppercase">
                   {t.book.publisherLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">
+                <p className="mt-1 text-sm font-medium text-[#1F1B18]">
                   <EditableText
                     value={edition.publisherName || book.publisherName}
                     label="Publisher Name"
@@ -215,10 +221,10 @@ export function BookDetailClient({
                 </p>
               </div>
               <div>
-                <p className="text-[#D4C5A5]/65 uppercase">
+                <p className="font-semibold text-[#7A6F64] uppercase">
                   {t.book.releaseLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">
+                <p className="mt-1 text-sm font-medium text-[#1F1B18]">
                   <EditableText
                     value={edition.publicationDate}
                     label="Publication Date"
@@ -229,10 +235,10 @@ export function BookDetailClient({
                 </p>
               </div>
               <div>
-                <p className="text-[#D4C5A5]/65 uppercase">
+                <p className="font-semibold text-[#7A6F64] uppercase">
                   {t.book.isbnLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">
+                <p className="mt-1 text-sm font-medium text-[#1F1B18]">
                   <EditableText
                     value={edition.isbn}
                     label="ISBN"
@@ -241,10 +247,10 @@ export function BookDetailClient({
                 </p>
               </div>
               <div>
-                <p className="text-[#D4C5A5]/65 uppercase">
+                <p className="font-semibold text-[#7A6F64] uppercase">
                   {t.book.pagesLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">
+                <p className="mt-1 text-sm font-medium text-[#1F1B18]">
                   <EditableText
                     value={edition.pages}
                     label="Page Count"
@@ -253,10 +259,10 @@ export function BookDetailClient({
                 </p>
               </div>
               <div>
-                <p className="text-[#D4C5A5]/65 uppercase">
+                <p className="font-semibold text-[#7A6F64] uppercase">
                   {t.book.formatLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">
+                <p className="mt-1 text-sm font-medium text-[#1F1B18]">
                   <EditableText
                     value={edition.format}
                     label="Book Format"
@@ -273,7 +279,7 @@ export function BookDetailClient({
                     href={edition.amazonUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#151515] uppercase transition hover:bg-[#e6d8ba]"
+                    className="gold-shimmer-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase"
                   >
                     <ShoppingBag className="h-4 w-4" />
                     <span>{t.book.buyAmazon}</span>
@@ -284,7 +290,7 @@ export function BookDetailClient({
                     href={edition.flipkartUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/45 px-6 py-3.5 text-xs font-medium tracking-[0.16em] text-[#F1EBDD] uppercase transition hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#2B4C7E] uppercase transition hover:bg-[#2B4C7E] hover:text-white"
                   >
                     <span>{t.book.buyFlipkart}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -295,7 +301,7 @@ export function BookDetailClient({
                     href={edition.publisherUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#F1EBDD]/20 px-6 py-3.5 text-xs tracking-[0.16em] text-[#F1EBDD]/85 uppercase transition hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#2E6F5E]/30 bg-[#EAF6F1] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#2E6F5E] uppercase transition hover:bg-[#2E6F5E] hover:text-white"
                   >
                     <Building2 className="h-3.5 w-3.5" />
                     <span>{t.book.buyPublisher}</span>
@@ -305,7 +311,7 @@ export function BookDetailClient({
                   <button
                     type="button"
                     onClick={() => setExcerptOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 bg-[#292725] px-6 py-3.5 text-xs tracking-[0.16em] text-[#D4C5A5] uppercase transition hover:border-[#D4C5A5]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#9E3B52]/30 bg-[#FCEEF2] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#9E3B52] uppercase transition hover:bg-[#9E3B52] hover:text-white"
                   >
                     <BookOpen className="h-4 w-4" />
                     <span>{t.book.previewExcerpt}</span>
@@ -315,7 +321,7 @@ export function BookDetailClient({
                   href={`/contact?type=signed_copy&book=${encodeURIComponent(
                     edition.title
                   )}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/35 px-5 py-3.5 text-xs tracking-[0.14em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5]/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#DFD1BE] bg-white px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#C2592B] uppercase transition hover:border-[#C2592B] hover:bg-[#FFF1E6]"
                 >
                   <Feather className="h-3.5 w-3.5" />
                   <span>{t.book.requestSignedCopy}</span>
@@ -332,8 +338,8 @@ export function BookDetailClient({
                 />
               </div>
             ) : (
-              <div className="space-y-4 rounded-2xl border border-[#D4C5A5]/25 bg-[#292725]/45 p-6">
-                <p className="text-sm leading-relaxed text-[#D4C5A5]">
+              <div className="space-y-4 rounded-2xl border border-[#DFD1BE] bg-gradient-to-br from-[#FFF6EB] to-white p-6 shadow-xs">
+                <p className="text-sm font-medium leading-relaxed text-[#C2592B]">
                   {t.book.comingSoonNote}
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -341,7 +347,7 @@ export function BookDetailClient({
                     <button
                       type="button"
                       onClick={() => setExcerptOpen(true)}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/40 px-5 py-2.5 text-xs tracking-[0.16em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5] hover:text-[#151515]"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#9E3B52]/30 bg-[#FCEEF2] px-5 py-2.5 text-xs font-semibold tracking-[0.16em] text-[#9E3B52] uppercase transition hover:bg-[#9E3B52] hover:text-white"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       <span>{t.book.previewExcerpt}</span>
@@ -374,11 +380,11 @@ export function BookDetailClient({
             />
 
             {edition.authorNote && (
-              <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#191817] p-7">
-                <p className="text-xs tracking-[0.22em] text-[#D4C5A5] uppercase">
+              <div className="rounded-2xl border border-[#E8D7C3] bg-[#FFF8EE] p-7">
+                <p className="text-xs font-semibold tracking-[0.22em] text-[#C2592B] uppercase">
                   {t.book.authorsNote}
                 </p>
-                <p className="mt-3 font-literary text-xl italic leading-relaxed text-[#F1EBDD]/90">
+                <p className="mt-3 font-literary text-xl italic leading-relaxed text-[#2C2520]">
                   “
                   <EditableText
                     value={edition.authorNote}
@@ -393,20 +399,20 @@ export function BookDetailClient({
 
             {reviews.length > 0 && (
               <div className="space-y-4 pt-4">
-                <h2 className="font-literary text-2xl text-[#F1EBDD]">
+                <h2 className="font-literary text-2xl font-semibold text-[#1F1B18]">
                   {t.home.reviewsHeading}
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/35 p-5"
+                      className="literary-card rounded-xl p-5"
                     >
-                      <Quote className="h-4 w-4 text-[#D4C5A5]/60" />
-                      <p className="mt-2 font-literary text-base italic text-[#F1EBDD]/85">
+                      <Quote className="h-4 w-4 text-[#C2592B]" />
+                      <p className="mt-2 font-literary text-base italic text-[#2C2520]">
                         “{pickText(rev.quote, locale)}”
                       </p>
-                      <p className="mt-3 text-xs text-[#D4C5A5]">
+                      <p className="mt-3 text-xs font-semibold text-[#2B4C7E]">
                         — {rev.readerName}, {rev.location}
                       </p>
                     </div>
@@ -422,19 +428,19 @@ export function BookDetailClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           onClick={() => setExcerptOpen(false)}
         >
           <div
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#D4C5A5]/30 bg-[#191817] p-7 sm:p-10"
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DFD1BE] bg-[#FFFDF9] p-7 text-[#1F1B18] shadow-2xl sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#D4C5A5]/15 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E5DACB] pb-4">
               <div>
-                <p className="text-[11px] tracking-[0.22em] text-[#D4C5A5] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.22em] text-[#C2592B] uppercase">
                   {t.book.previewExcerpt}
                 </p>
-                <h3 className="mt-1 font-literary text-2xl text-[#F1EBDD] sm:text-3xl">
+                <h3 className="mt-1 font-literary text-2xl font-semibold text-[#1F1B18] sm:text-3xl">
                   {edition.title}
                 </h3>
               </div>
@@ -442,12 +448,12 @@ export function BookDetailClient({
                 type="button"
                 aria-label={t.book.closePreview}
                 onClick={() => setExcerptOpen(false)}
-                className="rounded-full border border-[#D4C5A5]/25 p-2 text-[#F1EBDD]/75 hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                className="rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-2 text-[#4E463F] hover:border-[#C2592B] hover:text-[#C2592B]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-6 space-y-5 font-literary text-xl leading-[1.9] text-[#F1EBDD]/90">
+            <div className="mt-6 space-y-5 font-literary text-xl leading-[1.9] text-[#2C2520]">
               {edition.sampleExcerpt.split("\n\n").map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
@@ -460,21 +466,21 @@ export function BookDetailClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
           onClick={() => setSpreadOpen(false)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-[#D4C5A5]/30 bg-[#151515] p-4 sm:p-6"
+            className="max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-[#DFD1BE] bg-[#FFFDF9] p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs tracking-[0.2em] text-[#D4C5A5] uppercase">
+              <p className="text-xs font-semibold tracking-[0.2em] text-[#C2592B] uppercase">
                 {edition.title} — {t.book.viewFullSpread}
               </p>
               <button
                 type="button"
                 onClick={() => setSpreadOpen(false)}
-                className="rounded-full border border-[#D4C5A5]/25 p-1.5 text-[#F1EBDD]/80 hover:text-[#D4C5A5]"
+                className="rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-1.5 text-[#4E463F] hover:text-[#C2592B]"
               >
                 <X className="h-4 w-4" />
               </button>

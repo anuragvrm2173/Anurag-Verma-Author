@@ -59,7 +59,7 @@ export function Footer({ books }: { books: Book[] }) {
   const t = UI_COPY[locale];
 
   return (
-    <footer className="border-t border-[#D4C5A5]/15 bg-[#111110] text-[#F1EBDD]">
+    <footer className="border-t border-[#DFD1BE] bg-gradient-to-b from-[#F4ECE0] to-[#EDE2D2] text-[#1F1B18]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Author Intro */}
@@ -68,18 +68,18 @@ export function Footer({ books }: { books: Book[] }) {
               <img
                 src="/images/av-emblem.jpg"
                 alt="Anurag Verma Emblem"
-                className="h-11 w-11 rounded-full border border-[#D4C5A5]/40 object-cover"
+                className="h-11 w-11 rounded-full border border-[#C2592B]/40 object-cover shadow-sm"
               />
               <div>
-                <p className="font-literary text-2xl tracking-[0.18em] text-[#F1EBDD] uppercase">
+                <p className="font-literary text-2xl font-semibold tracking-[0.16em] text-[#1F1B18] uppercase">
                   {pickText(settings.authorName, locale)}
                 </p>
-                <p className="mt-1 text-[10px] tracking-[0.26em] text-[#D4C5A5] uppercase">
+                <p className="mt-1 text-[10px] font-semibold tracking-[0.24em] text-[#C2592B] uppercase">
                   {pickText(settings.authorTitle, locale)}
                 </p>
               </div>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-[#F1EBDD]/70">
+            <p className="mt-4 text-sm leading-relaxed text-[#4E463F]">
               <EditableBilingual
                 value={settings.heroQuote}
                 label="Footer Quote"
@@ -96,7 +96,7 @@ export function Footer({ books }: { books: Book[] }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Instagram"
-                  className="rounded-full border border-[#D4C5A5]/25 p-2 text-[#D4C5A5] transition hover:border-[#D4C5A5] hover:bg-[#D4C5A5]/10"
+                  className="rounded-full border border-[#9E3B52]/30 bg-[#FCEEF2] p-2 text-[#9E3B52] transition hover:bg-[#9E3B52] hover:text-white"
                 >
                   <InstagramIcon className="h-4 w-4" />
                 </a>
@@ -107,7 +107,7 @@ export function Footer({ books }: { books: Book[] }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="YouTube"
-                  className="rounded-full border border-[#D4C5A5]/25 p-2 text-[#D4C5A5] transition hover:border-[#D4C5A5] hover:bg-[#D4C5A5]/10"
+                  className="rounded-full border border-[#C2592B]/30 bg-[#FFF1E6] p-2 text-[#C2592B] transition hover:bg-[#C2592B] hover:text-white"
                 >
                   <YoutubeIcon className="h-4 w-4" />
                 </a>
@@ -118,7 +118,7 @@ export function Footer({ books }: { books: Book[] }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Goodreads"
-                  className="rounded-full border border-[#D4C5A5]/25 p-2 text-[#D4C5A5] transition hover:border-[#D4C5A5] hover:bg-[#D4C5A5]/10"
+                  className="rounded-full border border-[#2E6F5E]/30 bg-[#EAF6F1] p-2 text-[#2E6F5E] transition hover:bg-[#2E6F5E] hover:text-white"
                 >
                   <BookOpen className="h-4 w-4" />
                 </a>
@@ -127,7 +127,7 @@ export function Footer({ books }: { books: Book[] }) {
                 <a
                   href={`mailto:${settings.contactEmail}`}
                   aria-label="Email"
-                  className="rounded-full border border-[#D4C5A5]/25 p-2 text-[#D4C5A5] transition hover:border-[#D4C5A5] hover:bg-[#D4C5A5]/10"
+                  className="rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] p-2 text-[#2B4C7E] transition hover:bg-[#2B4C7E] hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -137,42 +137,42 @@ export function Footer({ books }: { books: Book[] }) {
 
           {/* Navigation */}
           <div>
-            <h3 className="text-xs font-medium tracking-[0.2em] text-[#D4C5A5] uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#C2592B] uppercase">
               {t.footer.quickLinks}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#F1EBDD]/75">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#4E463F]">
               <li>
-                <Link href="/" className="hover:text-[#D4C5A5]">
+                <Link href="/" className="hover:text-[#C2592B]">
                   {t.nav.home}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#D4C5A5]">
+                <Link href="/about" className="hover:text-[#C2592B]">
                   {t.nav.about}
                 </Link>
               </li>
               <li>
-                <Link href="/books" className="hover:text-[#D4C5A5]">
+                <Link href="/books" className="hover:text-[#C2592B]">
                   {t.nav.books}
                 </Link>
               </li>
               <li>
-                <Link href="/stories" className="hover:text-[#D4C5A5]">
+                <Link href="/stories" className="hover:text-[#C2592B]">
                   {t.nav.stories}
                 </Link>
               </li>
               <li>
-                <Link href="/journey" className="hover:text-[#D4C5A5]">
+                <Link href="/journey" className="hover:text-[#C2592B]">
                   {t.nav.journey}
                 </Link>
               </li>
               <li>
-                <Link href="/publisher" className="hover:text-[#D4C5A5]">
+                <Link href="/publisher" className="hover:text-[#C2592B]">
                   {t.nav.publisher}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#D4C5A5]">
+                <Link href="/contact" className="hover:text-[#C2592B]">
                   {t.nav.contact}
                 </Link>
               </li>
@@ -181,10 +181,10 @@ export function Footer({ books }: { books: Book[] }) {
 
           {/* Books */}
           <div>
-            <h3 className="text-xs font-medium tracking-[0.2em] text-[#D4C5A5] uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#2B4C7E] uppercase">
               {t.footer.booksTitle}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#F1EBDD]/75">
+            <ul className="mt-4 space-y-3 text-sm text-[#4E463F]">
               {books.map((book) => {
                 const ed =
                   locale === "hi" && book.editions.hi.enabled
@@ -196,10 +196,16 @@ export function Footer({ books }: { books: Book[] }) {
                       href={`/books/${book.slug}`}
                       className="group flex flex-col"
                     >
-                      <span className="transition group-hover:text-[#D4C5A5]">
+                      <span className="font-medium text-[#1F1B18] transition group-hover:text-[#2B4C7E]">
                         {ed.title}
                       </span>
-                      <span className="text-[11px] text-[#D4C5A5]/60">
+                      <span
+                        className={`text-[11px] font-medium ${
+                          book.status === "published"
+                            ? "text-[#2E6F5E]"
+                            : "text-[#B8862D]"
+                        }`}
+                      >
                         {book.status === "published"
                           ? t.home.publishedBadge
                           : t.home.comingSoonBadge}
@@ -213,24 +219,24 @@ export function Footer({ books }: { books: Book[] }) {
 
           {/* Legal & Author Portal */}
           <div>
-            <h3 className="text-xs font-medium tracking-[0.2em] text-[#D4C5A5] uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#2E6F5E] uppercase">
               {t.footer.legalTitle}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#F1EBDD]/75">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#4E463F]">
               <li>
-                <Link href="/privacy" className="hover:text-[#D4C5A5]">
+                <Link href="/privacy" className="hover:text-[#C2592B]">
                   {t.footer.privacyPolicy}
                 </Link>
               </li>
               <li>
-                <Link href="/copyright" className="hover:text-[#D4C5A5]">
+                <Link href="/copyright" className="hover:text-[#C2592B]">
                   {t.footer.copyrightPage}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-1.5 text-[#D4C5A5]/80 hover:text-[#D4C5A5]"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#2B4C7E] hover:text-[#C2592B]"
                 >
                   <span>{t.footer.adminPortal}</span>
                   <span>→</span>
@@ -246,7 +252,7 @@ export function Footer({ books }: { books: Book[] }) {
                       openLoginModal();
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#D4C5A5] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9E3B52] hover:underline"
                 >
                   <Pencil className="h-3 w-3" />
                   <span>
@@ -259,7 +265,7 @@ export function Footer({ books }: { books: Book[] }) {
                 </button>
               </li>
             </ul>
-            <p className="mt-6 text-xs text-[#F1EBDD]/50">
+            <p className="mt-6 text-xs text-[#7A6F64]">
               <EditableText
                 value={settings.contactEmail}
                 label="Contact Email"
@@ -271,7 +277,7 @@ export function Footer({ books }: { books: Book[] }) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#D4C5A5]/10 pt-8 text-xs text-[#F1EBDD]/50 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#DFD1BE] pt-8 text-xs text-[#7A6F64] sm:flex-row">
           <p>
             <EditableBilingual
               value={settings.copyrightNotice}
@@ -281,7 +287,7 @@ export function Footer({ books }: { books: Book[] }) {
               }}
             />
           </p>
-          <p className="tracking-wider uppercase text-[#D4C5A5]/60">
+          <p className="font-medium tracking-wider text-[#9E3B52] uppercase">
             {locale === "hi"
               ? "अंग्रेज़ी एवं हिंदी साहित्य"
               : "Bilingual Literary Edition · EN / हिं"}

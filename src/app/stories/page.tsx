@@ -10,7 +10,11 @@ export const metadata: Metadata = {
     "Short stories, emotional writings, poetry, shayari, and reflections by Anurag Verma in English and Hindi.",
 };
 
-export default function StoriesPage() {
-  const stories = getStories(false);
-  return <StoriesClient stories={stories} />;
+export default async function StoriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const [stories, sp] = await Promise.all([getStories(false), searchParams]);
+  return <StoriesClient stories={stories} initialCategory={sp.category} />;
 }

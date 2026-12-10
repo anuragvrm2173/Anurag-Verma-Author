@@ -11,7 +11,7 @@ export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  return NextResponse.json(getEnquiries());
+  return NextResponse.json(await getEnquiries());
 }
 
 export async function POST(request: NextRequest) {
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const created = createEnquiry({
+    const created = await createEnquiry({
       name: body.name.trim(),
       email: body.email.trim(),
       enquiryType: body.enquiryType || "reader",
@@ -59,7 +59,7 @@ export async function PATCH(request: NextRequest) {
     if (!body.id || !body.status) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
-    updateEnquiryStatus(body.id, body.status);
+    await updateEnquiryStatus(body.id, body.status);
     return NextResponse.json({ updated: true });
   } catch {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });

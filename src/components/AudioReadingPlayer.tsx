@@ -58,7 +58,7 @@ export function AudioReadingPlayer({
   }
 
   return (
-    <div className="rounded-2xl border border-[#D4C5A5]/25 bg-[#292725]/55 p-4 sm:p-5">
+    <div className="rounded-2xl border border-[#DFD1BE] bg-gradient-to-r from-[#FFF7EE] via-white to-[#EEF4FC]/50 p-4 shadow-sm sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {audioUrl ? (
@@ -66,7 +66,7 @@ export function AudioReadingPlayer({
               type="button"
               onClick={togglePlay}
               aria-label={playing ? "Pause audio" : "Play audio"}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4C5A5] text-[#151515] transition hover:bg-[#e6d8ba]"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C2592B] text-white shadow-sm transition hover:bg-[#a94b22]"
             >
               {playing ? (
                 <Pause className="h-4 w-4" />
@@ -75,18 +75,18 @@ export function AudioReadingPlayer({
               )}
             </button>
           ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4C5A5]/30 bg-[#151515] text-[#D4C5A5]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C2592B]/30 bg-[#FFF1E6] text-[#C2592B]">
               <Headphones className="h-4 w-4" />
             </div>
           )}
 
           <div>
-            <p className="text-[10px] tracking-[0.22em] text-[#D4C5A5] uppercase">
+            <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C2592B] uppercase">
               {locale === "hi"
                 ? "लेखक की आवाज़ में सुनें"
                 : "Listen to the Author"}
             </p>
-            <p className="text-sm font-medium text-[#F1EBDD]">
+            <p className="text-sm font-semibold text-[#1F1B18]">
               {audioUrl
                 ? title
                 : locale === "hi"
@@ -98,7 +98,7 @@ export function AudioReadingPlayer({
 
         {editMode && onSaveAudio && (
           <div className="flex items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#D4C5A5]/40 px-3.5 py-1.5 text-[11px] text-[#D4C5A5] uppercase hover:bg-[#D4C5A5] hover:text-[#151515]">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C2592B]/35 bg-[#FFF1E6] px-3.5 py-1.5 text-[11px] font-medium text-[#C2592B] uppercase hover:bg-[#C2592B] hover:text-white">
               <Upload className="h-3 w-3" />
               <span>
                 {uploading

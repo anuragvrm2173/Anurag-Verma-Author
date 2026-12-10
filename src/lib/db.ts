@@ -1,8 +1,9 @@
-import { DatabaseSync } from "node:sqlite";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import crypto from "node:crypto";
+import { DatabaseSync } from "node:sqlite";
 import {
   DEFAULT_BOOKS,
   DEFAULT_JOURNEY,
@@ -21,7 +22,233 @@ import type {
   Subscriber,
 } from "./types";
 
-function resolveDbPath(): { dir: string; file: string } {
+function getPostgresUrl(): string | undefined {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
+}
+
+declare global {
+  var __pgSql: NeonQueryFunction<false, false> | undefined;
+  var __pgInitPromise: Promise<void> | undefined;
+  var __pgDisabledLocal: boolean | undefined;
+  var __authorDb: DatabaseSync | undefined;
+  var __authorDbInitialized: boolean | undefined;
+}
+
+function getPg(): NeonQueryFunction<false, false> {
+  if (!globalThis.__pgSql) {
+    const url = getPostgresUrl();
+    if (!url) {
+      throw new Error("DATABASE_URL is not configured.");
+    }
+    globalThis.__pgSql = neon(url);
+  }
+  return globalThis.__pgSql;
+}
+
+async function ensurePgInitialized(): Promise<NeonQueryFunction<false, false>> {
+  const sql = getPg();
+  if (!globalThis.__pgInitPromise) {
+    globalThis.__pgInitPromise = (async () => {
+      await sql`
+        CREATE TABLE IF NOT EXISTS site_settings (
+          id INTEGER PRIMARY KEY CHECK (id = 1),
+          data TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS books (
+          id TEXT PRIMARY KEY,
+          slug TEXT UNIQUE NOT NULL,
+          status TEXT NOT NULL,
+          featured INTEGER NOT NULL DEFAULT 0,
+          sort_order INTEGER NOT NULL DEFAULT 0,
+          data TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS stories (
+          id TEXT PRIMARY KEY,
+          slug TEXT UNIQUE NOT NULL,
+          language TEXT NOT NULL,
+          category TEXT NOT NULL,
+          is_published INTEGER NOT NULL DEFAULT 1,
+          featured INTEGER NOT NULL DEFAULT 0,
+          views INTEGER NOT NULL DEFAULT 0,
+          published_date TEXT NOT NULL,
+          data TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS journey (
+          id TEXT PRIMARY KEY,
+          sort_order INTEGER NOT NULL DEFAULT 0,
+          data TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS reviews (
+          id TEXT PRIMARY KEY,
+          data TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS enquiries (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          email TEXT NOT NULL,
+          enquiry_type TEXT NOT NULL,
+          subject TEXT NOT NULL,
+          message TEXT NOT NULL,
+          status TEXT NOT NULL DEFAULT 'unread',
+          created_at TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS subscribers (
+          id TEXT PRIMARY KEY,
+          email TEXT UNIQUE NOT NULL,
+          name TEXT NOT NULL DEFAULT '',
+          preferred_language TEXT NOT NULL DEFAULT 'en',
+          book_interests TEXT NOT NULL DEFAULT '[]',
+          created_at TEXT NOT NULL
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS analytics (
+          key TEXT PRIMARY KEY,
+          count INTEGER NOT NULL DEFAULT 0
+        )
+      `;
+
+      const now = new Date().toISOString();
+
+      const settingsRows = (await sql`
+        SELECT id FROM site_settings WHERE id = 1
+      `) as { id: number }[];
+      if (settingsRows.length === 0) {
+        await sql`
+          INSERT INTO site_settings (id, data, updated_at)
+          VALUES (1, ${JSON.stringify(DEFAULT_SITE_SETTINGS)}, ${now})
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+
+      const [bookCnt] = (await sql`SELECT COUNT(*)::int AS cnt FROM books`) as {
+        cnt: number;
+      }[];
+      if (!bookCnt || bookCnt.cnt === 0) {
+        for (const book of DEFAULT_BOOKS) {
+          await sql`
+            INSERT INTO books (id, slug, status, featured, sort_order, data, created_at, updated_at)
+            VALUES (
+              ${book.id},
+              ${book.slug},
+              ${book.status},
+              ${book.featured ? 1 : 0},
+              ${book.sortOrder},
+              ${JSON.stringify(book)},
+              ${book.createdAt},
+              ${book.updatedAt}
+            )
+            ON CONFLICT (id) DO NOTHING
+          `;
+        }
+      }
+
+      const [storyCnt] =
+        (await sql`SELECT COUNT(*)::int AS cnt FROM stories`) as {
+          cnt: number;
+        }[];
+      if (!storyCnt || storyCnt.cnt === 0) {
+        for (const story of DEFAULT_STORIES) {
+          await sql`
+            INSERT INTO stories (id, slug, language, category, is_published, featured, views, published_date, data, created_at, updated_at)
+            VALUES (
+              ${story.id},
+              ${story.slug},
+              ${story.language},
+              ${story.category},
+              ${story.isPublished ? 1 : 0},
+              ${story.featured ? 1 : 0},
+              ${story.views},
+              ${story.publishedDate},
+              ${JSON.stringify(story)},
+              ${story.createdAt},
+              ${story.updatedAt}
+            )
+            ON CONFLICT (id) DO NOTHING
+          `;
+        }
+      }
+
+      const [journeyCnt] =
+        (await sql`SELECT COUNT(*)::int AS cnt FROM journey`) as {
+          cnt: number;
+        }[];
+      if (!journeyCnt || journeyCnt.cnt === 0) {
+        for (const item of DEFAULT_JOURNEY) {
+          await sql`
+            INSERT INTO journey (id, sort_order, data)
+            VALUES (${item.id}, ${item.sortOrder}, ${JSON.stringify(item)})
+            ON CONFLICT (id) DO NOTHING
+          `;
+        }
+      }
+
+      const [reviewCnt] =
+        (await sql`SELECT COUNT(*)::int AS cnt FROM reviews`) as {
+          cnt: number;
+        }[];
+      if (!reviewCnt || reviewCnt.cnt === 0) {
+        for (const rev of DEFAULT_REVIEWS) {
+          await sql`
+            INSERT INTO reviews (id, data)
+            VALUES (${rev.id}, ${JSON.stringify(rev)})
+            ON CONFLICT (id) DO NOTHING
+          `;
+        }
+      }
+
+      await sql`
+        INSERT INTO analytics (key, count)
+        VALUES ('site_visits', 1240)
+        ON CONFLICT (key) DO NOTHING
+      `;
+    })().catch((err) => {
+      globalThis.__pgInitPromise = undefined;
+      throw err;
+    });
+  }
+  await globalThis.__pgInitPromise;
+  return sql;
+}
+
+async function getPgIfReady(): Promise<NeonQueryFunction<false, false> | null> {
+  if (!getPostgresUrl()) return null;
+  if (!process.env.VERCEL && globalThis.__pgDisabledLocal) return null;
+  try {
+    return await ensurePgInitialized();
+  } catch (err) {
+    if (!process.env.VERCEL) {
+      globalThis.__pgDisabledLocal = true;
+      console.warn(
+        "[db] Neon Postgres unreachable locally; falling back to SQLite:",
+        err instanceof Error ? err.message : err
+      );
+      return null;
+    }
+    throw err;
+  }
+}
+
+/* ---------------- Local SQLite fallback when DATABASE_URL is absent ---------------- */
+
+function resolveSqlitePath(): { dir: string; file: string } {
   if (process.env.VERCEL) {
     const dir = path.join(os.tmpdir(), "anurag-author-data");
     return { dir, file: path.join(dir, "author.db") };
@@ -39,13 +266,8 @@ function resolveDbPath(): { dir: string; file: string } {
   }
 }
 
-declare global {
-  var __authorDb: DatabaseSync | undefined;
-  var __authorDbInitialized: boolean | undefined;
-}
-
-function getDb(): DatabaseSync {
-  const { dir, file } = resolveDbPath();
+function getSqlite(): DatabaseSync {
+  const { dir, file } = resolveSqlitePath();
   if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
     fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
   }
@@ -54,25 +276,24 @@ function getDb(): DatabaseSync {
     try {
       globalThis.__authorDb.exec("PRAGMA journal_mode = WAL;");
     } catch {
-      // Fallback to default journal mode if WAL is unsupported on tmpfs
+      // Fallback
     }
     globalThis.__authorDb.exec("PRAGMA foreign_keys = ON;");
   }
   if (!globalThis.__authorDbInitialized) {
-    initializeSchema(globalThis.__authorDb);
+    initializeSqliteSchema(globalThis.__authorDb);
     globalThis.__authorDbInitialized = true;
   }
   return globalThis.__authorDb;
 }
 
-function initializeSchema(db: DatabaseSync) {
+function initializeSqliteSchema(db: DatabaseSync) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS site_settings (
       id INTEGER PRIMARY KEY CHECK (id = 1),
       data TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS books (
       id TEXT PRIMARY KEY,
       slug TEXT UNIQUE NOT NULL,
@@ -83,7 +304,6 @@ function initializeSchema(db: DatabaseSync) {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS stories (
       id TEXT PRIMARY KEY,
       slug TEXT UNIQUE NOT NULL,
@@ -97,18 +317,15 @@ function initializeSchema(db: DatabaseSync) {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS journey (
       id TEXT PRIMARY KEY,
       sort_order INTEGER NOT NULL DEFAULT 0,
       data TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS reviews (
       id TEXT PRIMARY KEY,
       data TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS enquiries (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
@@ -119,7 +336,6 @@ function initializeSchema(db: DatabaseSync) {
       status TEXT NOT NULL DEFAULT 'unread',
       created_at TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS subscribers (
       id TEXT PRIMARY KEY,
       email TEXT UNIQUE NOT NULL,
@@ -128,43 +344,27 @@ function initializeSchema(db: DatabaseSync) {
       book_interests TEXT NOT NULL DEFAULT '[]',
       created_at TEXT NOT NULL
     );
-
     CREATE TABLE IF NOT EXISTS analytics (
       key TEXT PRIMARY KEY,
       count INTEGER NOT NULL DEFAULT 0
     );
   `);
 
-  // Safe migration for existing databases missing book_interests
-  const subCols = db
-    .prepare("PRAGMA table_info(subscribers)")
-    .all() as { name: string }[];
-  if (!subCols.some((c) => c.name === "book_interests")) {
-    db.exec(
-      "ALTER TABLE subscribers ADD COLUMN book_interests TEXT NOT NULL DEFAULT '[]';"
+  const now = new Date().toISOString();
+  const settingsRow = db.prepare("SELECT id FROM site_settings WHERE id = 1").get();
+  if (!settingsRow) {
+    db.prepare("INSERT INTO site_settings (id, data, updated_at) VALUES (1, ?, ?)").run(
+      JSON.stringify(DEFAULT_SITE_SETTINGS),
+      now
     );
   }
-
-  const now = new Date().toISOString();
-
-  const settingsRow = db
-    .prepare("SELECT id FROM site_settings WHERE id = 1")
-    .get();
-  if (!settingsRow) {
-    db.prepare(
-      "INSERT INTO site_settings (id, data, updated_at) VALUES (1, ?, ?)"
-    ).run(JSON.stringify(DEFAULT_SITE_SETTINGS), now);
-  }
-
-  const bookCount = db
-    .prepare("SELECT COUNT(*) as cnt FROM books")
-    .get() as { cnt: number };
+  const bookCount = db.prepare("SELECT COUNT(*) as cnt FROM books").get() as { cnt: number };
   if (bookCount.cnt === 0) {
-    const insertBook = db.prepare(
+    const stmt = db.prepare(
       "INSERT INTO books (id, slug, status, featured, sort_order, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
     );
     for (const book of DEFAULT_BOOKS) {
-      insertBook.run(
+      stmt.run(
         book.id,
         book.slug,
         book.status,
@@ -176,16 +376,13 @@ function initializeSchema(db: DatabaseSync) {
       );
     }
   }
-
-  const storyCount = db
-    .prepare("SELECT COUNT(*) as cnt FROM stories")
-    .get() as { cnt: number };
+  const storyCount = db.prepare("SELECT COUNT(*) as cnt FROM stories").get() as { cnt: number };
   if (storyCount.cnt === 0) {
-    const insertStory = db.prepare(
+    const stmt = db.prepare(
       "INSERT INTO stories (id, slug, language, category, is_published, featured, views, published_date, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     );
     for (const story of DEFAULT_STORIES) {
-      insertStory.run(
+      stmt.run(
         story.id,
         story.slug,
         story.language,
@@ -200,72 +397,96 @@ function initializeSchema(db: DatabaseSync) {
       );
     }
   }
-
-  const journeyCount = db
-    .prepare("SELECT COUNT(*) as cnt FROM journey")
-    .get() as { cnt: number };
+  const journeyCount = db.prepare("SELECT COUNT(*) as cnt FROM journey").get() as { cnt: number };
   if (journeyCount.cnt === 0) {
-    const insertJourney = db.prepare(
-      "INSERT INTO journey (id, sort_order, data) VALUES (?, ?, ?)"
-    );
+    const stmt = db.prepare("INSERT INTO journey (id, sort_order, data) VALUES (?, ?, ?)");
     for (const item of DEFAULT_JOURNEY) {
-      insertJourney.run(item.id, item.sortOrder, JSON.stringify(item));
+      stmt.run(item.id, item.sortOrder, JSON.stringify(item));
     }
   }
-
-  const reviewCount = db
-    .prepare("SELECT COUNT(*) as cnt FROM reviews")
-    .get() as { cnt: number };
+  const reviewCount = db.prepare("SELECT COUNT(*) as cnt FROM reviews").get() as { cnt: number };
   if (reviewCount.cnt === 0) {
-    const insertReview = db.prepare(
-      "INSERT INTO reviews (id, data) VALUES (?, ?)"
-    );
+    const stmt = db.prepare("INSERT INTO reviews (id, data) VALUES (?, ?)");
     for (const rev of DEFAULT_REVIEWS) {
-      insertReview.run(rev.id, JSON.stringify(rev));
+      stmt.run(rev.id, JSON.stringify(rev));
     }
   }
-
-  db.prepare(
-    "INSERT OR IGNORE INTO analytics (key, count) VALUES ('site_visits', 1240)"
-  ).run();
+  db.prepare("INSERT OR IGNORE INTO analytics (key, count) VALUES ('site_visits', 1240)").run();
 }
 
-export function getSiteSettings(): SiteSettings {
-  const db = getDb();
-  const row = db
-    .prepare("SELECT data FROM site_settings WHERE id = 1")
-    .get() as { data: string } | undefined;
+/* ---------------- Public Async Data API ---------------- */
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`SELECT data FROM site_settings WHERE id = 1`) as {
+      data: string;
+    }[];
+    if (!rows[0]) return DEFAULT_SITE_SETTINGS;
+    return { ...DEFAULT_SITE_SETTINGS, ...JSON.parse(rows[0].data) };
+  }
+  const db = getSqlite();
+  const row = db.prepare("SELECT data FROM site_settings WHERE id = 1").get() as
+    | { data: string }
+    | undefined;
   if (!row) return DEFAULT_SITE_SETTINGS;
   return { ...DEFAULT_SITE_SETTINGS, ...JSON.parse(row.data) };
 }
 
-export function updateSiteSettings(settings: SiteSettings): SiteSettings {
-  const db = getDb();
+export async function updateSiteSettings(
+  settings: SiteSettings
+): Promise<SiteSettings> {
   const now = new Date().toISOString();
+  const payload = JSON.stringify(settings);
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`
+      INSERT INTO site_settings (id, data, updated_at)
+      VALUES (1, ${payload}, ${now})
+      ON CONFLICT (id) DO UPDATE SET
+        data = EXCLUDED.data,
+        updated_at = EXCLUDED.updated_at
+    `;
+    return settings;
+  }
+  const db = getSqlite();
   db.prepare(
     "INSERT INTO site_settings (id, data, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at"
-  ).run(JSON.stringify(settings), now);
+  ).run(payload, now);
   return settings;
 }
 
-export function getBooks(): Book[] {
-  const db = getDb();
+export async function getBooks(): Promise<Book[]> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`
+      SELECT data FROM books ORDER BY sort_order ASC, created_at ASC
+    `) as { data: string }[];
+    return rows.map((r) => JSON.parse(r.data) as Book);
+  }
+  const db = getSqlite();
   const rows = db
     .prepare("SELECT data FROM books ORDER BY sort_order ASC, created_at ASC")
     .all() as { data: string }[];
   return rows.map((r) => JSON.parse(r.data) as Book);
 }
 
-export function getBookBySlug(slug: string): Book | null {
-  const db = getDb();
+export async function getBookBySlug(slug: string): Promise<Book | null> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`SELECT data FROM books WHERE slug = ${slug}`) as {
+      data: string;
+    }[];
+    return rows[0] ? (JSON.parse(rows[0].data) as Book) : null;
+  }
+  const db = getSqlite();
   const row = db
     .prepare("SELECT data FROM books WHERE slug = ?")
     .get(slug) as { data: string } | undefined;
   return row ? (JSON.parse(row.data) as Book) : null;
 }
 
-export function saveBook(book: Book): Book {
-  const db = getDb();
+export async function saveBook(book: Book): Promise<Book> {
   const now = new Date().toISOString();
   const record: Book = {
     ...book,
@@ -273,6 +494,32 @@ export function saveBook(book: Book): Book {
     createdAt: book.createdAt || now,
     updatedAt: now,
   };
+  const payload = JSON.stringify(record);
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`
+      INSERT INTO books (id, slug, status, featured, sort_order, data, created_at, updated_at)
+      VALUES (
+        ${record.id},
+        ${record.slug},
+        ${record.status},
+        ${record.featured ? 1 : 0},
+        ${record.sortOrder},
+        ${payload},
+        ${record.createdAt},
+        ${record.updatedAt}
+      )
+      ON CONFLICT (id) DO UPDATE SET
+        slug = EXCLUDED.slug,
+        status = EXCLUDED.status,
+        featured = EXCLUDED.featured,
+        sort_order = EXCLUDED.sort_order,
+        data = EXCLUDED.data,
+        updated_at = EXCLUDED.updated_at
+    `;
+    return record;
+  }
+  const db = getSqlite();
   db.prepare(
     `INSERT INTO books (id, slug, status, featured, sort_order, data, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -289,47 +536,69 @@ export function saveBook(book: Book): Book {
     record.status,
     record.featured ? 1 : 0,
     record.sortOrder,
-    JSON.stringify(record),
+    payload,
     record.createdAt,
     record.updatedAt
   );
   return record;
 }
 
-export function deleteBook(id: string): void {
-  const db = getDb();
+export async function deleteBook(id: string): Promise<void> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`DELETE FROM books WHERE id = ${id}`;
+    return;
+  }
+  const db = getSqlite();
   db.prepare("DELETE FROM books WHERE id = ?").run(id);
 }
 
-export function getStories(includeUnpublished = false): Story[] {
-  const db = getDb();
-  const sql = includeUnpublished
+export async function getStories(includeUnpublished = false): Promise<Story[]> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (
+      includeUnpublished
+        ? await sql`SELECT data, views FROM stories ORDER BY published_date DESC, created_at DESC`
+        : await sql`SELECT data, views FROM stories WHERE is_published = 1 ORDER BY published_date DESC, created_at DESC`
+    ) as { data: string; views: number }[];
+    return rows.map((r) => ({ ...(JSON.parse(r.data) as Story), views: r.views }));
+  }
+  const db = getSqlite();
+  const query = includeUnpublished
     ? "SELECT data, views FROM stories ORDER BY published_date DESC, created_at DESC"
     : "SELECT data, views FROM stories WHERE is_published = 1 ORDER BY published_date DESC, created_at DESC";
-  const rows = db.prepare(sql).all() as { data: string; views: number }[];
-  return rows.map((r) => {
-    const parsed = JSON.parse(r.data) as Story;
-    return { ...parsed, views: r.views };
-  });
+  const rows = db.prepare(query).all() as { data: string; views: number }[];
+  return rows.map((r) => ({ ...(JSON.parse(r.data) as Story), views: r.views }));
 }
 
-export function getStoryBySlug(slug: string): Story | null {
-  const db = getDb();
+export async function getStoryBySlug(slug: string): Promise<Story | null> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`
+      SELECT data, views FROM stories WHERE slug = ${slug}
+    `) as { data: string; views: number }[];
+    if (!rows[0]) return null;
+    return { ...(JSON.parse(rows[0].data) as Story), views: rows[0].views };
+  }
+  const db = getSqlite();
   const row = db
     .prepare("SELECT data, views FROM stories WHERE slug = ?")
     .get(slug) as { data: string; views: number } | undefined;
   if (!row) return null;
-  const parsed = JSON.parse(row.data) as Story;
-  return { ...parsed, views: row.views };
+  return { ...(JSON.parse(row.data) as Story), views: row.views };
 }
 
-export function incrementStoryViews(slug: string): void {
-  const db = getDb();
+export async function incrementStoryViews(slug: string): Promise<void> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`UPDATE stories SET views = views + 1 WHERE slug = ${slug}`;
+    return;
+  }
+  const db = getSqlite();
   db.prepare("UPDATE stories SET views = views + 1 WHERE slug = ?").run(slug);
 }
 
-export function saveStory(story: Story): Story {
-  const db = getDb();
+export async function saveStory(story: Story): Promise<Story> {
   const now = new Date().toISOString();
   const record: Story = {
     ...story,
@@ -337,6 +606,37 @@ export function saveStory(story: Story): Story {
     createdAt: story.createdAt || now,
     updatedAt: now,
   };
+  const payload = JSON.stringify(record);
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`
+      INSERT INTO stories (id, slug, language, category, is_published, featured, views, published_date, data, created_at, updated_at)
+      VALUES (
+        ${record.id},
+        ${record.slug},
+        ${record.language},
+        ${record.category},
+        ${record.isPublished ? 1 : 0},
+        ${record.featured ? 1 : 0},
+        ${record.views || 0},
+        ${record.publishedDate},
+        ${payload},
+        ${record.createdAt},
+        ${record.updatedAt}
+      )
+      ON CONFLICT (id) DO UPDATE SET
+        slug = EXCLUDED.slug,
+        language = EXCLUDED.language,
+        category = EXCLUDED.category,
+        is_published = EXCLUDED.is_published,
+        featured = EXCLUDED.featured,
+        published_date = EXCLUDED.published_date,
+        data = EXCLUDED.data,
+        updated_at = EXCLUDED.updated_at
+    `;
+    return record;
+  }
+  const db = getSqlite();
   db.prepare(
     `INSERT INTO stories (id, slug, language, category, is_published, featured, views, published_date, data, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -358,83 +658,131 @@ export function saveStory(story: Story): Story {
     record.featured ? 1 : 0,
     record.views || 0,
     record.publishedDate,
-    JSON.stringify(record),
+    payload,
     record.createdAt,
     record.updatedAt
   );
   return record;
 }
 
-export function deleteStory(id: string): void {
-  const db = getDb();
+export async function deleteStory(id: string): Promise<void> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`DELETE FROM stories WHERE id = ${id}`;
+    return;
+  }
+  const db = getSqlite();
   db.prepare("DELETE FROM stories WHERE id = ?").run(id);
 }
 
-export function getJourney(): JourneyMilestone[] {
-  const db = getDb();
+export async function getJourney(): Promise<JourneyMilestone[]> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`SELECT data FROM journey ORDER BY sort_order ASC`) as {
+      data: string;
+    }[];
+    return rows.map((r) => JSON.parse(r.data) as JourneyMilestone);
+  }
+  const db = getSqlite();
   const rows = db
     .prepare("SELECT data FROM journey ORDER BY sort_order ASC")
     .all() as { data: string }[];
   return rows.map((r) => JSON.parse(r.data) as JourneyMilestone);
 }
 
-export function saveJourneyMilestone(
+export async function saveJourneyMilestone(
   item: JourneyMilestone
-): JourneyMilestone {
-  const db = getDb();
+): Promise<JourneyMilestone> {
   const record: JourneyMilestone = {
     ...item,
     id: item.id || `j-${crypto.randomUUID().slice(0, 8)}`,
   };
+  const payload = JSON.stringify(record);
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`
+      INSERT INTO journey (id, sort_order, data)
+      VALUES (${record.id}, ${record.sortOrder}, ${payload})
+      ON CONFLICT (id) DO UPDATE SET
+        sort_order = EXCLUDED.sort_order,
+        data = EXCLUDED.data
+    `;
+    return record;
+  }
+  const db = getSqlite();
   db.prepare(
     `INSERT INTO journey (id, sort_order, data)
      VALUES (?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET
        sort_order = excluded.sort_order,
        data = excluded.data`
-  ).run(record.id, record.sortOrder, JSON.stringify(record));
+  ).run(record.id, record.sortOrder, payload);
   return record;
 }
 
-export function deleteJourneyMilestone(id: string): void {
-  const db = getDb();
+export async function deleteJourneyMilestone(id: string): Promise<void> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`DELETE FROM journey WHERE id = ${id}`;
+    return;
+  }
+  const db = getSqlite();
   db.prepare("DELETE FROM journey WHERE id = ?").run(id);
 }
 
-export function getReviews(): ReaderReview[] {
-  const db = getDb();
+export async function getReviews(): Promise<ReaderReview[]> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`SELECT data FROM reviews`) as { data: string }[];
+    return rows.map((r) => JSON.parse(r.data) as ReaderReview);
+  }
+  const db = getSqlite();
   const rows = db.prepare("SELECT data FROM reviews").all() as {
     data: string;
   }[];
   return rows.map((r) => JSON.parse(r.data) as ReaderReview);
 }
 
-export function saveReview(review: ReaderReview): ReaderReview {
-  const db = getDb();
+export async function saveReview(review: ReaderReview): Promise<ReaderReview> {
   const record: ReaderReview = {
     ...review,
     id: review.id || `rev-${crypto.randomUUID().slice(0, 8)}`,
   };
+  const payload = JSON.stringify(record);
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`
+      INSERT INTO reviews (id, data)
+      VALUES (${record.id}, ${payload})
+      ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data
+    `;
+    return record;
+  }
+  const db = getSqlite();
   db.prepare(
     `INSERT INTO reviews (id, data) VALUES (?, ?)
      ON CONFLICT(id) DO UPDATE SET data = excluded.data`
-  ).run(record.id, JSON.stringify(record));
+  ).run(record.id, payload);
   return record;
 }
 
-export function deleteReview(id: string): void {
-  const db = getDb();
+export async function deleteReview(id: string): Promise<void> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`DELETE FROM reviews WHERE id = ${id}`;
+    return;
+  }
+  const db = getSqlite();
   db.prepare("DELETE FROM reviews WHERE id = ?").run(id);
 }
 
-export function createEnquiry(input: {
+export async function createEnquiry(input: {
   name: string;
   email: string;
   enquiryType: Enquiry["enquiryType"];
   subject: string;
   message: string;
-}): Enquiry {
-  const db = getDb();
+}): Promise<Enquiry> {
   const record: Enquiry = {
     id: `enq-${crypto.randomUUID().slice(0, 8)}`,
     name: input.name,
@@ -445,6 +793,15 @@ export function createEnquiry(input: {
     status: "unread",
     createdAt: new Date().toISOString(),
   };
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`
+      INSERT INTO enquiries (id, name, email, enquiry_type, subject, message, status, created_at)
+      VALUES (${record.id}, ${record.name}, ${record.email}, ${record.enquiryType}, ${record.subject}, ${record.message}, ${record.status}, ${record.createdAt})
+    `;
+    return record;
+  }
+  const db = getSqlite();
   db.prepare(
     "INSERT INTO enquiries (id, name, email, enquiry_type, subject, message, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
   ).run(
@@ -460,8 +817,33 @@ export function createEnquiry(input: {
   return record;
 }
 
-export function getEnquiries(): Enquiry[] {
-  const db = getDb();
+export async function getEnquiries(): Promise<Enquiry[]> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`
+      SELECT * FROM enquiries ORDER BY created_at DESC
+    `) as {
+      id: string;
+      name: string;
+      email: string;
+      enquiry_type: Enquiry["enquiryType"];
+      subject: string;
+      message: string;
+      status: Enquiry["status"];
+      created_at: string;
+    }[];
+    return rows.map((r) => ({
+      id: r.id,
+      name: r.name,
+      email: r.email,
+      enquiryType: r.enquiry_type,
+      subject: r.subject,
+      message: r.message,
+      status: r.status,
+      createdAt: r.created_at,
+    }));
+  }
+  const db = getSqlite();
   const rows = db
     .prepare("SELECT * FROM enquiries ORDER BY created_at DESC")
     .all() as {
@@ -486,26 +868,79 @@ export function getEnquiries(): Enquiry[] {
   }));
 }
 
-export function updateEnquiryStatus(
+export async function updateEnquiryStatus(
   id: string,
   status: Enquiry["status"]
-): void {
-  const db = getDb();
+): Promise<void> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    await sql`UPDATE enquiries SET status = ${status} WHERE id = ${id}`;
+    return;
+  }
+  const db = getSqlite();
   db.prepare("UPDATE enquiries SET status = ? WHERE id = ?").run(status, id);
 }
 
-export function addSubscriber(
+export async function addSubscriber(
   email: string,
   name = "",
   preferredLanguage: Locale = "en",
   bookInterest = ""
-): Subscriber {
-  const db = getDb();
+): Promise<Subscriber> {
   const normalized = email.toLowerCase().trim();
+  const trimmedName = name.trim();
+  const id = `sub-${crypto.randomUUID().slice(0, 8)}`;
+  const now = new Date().toISOString();
+
+  const sql = await getPgIfReady();
+  if (sql) {
+    const existingRows = (await sql`
+      SELECT book_interests FROM subscribers WHERE email = ${normalized}
+    `) as { book_interests?: string }[];
+    let interests: string[] = [];
+    if (existingRows[0]?.book_interests) {
+      try {
+        interests = JSON.parse(existingRows[0].book_interests) as string[];
+      } catch {
+        interests = [];
+      }
+    }
+    if (bookInterest && !interests.includes(bookInterest)) {
+      interests.push(bookInterest);
+    }
+    await sql`
+      INSERT INTO subscribers (id, email, name, preferred_language, book_interests, created_at)
+      VALUES (${id}, ${normalized}, ${trimmedName}, ${preferredLanguage}, ${JSON.stringify(interests)}, ${now})
+      ON CONFLICT (email) DO UPDATE SET
+        name = CASE WHEN EXCLUDED.name != '' THEN EXCLUDED.name ELSE subscribers.name END,
+        preferred_language = EXCLUDED.preferred_language,
+        book_interests = EXCLUDED.book_interests
+    `;
+    const rows = (await sql`
+      SELECT * FROM subscribers WHERE email = ${normalized}
+    `) as {
+      id: string;
+      email: string;
+      name: string;
+      preferred_language: Locale;
+      book_interests: string;
+      created_at: string;
+    }[];
+    const row = rows[0];
+    return {
+      id: row.id,
+      email: row.email,
+      name: row.name,
+      preferredLanguage: row.preferred_language,
+      bookInterests: JSON.parse(row.book_interests || "[]") as string[],
+      createdAt: row.created_at,
+    };
+  }
+
+  const db = getSqlite();
   const existing = db
     .prepare("SELECT book_interests FROM subscribers WHERE email = ?")
     .get(normalized) as { book_interests?: string } | undefined;
-
   let interests: string[] = [];
   if (existing?.book_interests) {
     try {
@@ -517,9 +952,6 @@ export function addSubscriber(
   if (bookInterest && !interests.includes(bookInterest)) {
     interests.push(bookInterest);
   }
-
-  const id = `sub-${crypto.randomUUID().slice(0, 8)}`;
-  const now = new Date().toISOString();
   db.prepare(
     `INSERT INTO subscribers (id, email, name, preferred_language, book_interests, created_at)
      VALUES (?, ?, ?, ?, ?, ?)
@@ -530,7 +962,7 @@ export function addSubscriber(
   ).run(
     id,
     normalized,
-    name.trim(),
+    trimmedName,
     preferredLanguage,
     JSON.stringify(interests),
     now
@@ -555,8 +987,29 @@ export function addSubscriber(
   };
 }
 
-export function getSubscribers(): Subscriber[] {
-  const db = getDb();
+export async function getSubscribers(): Promise<Subscriber[]> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`
+      SELECT * FROM subscribers ORDER BY created_at DESC
+    `) as {
+      id: string;
+      email: string;
+      name: string;
+      preferred_language: Locale;
+      book_interests?: string;
+      created_at: string;
+    }[];
+    return rows.map((r) => ({
+      id: r.id,
+      email: r.email,
+      name: r.name,
+      preferredLanguage: r.preferred_language,
+      bookInterests: JSON.parse(r.book_interests || "[]") as string[],
+      createdAt: r.created_at,
+    }));
+  }
+  const db = getSqlite();
   const rows = db
     .prepare("SELECT * FROM subscribers ORDER BY created_at DESC")
     .all() as {
@@ -577,8 +1030,18 @@ export function getSubscribers(): Subscriber[] {
   }));
 }
 
-export function recordVisit(key = "site_visits"): number {
-  const db = getDb();
+export async function recordVisit(key = "site_visits"): Promise<number> {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const rows = (await sql`
+      INSERT INTO analytics (key, count)
+      VALUES (${key}, 1)
+      ON CONFLICT (key) DO UPDATE SET count = analytics.count + 1
+      RETURNING count
+    `) as { count: number }[];
+    return rows[0]?.count ?? 0;
+  }
+  const db = getSqlite();
   db.prepare(
     "INSERT INTO analytics (key, count) VALUES (?, 1) ON CONFLICT(key) DO UPDATE SET count = count + 1"
   ).run(key);
@@ -588,8 +1051,35 @@ export function recordVisit(key = "site_visits"): number {
   return row?.count ?? 0;
 }
 
-export function getAnalyticsSummary() {
-  const db = getDb();
+export async function getAnalyticsSummary() {
+  const sql = await getPgIfReady();
+  if (sql) {
+    const [visitRows, storyRows, bookRows, unreadRows, subRows] =
+      await Promise.all([
+        sql`SELECT count FROM analytics WHERE key = 'site_visits'`,
+        sql`SELECT COALESCE(SUM(views), 0)::int AS total, COUNT(*)::int AS cnt FROM stories`,
+        sql`SELECT COUNT(*)::int AS cnt FROM books`,
+        sql`SELECT COUNT(*)::int AS cnt FROM enquiries WHERE status = 'unread'`,
+        sql`SELECT COUNT(*)::int AS cnt FROM subscribers`,
+      ]);
+
+    const visits = (visitRows as { count: number }[])[0]?.count ?? 0;
+    const storyStats = (storyRows as { total: number; cnt: number }[])[0];
+    const booksCount = (bookRows as { cnt: number }[])[0]?.cnt ?? 0;
+    const unreadCount = (unreadRows as { cnt: number }[])[0]?.cnt ?? 0;
+    const subscribersCount = (subRows as { cnt: number }[])[0]?.cnt ?? 0;
+
+    return {
+      visits,
+      totalStoryViews: storyStats?.total ?? 0,
+      bookCount: booksCount,
+      storyCount: storyStats?.cnt ?? 0,
+      unreadEnquiries: unreadCount,
+      subscriberCount: subscribersCount,
+    };
+  }
+
+  const db = getSqlite();
   const visits =
     (
       db
@@ -610,9 +1100,7 @@ export function getAnalyticsSummary() {
   ).cnt;
   const unreadEnquiries = (
     db
-      .prepare(
-        "SELECT COUNT(*) as cnt FROM enquiries WHERE status = 'unread'"
-      )
+      .prepare("SELECT COUNT(*) as cnt FROM enquiries WHERE status = 'unread'")
       .get() as { cnt: number }
   ).cnt;
   const subscriberCount = (

@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const story = getStoryBySlug(slug);
+  const story = await getStoryBySlug(slug);
   if (!story || !story.isPublished) return { title: "Story Not Found" };
   return {
     title: story.title,
@@ -25,12 +25,12 @@ export default async function StoryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const story = getStoryBySlug(slug);
+  const story = await getStoryBySlug(slug);
   if (!story || !story.isPublished) notFound();
 
-  incrementStoryViews(slug);
+  await incrementStoryViews(slug);
 
-  const related = getStories(false)
+  const related = (await getStories(false))
     .filter((s) => s.slug !== story.slug)
     .slice(0, 2);
 

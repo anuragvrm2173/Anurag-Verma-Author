@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   BarChart3,
@@ -79,7 +79,8 @@ export function AdminDashboardClient({
   initialUploads: UploadedFile[];
 }) {
   const router = useRouter();
-  const { setEditMode, setSettings: setGlobalSettings } = useAdminEdit();
+  const [, startTransition] = useTransition();
+  const { setEditMode, setIsAdmin, setSettings: setGlobalSettings } = useAdminEdit();
   const [authenticated, setAuthenticated] = useState(initiallyAuthenticated);
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
@@ -87,6 +88,7 @@ export function AdminDashboardClient({
 
   const [tab, setTab] = useState<AdminTab>("overview");
   const [toast, setToast] = useState("");
+  const [savingAction, setSavingAction] = useState(false);
 
   const [settings, setSettings] = useState<SiteSettings>(initialSettings);
   const [books, setBooks] = useState<Book[]>(initialBooks);
@@ -155,16 +157,48 @@ export function AdminDashboardClient({
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, includeSnapshot: true }),
       });
       if (!res.ok) {
         const data = (await res.json()) as { error?: string };
         throw new Error(data.error || "Invalid password");
       }
+      const data = (await res.json()) as {
+        authenticated: boolean;
+        snapshot?: {
+          settings: SiteSettings;
+          books: Book[];
+          stories: Story[];
+          journey: JourneyMilestone[];
+          reviews: ReaderReview[];
+          enquiries: Enquiry[];
+          subscribers: Subscriber[];
+          analytics: AnalyticsSummary;
+          uploads: UploadedFile[];
+        };
+      };
+      if (data.snapshot) {
+        setSettings(data.snapshot.settings);
+        setGlobalSettings(data.snapshot.settings);
+        setBooks(data.snapshot.books);
+        setEditingBook(data.snapshot.books[0] ?? null);
+        setStories(data.snapshot.stories);
+        setEditingStory(data.snapshot.stories[0] ?? null);
+        setJourney(data.snapshot.journey);
+        setReviews(data.snapshot.reviews);
+        setEnquiries(data.snapshot.enquiries);
+        setSubscribers(data.snapshot.subscribers);
+        setAnalytics(data.snapshot.analytics);
+        setUploads(data.snapshot.uploads);
+      } else {
+        await refreshAllData();
+      }
+      setIsAdmin(true);
       setAuthenticated(true);
       setPassword("");
-      await refreshAllData();
-      router.refresh();
+      startTransition(() => {
+        router.refresh();
+      });
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : "Login failed");
     } finally {
@@ -174,8 +208,11 @@ export function AdminDashboardClient({
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
+    setIsAdmin(false);
     setAuthenticated(false);
-    router.refresh();
+    startTransition(() => {
+      router.refresh();
+    });
   }
 
   function launchVisualEditor() {
@@ -244,30 +281,51 @@ export function AdminDashboardClient({
   async function handleSaveBook(e: React.FormEvent) {
     e.preventDefault();
     if (!editingBook) return;
-    const res = await fetch("/api/books", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(editingBook),
-    });
-    if (res.ok) {
-      const saved = (await res.json()) as Book;
-      setEditingBook(saved);
-      await refreshAllData();
-      showToast("Book saved successfully.");
-    } else {
-      showToast("Failed to save book. Check slug & English title.");
+    setSavingAction(true);
+    try {
+      const res = await fetch("/api/books", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editingBook),
+      });
+      if (res.ok) {
+        const saved = (await res.json()) as Book;
+        setEditingBook(saved);
+        setBooks((prev) => {
+          const exists = prev.some((b) => b.id === saved.id);
+          const next = exists
+            ? prev.map((b) => (b.id === saved.id ? saved : b))
+            : [...prev, saved];
+          return next.sort((a, b) => a.sortOrder - b.sortOrder);
+        });
+        showToast("Book saved successfully.");
+        startTransition(() => router.refresh());
+      } else {
+        showToast("Failed to save book. Check slug & English title.");
+      }
+    } finally {
+      setSavingAction(false);
     }
   }
 
   async function handleDeleteBook(id: string) {
     if (!confirm("Delete this book from the website?")) return;
-    const res = await fetch(`/api/books?id=${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
-      setEditingBook(null);
-      await refreshAllData();
-      showToast("Book deleted.");
+    setSavingAction(true);
+    try {
+      const res = await fetch(`/api/books?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setBooks((prev) => {
+          const next = prev.filter((b) => b.id !== id);
+          setEditingBook(next[0] ?? null);
+          return next;
+        });
+        showToast("Book deleted.");
+        startTransition(() => router.refresh());
+      }
+    } finally {
+      setSavingAction(false);
     }
   }
 
@@ -298,35 +356,55 @@ export function AdminDashboardClient({
   async function handleSaveStory(e: React.FormEvent) {
     e.preventDefault();
     if (!editingStory) return;
-    const wordCount = editingStory.content.trim().split(/\s+/).length;
-    const estMinutes = Math.max(1, Math.ceil(wordCount / 180));
-    const res = await fetch("/api/stories", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...editingStory,
-        readingTimeMinutes: editingStory.readingTimeMinutes || estMinutes,
-      }),
-    });
-    if (res.ok) {
-      const saved = (await res.json()) as Story;
-      setEditingStory(saved);
-      await refreshAllData();
-      showToast("Story saved & synced to Reading Room.");
-    } else {
-      showToast("Failed to save story. Title, slug & content are required.");
+    setSavingAction(true);
+    try {
+      const wordCount = editingStory.content.trim().split(/\s+/).length;
+      const estMinutes = Math.max(1, Math.ceil(wordCount / 180));
+      const res = await fetch("/api/stories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...editingStory,
+          readingTimeMinutes: editingStory.readingTimeMinutes || estMinutes,
+        }),
+      });
+      if (res.ok) {
+        const saved = (await res.json()) as Story;
+        setEditingStory(saved);
+        setStories((prev) => {
+          const exists = prev.some((s) => s.id === saved.id);
+          return exists
+            ? prev.map((s) => (s.id === saved.id ? saved : s))
+            : [saved, ...prev];
+        });
+        showToast("Story saved & synced to Reading Room.");
+        startTransition(() => router.refresh());
+      } else {
+        showToast("Failed to save story. Title, slug & content are required.");
+      }
+    } finally {
+      setSavingAction(false);
     }
   }
 
   async function handleDeleteStory(id: string) {
     if (!confirm("Delete this story?")) return;
-    const res = await fetch(`/api/stories?id=${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
-      setEditingStory(null);
-      await refreshAllData();
-      showToast("Story deleted.");
+    setSavingAction(true);
+    try {
+      const res = await fetch(`/api/stories?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setStories((prev) => {
+          const next = prev.filter((s) => s.id !== id);
+          setEditingStory(next[0] ?? null);
+          return next;
+        });
+        showToast("Story deleted.");
+        startTransition(() => router.refresh());
+      }
+    } finally {
+      setSavingAction(false);
     }
   }
 
@@ -343,7 +421,8 @@ export function AdminDashboardClient({
         body: formData,
       });
       if (res.ok) {
-        await refreshAllData();
+        const uploaded = (await res.json()) as UploadedFile;
+        setUploads((prev) => [uploaded, ...prev]);
         showToast("Image uploaded.");
       } else {
         const err = (await res.json()) as { error?: string };
@@ -356,41 +435,72 @@ export function AdminDashboardClient({
   }
 
   async function handleSaveSettings(nextSettings = settings) {
-    const res = await fetch("/api/settings", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(nextSettings),
-    });
-    if (res.ok) {
-      const saved = (await res.json()) as SiteSettings;
-      setSettings(saved);
-      setGlobalSettings(saved);
-      showToast("Website settings updated.");
-      router.refresh();
+    setSavingAction(true);
+    try {
+      const res = await fetch("/api/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextSettings),
+      });
+      if (res.ok) {
+        const saved = (await res.json()) as SiteSettings;
+        setSettings(saved);
+        setGlobalSettings(saved);
+        showToast("Website settings updated.");
+        startTransition(() => router.refresh());
+      } else {
+        showToast("Failed to save settings.");
+      }
+    } finally {
+      setSavingAction(false);
     }
   }
 
   async function handleSaveJourneyItem(item: JourneyMilestone) {
-    const res = await fetch("/api/journey", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(item),
-    });
-    if (res.ok) {
-      await refreshAllData();
-      showToast("Journey milestone saved.");
+    setSavingAction(true);
+    try {
+      const res = await fetch("/api/journey", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item),
+      });
+      if (res.ok) {
+        const saved = (await res.json()) as JourneyMilestone;
+        setJourney((prev) => {
+          const exists = prev.some((j) => j.id === saved.id);
+          return exists
+            ? prev.map((j) => (j.id === saved.id ? saved : j))
+            : [...prev, saved].sort((a, b) => a.sortOrder - b.sortOrder);
+        });
+        showToast("Journey milestone saved.");
+        startTransition(() => router.refresh());
+      }
+    } finally {
+      setSavingAction(false);
     }
   }
 
   async function handleSaveReviewItem(rev: ReaderReview) {
-    const res = await fetch("/api/reviews", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(rev),
-    });
-    if (res.ok) {
-      await refreshAllData();
-      showToast("Reader review saved.");
+    setSavingAction(true);
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(rev),
+      });
+      if (res.ok) {
+        const saved = (await res.json()) as ReaderReview;
+        setReviews((prev) => {
+          const exists = prev.some((r) => r.id === saved.id);
+          return exists
+            ? prev.map((r) => (r.id === saved.id ? saved : r))
+            : [...prev, saved];
+        });
+        showToast("Reader review saved.");
+        startTransition(() => router.refresh());
+      }
+    } finally {
+      setSavingAction(false);
     }
   }
 
@@ -401,27 +511,30 @@ export function AdminDashboardClient({
       body: JSON.stringify({ id, status }),
     });
     if (res.ok) {
-      await refreshAllData();
+      setEnquiries((prev) =>
+        prev.map((enq) => (enq.id === id ? { ...enq, status } : enq))
+      );
       showToast(`Enquiry marked as ${status}.`);
+      startTransition(() => router.refresh());
     }
   }
 
   // LOGIN SCREEN
   if (!authenticated) {
     return (
-      <div className="cinematic-vignette flex min-h-[78vh] items-center justify-center px-4 py-16">
-        <div className="w-full max-w-md rounded-2xl border border-[#D4C5A5]/25 bg-[#292725]/60 p-8 sm:p-10 gold-glow">
+      <div className="cinematic-vignette flex min-h-[78vh] items-center justify-center px-4 py-16 text-[#1F1B18]">
+        <div className="literary-card w-full max-w-md rounded-3xl p-8 sm:p-10">
           <div className="text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D4C5A5]/35 bg-[#151515] text-[#D4C5A5]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#C2592B]/30 bg-[#FFF1E6] text-[#C2592B]">
               <Lock className="h-5 w-5" />
             </div>
-            <p className="mt-4 text-[11px] tracking-[0.26em] text-[#D4C5A5] uppercase">
+            <p className="mt-4 text-[11px] font-semibold tracking-[0.26em] text-[#C2592B] uppercase">
               Private Author Portal
             </p>
-            <h1 className="mt-2 font-literary text-3xl text-[#F1EBDD]">
+            <h1 className="mt-2 font-literary text-3xl font-semibold text-[#1F1B18]">
               Author Dashboard
             </h1>
-            <p className="mt-2 text-xs leading-relaxed text-[#F1EBDD]/70">
+            <p className="mt-2 text-xs leading-relaxed text-[#4E463F]">
               Sign in to manage books, publish stories in English & Hindi,
               upload cover artwork, and read visitor messages.
             </p>
@@ -429,7 +542,7 @@ export function AdminDashboardClient({
 
           <form onSubmit={handleLogin} className="mt-8 space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs tracking-wider text-[#D4C5A5] uppercase">
+              <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#2B4C7E] uppercase">
                 Author Passphrase
               </label>
               <input
@@ -438,26 +551,22 @@ export function AdminDashboardClient({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter passphrase"
-                className="w-full rounded-lg border border-[#D4C5A5]/25 bg-[#151515] px-4 py-3 text-sm text-[#F1EBDD] focus:border-[#D4C5A5] focus:outline-none"
+                className="w-full rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] px-4 py-3 text-sm text-[#1F1B18] focus:border-[#C2592B] focus:bg-white focus:outline-none"
               />
             </div>
 
-            {authError && <p className="text-xs text-rose-300">{authError}</p>}
+            {authError && (
+              <p className="text-xs font-semibold text-[#9E3B52]">{authError}</p>
+            )}
 
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full rounded-full bg-[#D4C5A5] py-3 text-xs font-semibold tracking-[0.18em] text-[#151515] uppercase transition hover:bg-[#e6d8ba] disabled:opacity-60"
+              className="gold-shimmer-btn w-full rounded-full py-3 text-xs font-semibold tracking-[0.18em] uppercase disabled:opacity-60"
             >
               {authLoading ? "Verifying..." : "Enter Dashboard"}
             </button>
           </form>
-
-          <p className="mt-6 text-center text-[11px] text-[#F1EBDD]/50">
-            Default local passphrase is configured via{" "}
-            <code className="text-[#D4C5A5]">ADMIN_PASSWORD</code> in{" "}
-            <code className="text-[#D4C5A5]">.env.local</code>.
-          </p>
         </div>
       </div>
     );
@@ -704,10 +813,11 @@ export function AdminDashboardClient({
                     )}
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#D4C5A5] px-5 py-2 text-xs font-semibold tracking-wider text-[#151515] uppercase"
+                      disabled={savingAction}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#D4C5A5] px-5 py-2 text-xs font-semibold tracking-wider text-[#151515] uppercase disabled:opacity-60"
                     >
                       <Save className="h-3.5 w-3.5" />
-                      <span>Save Book</span>
+                      <span>{savingAction ? "Saving..." : "Save Book"}</span>
                     </button>
                   </div>
                 </div>
@@ -1111,10 +1221,11 @@ export function AdminDashboardClient({
                     )}
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#D4C5A5] px-5 py-2 text-xs font-semibold tracking-wider text-[#151515] uppercase"
+                      disabled={savingAction}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#D4C5A5] px-5 py-2 text-xs font-semibold tracking-wider text-[#151515] uppercase disabled:opacity-60"
                     >
                       <Save className="h-3.5 w-3.5" />
-                      <span>Save Story</span>
+                      <span>{savingAction ? "Saving..." : "Save Story"}</span>
                     </button>
                   </div>
                 </div>
@@ -1399,11 +1510,12 @@ export function AdminDashboardClient({
                 </h2>
                 <button
                   type="button"
+                  disabled={savingAction}
                   onClick={() => handleSaveSettings()}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#151515] uppercase"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#151515] uppercase disabled:opacity-60"
                 >
                   <Save className="h-3.5 w-3.5" />
-                  <span>Save All Settings</span>
+                  <span>{savingAction ? "Saving..." : "Save All Settings"}</span>
                 </button>
               </div>
 

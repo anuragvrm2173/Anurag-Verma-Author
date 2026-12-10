@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import {
@@ -8,7 +9,7 @@ import {
 import type { JourneyMilestone } from "@/lib/types";
 
 export async function GET() {
-  return NextResponse.json(getJourney());
+  return NextResponse.json(await getJourney());
 }
 
 export async function POST(request: NextRequest) {
@@ -17,7 +18,9 @@ export async function POST(request: NextRequest) {
   }
   try {
     const body = (await request.json()) as JourneyMilestone;
-    const saved = saveJourneyMilestone(body);
+    const saved = await saveJourneyMilestone(body);
+    revalidatePath("/", "layout");
+    revalidatePath("/journey");
     return NextResponse.json(saved);
   } catch {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
@@ -32,6 +35,8 @@ export async function DELETE(request: NextRequest) {
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 });
   }
-  deleteJourneyMilestone(id);
+  await deleteJourneyMilestone(id);
+  revalidatePath("/", "layout");
+  revalidatePath("/journey");
   return NextResponse.json({ deleted: true });
 }

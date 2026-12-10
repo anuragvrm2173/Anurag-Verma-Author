@@ -15,8 +15,7 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ type?: string; book?: string }>;
 }) {
-  const settings = getSiteSettings();
-  const sp = await searchParams;
+  const [settings, sp] = await Promise.all([getSiteSettings(), searchParams]);
   return (
     <ContactClient
       settings={settings}

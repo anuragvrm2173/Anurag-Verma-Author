@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { BookOpen, CheckCircle2, Mail, Send } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
-import { Reveal } from "./Reveal";
 import { EditableCopy, EditableText } from "./inline/EditableText";
 import { UI_COPY } from "@/lib/i18n";
 import type { Enquiry, SiteSettings } from "@/lib/types";
@@ -117,51 +116,49 @@ export function ContactClient({
   }
 
   return (
-    <div className="cinematic-vignette py-16 md:py-24">
+    <div className="cinematic-vignette py-14 text-[#1F1B18] md:py-22">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="border-b border-[#D4C5A5]/15 pb-12">
-            <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-              <EditableCopy
-                copyKey="contact.eyebrow"
-                fallbackEn={UI_COPY.en.contact.eyebrow}
-                fallbackHi={UI_COPY.hi.contact.eyebrow}
-                label="Contact Eyebrow"
-              />
-            </p>
-            <h1 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-6xl">
-              <EditableCopy
-                copyKey="contact.title"
-                fallbackEn={UI_COPY.en.contact.title}
-                fallbackHi={UI_COPY.hi.contact.title}
-                label="Contact Page Title"
-              />
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#F1EBDD]/75 sm:text-base">
-              <EditableCopy
-                copyKey="contact.subtitle"
-                fallbackEn={UI_COPY.en.contact.subtitle}
-                fallbackHi={UI_COPY.hi.contact.subtitle}
-                label="Contact Page Subtitle"
-                multiline
-              />
-            </p>
-          </div>
-        </Reveal>
+        <div className="border-b border-[#E5DACB] pb-12">
+          <p className="text-xs font-semibold tracking-[0.26em] text-[#C2592B] uppercase">
+            <EditableCopy
+              copyKey="contact.eyebrow"
+              fallbackEn={UI_COPY.en.contact.eyebrow}
+              fallbackHi={UI_COPY.hi.contact.eyebrow}
+              label="Contact Eyebrow"
+            />
+          </p>
+          <h1 className="mt-2 font-literary text-4xl font-semibold text-[#1F1B18] sm:text-6xl">
+            <EditableCopy
+              copyKey="contact.title"
+              fallbackEn={UI_COPY.en.contact.title}
+              fallbackHi={UI_COPY.hi.contact.title}
+              label="Contact Page Title"
+            />
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4E463F] sm:text-base">
+            <EditableCopy
+              copyKey="contact.subtitle"
+              fallbackEn={UI_COPY.en.contact.subtitle}
+              fallbackHi={UI_COPY.hi.contact.subtitle}
+              label="Contact Page Subtitle"
+              multiline
+            />
+          </p>
+        </div>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#292725]/40 p-7 sm:p-10">
+          <div className="lg:col-span-7">
+            <div className="literary-card rounded-3xl p-7 sm:p-10">
               {status === "done" ? (
                 <div className="space-y-4 py-8 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#D4C5A5]" />
-                  <p className="font-literary text-2xl text-[#F1EBDD]">
+                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#2E6F5E]" />
+                  <p className="font-literary text-2xl font-semibold text-[#1F1B18]">
                     {t.successMsg}
                   </p>
                   <button
                     type="button"
                     onClick={() => setStatus("idle")}
-                    className="rounded-full border border-[#D4C5A5]/40 px-6 py-2.5 text-xs tracking-wider text-[#D4C5A5] uppercase hover:bg-[#D4C5A5] hover:text-[#151515]"
+                    className="rounded-full border border-[#2E6F5E]/35 bg-[#EAF6F1] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#2E6F5E] uppercase hover:bg-[#2E6F5E] hover:text-white"
                   >
                     {locale === "hi" ? "एक और संदेश भेजें" : "Send Another Note"}
                   </button>
@@ -170,7 +167,7 @@ export function ContactClient({
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs tracking-wider text-[#D4C5A5] uppercase">
+                      <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#C2592B] uppercase">
                         {t.nameLabel}
                       </label>
                       <input
@@ -178,11 +175,11 @@ export function ContactClient({
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full rounded-lg border border-[#D4C5A5]/25 bg-[#151515]/80 px-4 py-3 text-sm text-[#F1EBDD] focus:border-[#D4C5A5] focus:outline-none"
+                        className="w-full rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] px-4 py-3 text-sm text-[#1F1B18] focus:border-[#C2592B] focus:bg-white focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs tracking-wider text-[#D4C5A5] uppercase">
+                      <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#C2592B] uppercase">
                         {t.emailLabel}
                       </label>
                       <input
@@ -190,14 +187,14 @@ export function ContactClient({
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-lg border border-[#D4C5A5]/25 bg-[#151515]/80 px-4 py-3 text-sm text-[#F1EBDD] focus:border-[#D4C5A5] focus:outline-none"
+                        className="w-full rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] px-4 py-3 text-sm text-[#1F1B18] focus:border-[#C2592B] focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs tracking-wider text-[#D4C5A5] uppercase">
+                      <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#2B4C7E] uppercase">
                         {t.typeLabel}
                       </label>
                       <select
@@ -207,7 +204,7 @@ export function ContactClient({
                             e.target.value as Enquiry["enquiryType"]
                           )
                         }
-                        className="w-full rounded-lg border border-[#D4C5A5]/25 bg-[#151515] px-4 py-3 text-sm text-[#F1EBDD] focus:border-[#D4C5A5] focus:outline-none"
+                        className="w-full rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] px-4 py-3 text-sm text-[#1F1B18] focus:border-[#2B4C7E] focus:bg-white focus:outline-none"
                       >
                         <option value="book">{t.enquiryTypes.book}</option>
                         <option value="signed_copy">
@@ -226,20 +223,20 @@ export function ContactClient({
                       </select>
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs tracking-wider text-[#D4C5A5] uppercase">
+                      <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#2B4C7E] uppercase">
                         {t.subjectLabel}
                       </label>
                       <input
                         type="text"
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
-                        className="w-full rounded-lg border border-[#D4C5A5]/25 bg-[#151515]/80 px-4 py-3 text-sm text-[#F1EBDD] focus:border-[#D4C5A5] focus:outline-none"
+                        className="w-full rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] px-4 py-3 text-sm text-[#1F1B18] focus:border-[#2B4C7E] focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs tracking-wider text-[#D4C5A5] uppercase">
+                    <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#2E6F5E] uppercase">
                       {t.messageLabel}
                     </label>
                     <textarea
@@ -247,18 +244,20 @@ export function ContactClient({
                       rows={5}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full rounded-lg border border-[#D4C5A5]/25 bg-[#151515]/80 px-4 py-3 text-sm text-[#F1EBDD] focus:border-[#D4C5A5] focus:outline-none"
+                      className="w-full rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] px-4 py-3 text-sm text-[#1F1B18] focus:border-[#2E6F5E] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   {status === "error" && (
-                    <p className="text-xs text-rose-300">{errorMsg}</p>
+                    <p className="text-xs font-semibold text-[#9E3B52]">
+                      {errorMsg}
+                    </p>
                   )}
 
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-8 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#151515] uppercase transition hover:bg-[#e6d8ba] disabled:opacity-60"
+                    className="gold-shimmer-btn inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase disabled:opacity-60"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>
@@ -268,22 +267,24 @@ export function ContactClient({
                 </form>
               )}
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100} className="lg:col-span-5">
-            <div className="space-y-6 rounded-2xl border border-[#D4C5A5]/20 bg-[#191817] p-7 sm:p-9">
-              <h2 className="font-literary text-2xl text-[#F1EBDD]">
+          <div className="lg:col-span-5">
+            <div className="space-y-6 rounded-3xl border border-[#DFD1BE] bg-gradient-to-br from-[#FFF6EB] via-white to-[#EEF4FC]/60 p-7 shadow-sm sm:p-9">
+              <h2 className="font-literary text-2xl font-semibold text-[#1F1B18]">
                 {t.directChannels}
               </h2>
 
               <div className="space-y-4 text-sm">
-                <div className="flex items-center gap-3 rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/40 p-4">
-                  <Mail className="h-5 w-5 text-[#D4C5A5]" />
+                <div className="flex items-center gap-3 rounded-xl border border-[#E8D7C3] bg-white p-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF1E6] text-[#C2592B]">
+                    <Mail className="h-5 w-5" />
+                  </span>
                   <div>
-                    <p className="text-[11px] tracking-wider text-[#D4C5A5] uppercase">
+                    <p className="text-[11px] font-semibold tracking-wider text-[#C2592B] uppercase">
                       Author Desk
                     </p>
-                    <p className="text-[#F1EBDD]">
+                    <p className="font-medium text-[#1F1B18]">
                       <EditableText
                         value={activeSettings.contactEmail}
                         label="Author Contact Email"
@@ -298,13 +299,15 @@ export function ContactClient({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/40 p-4">
-                  <Mail className="h-5 w-5 text-[#D4C5A5]" />
+                <div className="flex items-center gap-3 rounded-xl border border-[#D4DFEE] bg-white p-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EEF4FC] text-[#2B4C7E]">
+                    <Mail className="h-5 w-5" />
+                  </span>
                   <div>
-                    <p className="text-[11px] tracking-wider text-[#D4C5A5] uppercase">
+                    <p className="text-[11px] font-semibold tracking-wider text-[#2B4C7E] uppercase">
                       {t.enquiryTypes.publisher_media}
                     </p>
-                    <p className="text-[#F1EBDD]">
+                    <p className="font-medium text-[#1F1B18]">
                       <EditableText
                         value={activeSettings.publisherEmail}
                         label="Publisher Media Email"
@@ -320,8 +323,8 @@ export function ContactClient({
                 </div>
               </div>
 
-              <div className="border-t border-[#D4C5A5]/15 pt-6">
-                <p className="text-xs tracking-[0.2em] text-[#D4C5A5] uppercase">
+              <div className="border-t border-[#E5DACB] pt-6">
+                <p className="text-xs font-semibold tracking-[0.2em] text-[#9E3B52] uppercase">
                   Social Channels
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
@@ -330,7 +333,7 @@ export function ContactClient({
                       href={activeSettings.instagramUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#9E3B52]/30 bg-[#FCEEF2] px-4 py-2 text-xs font-semibold text-[#9E3B52] transition hover:bg-[#9E3B52] hover:text-white"
                     >
                       <InstagramIcon className="h-3.5 w-3.5" />
                       <span>Instagram</span>
@@ -341,7 +344,7 @@ export function ContactClient({
                       href={activeSettings.youtubeUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#C2592B]/30 bg-[#FFF1E6] px-4 py-2 text-xs font-semibold text-[#C2592B] transition hover:bg-[#C2592B] hover:text-white"
                     >
                       <YoutubeIcon className="h-3.5 w-3.5" />
                       <span>YouTube</span>
@@ -352,7 +355,7 @@ export function ContactClient({
                       href={activeSettings.goodreadsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#2E6F5E]/30 bg-[#EAF6F1] px-4 py-2 text-xs font-semibold text-[#2E6F5E] transition hover:bg-[#2E6F5E] hover:text-white"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       <span>Goodreads</span>
@@ -362,7 +365,7 @@ export function ContactClient({
                     href="https://amazon.in/stores/Anurag-Verma/author/B0H7PH8QW4"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] px-4 py-2 text-xs font-semibold text-[#2B4C7E] transition hover:bg-[#2B4C7E] hover:text-white"
                   >
                     <BookOpen className="h-3.5 w-3.5" />
                     <span>Amazon Author Page</span>
@@ -370,8 +373,8 @@ export function ContactClient({
                 </div>
 
                 {editMode && (
-                  <div className="mt-5 space-y-2 rounded-xl border border-[#D4C5A5]/20 bg-[#151515]/80 p-3 text-xs">
-                    <p className="text-[10px] tracking-wider text-[#D4C5A5] uppercase">
+                  <div className="mt-5 space-y-2 rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] p-3 text-xs">
+                    <p className="text-[10px] font-semibold tracking-wider text-[#C2592B] uppercase">
                       Edit Social URLs:
                     </p>
                     <p>
@@ -417,7 +420,7 @@ export function ContactClient({
                 )}
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </div>

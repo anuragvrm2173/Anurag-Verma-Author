@@ -1,10 +1,11 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { deleteReview, getReviews, saveReview } from "@/lib/db";
 import type { ReaderReview } from "@/lib/types";
 
 export async function GET() {
-  return NextResponse.json(getReviews());
+  return NextResponse.json(await getReviews());
 }
 
 export async function POST(request: NextRequest) {
@@ -13,7 +14,9 @@ export async function POST(request: NextRequest) {
   }
   try {
     const body = (await request.json()) as ReaderReview;
-    const saved = saveReview(body);
+    const saved = await saveReview(body);
+    revalidatePath("/", "layout");
+    revalidatePath("/books");
     return NextResponse.json(saved);
   } catch {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
@@ -28,6 +31,8 @@ export async function DELETE(request: NextRequest) {
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 });
   }
-  deleteReview(id);
+  await deleteReview(id);
+  revalidatePath("/", "layout");
+  revalidatePath("/books");
   return NextResponse.json({ deleted: true });
 }

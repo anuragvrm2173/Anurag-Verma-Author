@@ -1,99 +1,106 @@
 @import "tailwindcss";
 
 :root {
-  --midnight: #131211;
-  --obsidian: #0d0c0b;
-  --charcoal: #262320;
-  --charcoal-light: #35302c;
-  --gold: #d4c5a5;
-  --gold-bright: #ebd9b4;
-  --gold-dim: #9c8e72;
-  --amber: #d9914e;
-  --ivory: #f1ebdd;
-  --ivory-muted: #c8c0b0;
+  --ivory-bg: #fbf7f0;
+  --cream-band: #f4ece0;
+  --paper-white: #ffffff;
+  --ink-primary: #1f1b18;
+  --ink-secondary: #4e463f;
+  --ink-muted: #7a6f64;
+  --terracotta: #c2592b;
+  --saffron: #e07a38;
+  --indigo: #2b4c7e;
+  --sage: #2e6f5e;
+  --rose-plum: #9e3b52;
+  --brass-gold: #b8862d;
+  --hairline: #e5dacb;
 }
 
 @theme inline {
-  --color-midnight: var(--midnight);
-  --color-obsidian: var(--obsidian);
-  --color-charcoal: var(--charcoal);
-  --color-gold: var(--gold);
-  --color-ivory: var(--ivory);
+  --color-midnight: var(--ivory-bg);
+  --color-obsidian: var(--cream-band);
+  --color-charcoal: var(--paper-white);
+  --color-gold: var(--brass-gold);
+  --color-ivory: var(--ink-primary);
   --font-serif: var(--font-cormorant), var(--font-devanagari), Georgia, serif;
   --font-sans: var(--font-jakarta), var(--font-devanagari), system-ui, sans-serif;
 }
 
 html {
-  background-color: var(--midnight);
-  color: var(--ivory);
+  background-color: var(--ivory-bg);
+  color: var(--ink-primary);
 }
 
 body {
-  background-color: var(--midnight);
-  color: var(--ivory);
+  background-color: var(--ivory-bg);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: rgba(217, 145, 78, 0.34);
-  color: #f1ebdd;
+  background-color: rgba(194, 89, 43, 0.18);
+  color: #1f1b18;
 }
 
 .font-literary {
   font-family: var(--font-serif);
 }
 
-/* Lightweight CSS-only cinematic lighting (zero GPU blur cost) */
+/* Sunlit editorial ambient wash (lightweight CSS gradients, zero GPU blur cost) */
 .cinematic-vignette {
   background:
-    radial-gradient(ellipse 75% 42% at 75% 6%, rgba(217, 145, 78, 0.13), transparent 60%),
-    radial-gradient(ellipse 60% 38% at 15% 15%, rgba(212, 197, 165, 0.08), transparent 55%),
-    linear-gradient(180deg, #131211 0%, #191714 50%, #131211 100%);
+    radial-gradient(ellipse 75% 40% at 82% 5%, rgba(224, 122, 56, 0.12), transparent 58%),
+    radial-gradient(ellipse 65% 38% at 12% 10%, rgba(43, 76, 126, 0.08), transparent 56%),
+    radial-gradient(ellipse 55% 34% at 50% 88%, rgba(46, 111, 94, 0.06), transparent 60%),
+    linear-gradient(180deg, #fbf7f0 0%, #fffdf9 48%, #f6efe3 100%);
 }
 
 .literary-card {
   background: linear-gradient(
-    145deg,
-    rgba(40, 36, 32, 0.72) 0%,
-    rgba(21, 19, 17, 0.92) 100%
+    155deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(253, 249, 242, 0.96) 100%
   );
-  border: 1px solid rgba(212, 197, 165, 0.22);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  border: 1px solid rgba(212, 194, 169, 0.55);
+  box-shadow: 0 12px 28px -16px rgba(45, 32, 18, 0.12);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .literary-card:hover {
-  border-color: rgba(235, 217, 180, 0.48);
+  border-color: rgba(194, 89, 43, 0.48);
+  box-shadow: 0 18px 36px -16px rgba(194, 89, 43, 0.15);
 }
 
 .gold-shimmer-btn {
-  background: linear-gradient(135deg, #ebd9b4 0%, #d4c5a5 52%, #c99d66 100%);
-  color: #151412;
-  box-shadow: 0 6px 20px -8px rgba(217, 145, 78, 0.42);
-  transition: transform 0.18s ease, filter 0.18s ease;
+  background: linear-gradient(135deg, #c2592b 0%, #d97736 52%, #c98a32 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px -8px rgba(194, 89, 43, 0.45);
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
 
 .gold-shimmer-btn:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(194, 89, 43, 0.55);
 }
 
 .amber-halo {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(217, 145, 78, 0.22) 0%,
-    rgba(212, 197, 165, 0.08) 44%,
+    rgba(224, 122, 56, 0.18) 0%,
+    rgba(217, 164, 65, 0.09) 44%,
     transparent 70%
   );
 }
 
 .gold-hairline {
-  border-color: rgba(212, 197, 165, 0.24);
+  border-color: rgba(196, 174, 142, 0.45);
 }
 
 .gold-glow {
-  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 18px 40px -16px rgba(58, 40, 22, 0.18);
 }
 
 /* Crisp 3D Hardcover Book Stage */
@@ -112,9 +119,9 @@ body {
 .book-spine-shadow {
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(255, 255, 255, 0.1) 6%,
-    rgba(0, 0, 0, 0.28) 11%,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(255, 255, 255, 0.16) 6%,
+    rgba(0, 0, 0, 0.22) 11%,
     rgba(0, 0, 0, 0) 20%
   );
 }
@@ -123,12 +130,12 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #131211;
+  background: #f4ece0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #35302c;
+  background: #d5c5af;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9c8e72;
+  background: #c2592b;
 }

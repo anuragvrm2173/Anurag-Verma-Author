@@ -36,7 +36,8 @@ export function BookCoverCard({
   const hasCustomFront = Boolean(
     edition.frontCoverUrl &&
       (edition.frontCoverUrl.startsWith("/uploads/") ||
-        edition.frontCoverUrl.startsWith("/images/covers/"))
+        edition.frontCoverUrl.startsWith("/images/covers/") ||
+        edition.frontCoverUrl.includes("blob.vercel-storage.com"))
   );
   const hasCustomBack = Boolean(edition.backCoverUrl);
 
@@ -142,14 +143,14 @@ export function BookCoverCard({
       </div>
 
       {allowFlip && (
-        <div className="mt-4 inline-flex items-center gap-1 rounded-full border border-[#D4C5A5]/25 bg-[#292725]/60 p-1 text-[11px]">
+        <div className="mt-4 inline-flex items-center gap-1 rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-1 text-[11px] shadow-sm">
           <button
             type="button"
             onClick={() => setSide("front")}
-            className={`rounded-full px-3 py-1 transition ${
+            className={`rounded-full px-3.5 py-1 transition ${
               side === "front"
-                ? "bg-[#D4C5A5] font-medium text-[#151515]"
-                : "text-[#F1EBDD]/75 hover:text-[#F1EBDD]"
+                ? "bg-[#C2592B] font-semibold text-white shadow-sm"
+                : "text-[#4E463F] hover:text-[#1F1B18]"
             }`}
           >
             {t.book.frontCover}
@@ -157,10 +158,10 @@ export function BookCoverCard({
           <button
             type="button"
             onClick={() => setSide("back")}
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
+            className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 transition ${
               side === "back"
-                ? "bg-[#D4C5A5] font-medium text-[#151515]"
-                : "text-[#F1EBDD]/75 hover:text-[#F1EBDD]"
+                ? "bg-[#2B4C7E] font-semibold text-white shadow-sm"
+                : "text-[#4E463F] hover:text-[#1F1B18]"
             }`}
           >
             <RotateCcw className="h-3 w-3" />

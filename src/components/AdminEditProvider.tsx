@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -24,6 +24,7 @@ import type {
 
 interface AdminEditContextValue {
   isAdmin: boolean;
+  setIsAdmin: React.Dispatch<React.SetStateAction<boolean>>;
   editMode: boolean;
   setEditMode: (v: boolean) => void;
   settings: SiteSettings;
@@ -56,8 +57,10 @@ export function AdminEditProvider({
   const router = useRouter();
   const pathname = usePathname();
   const { locale, setLocale } = useLocale();
+  const [, startTransition] = useTransition();
 
   const [isAdmin, setIsAdmin] = useState(initialIsAdmin);
+  const [prevInitialIsAdmin, setPrevInitialIsAdmin] = useState(initialIsAdmin);
   const [editMode, setEditModeState] = useState(false);
   const [settings, setSettings] = useState<SiteSettings>(initialSettings);
   const [prevInitialSettings, setPrevInitialSettings] =
@@ -68,9 +71,19 @@ export function AdminEditProvider({
   const [authLoading, setAuthLoading] = useState(false);
   const [toast, setToast] = useState("");
 
+  if (initialIsAdmin !== prevInitialIsAdmin) {
+    setPrevInitialIsAdmin(initialIsAdmin);
+    setIsAdmin(initialIsAdmin);
+  }
   if (initialSettings !== prevInitialSettings) {
     setPrevInitialSettings(initialSettings);
     setSettings(initialSettings);
+  }
+
+  function refreshView() {
+    startTransition(() => {
+      router.refresh();
+    });
   }
 
   useEffect(() => {
@@ -112,7 +125,7 @@ export function AdminEditProvider({
       setLoginOpen(false);
       setPassword("");
       notify("Visual Edit Mode enabled. Click anything on the page to edit.");
-      router.refresh();
+      refreshView();
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : "Login failed");
     } finally {
@@ -125,7 +138,7 @@ export function AdminEditProvider({
     setIsAdmin(false);
     setEditMode(false);
     notify("Signed out of Author Editor.");
-    router.refresh();
+    refreshView();
   }
 
   async function saveSettings(next: SiteSettings): Promise<boolean> {
@@ -134,6 +147,12 @@ export function AdminEditProvider({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(next),
     });
+    if (res.status === 401) {
+      setIsAdmin(false);
+      setLoginOpen(true);
+      notify("Session expired — please sign in again.");
+      return false;
+    }
     if (!res.ok) {
       notify("Failed to save changes.");
       return false;
@@ -141,7 +160,7 @@ export function AdminEditProvider({
     const saved = (await res.json()) as SiteSettings;
     setSettings(saved);
     notify("Saved to website.");
-    router.refresh();
+    refreshView();
     return true;
   }
 
@@ -165,13 +184,19 @@ export function AdminEditProvider({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(book),
     });
+    if (res.status === 401) {
+      setIsAdmin(false);
+      setLoginOpen(true);
+      notify("Session expired — please sign in again.");
+      return null;
+    }
     if (!res.ok) {
       notify("Failed to save book.");
       return null;
     }
     const saved = (await res.json()) as Book;
     notify("Book updated live.");
-    router.refresh();
+    refreshView();
     return saved;
   }
 
@@ -181,13 +206,19 @@ export function AdminEditProvider({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(story),
     });
+    if (res.status === 401) {
+      setIsAdmin(false);
+      setLoginOpen(true);
+      notify("Session expired — please sign in again.");
+      return null;
+    }
     if (!res.ok) {
       notify("Failed to save story.");
       return null;
     }
     const saved = (await res.json()) as Story;
     notify("Story updated live.");
-    router.refresh();
+    refreshView();
     return saved;
   }
 
@@ -199,13 +230,19 @@ export function AdminEditProvider({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(item),
     });
+    if (res.status === 401) {
+      setIsAdmin(false);
+      setLoginOpen(true);
+      notify("Session expired — please sign in again.");
+      return null;
+    }
     if (!res.ok) {
       notify("Failed to save milestone.");
       return null;
     }
     const saved = (await res.json()) as JourneyMilestone;
     notify("Journey milestone saved.");
-    router.refresh();
+    refreshView();
     return saved;
   }
 
@@ -215,7 +252,7 @@ export function AdminEditProvider({
     });
     if (!res.ok) return false;
     notify("Milestone removed.");
-    router.refresh();
+    refreshView();
     return true;
   }
 
@@ -225,13 +262,19 @@ export function AdminEditProvider({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(rev),
     });
+    if (res.status === 401) {
+      setIsAdmin(false);
+      setLoginOpen(true);
+      notify("Session expired — please sign in again.");
+      return null;
+    }
     if (!res.ok) {
       notify("Failed to save review.");
       return null;
     }
     const saved = (await res.json()) as ReaderReview;
     notify("Reader review saved.");
-    router.refresh();
+    refreshView();
     return saved;
   }
 
@@ -241,7 +284,7 @@ export function AdminEditProvider({
     });
     if (!res.ok) return false;
     notify("Review removed.");
-    router.refresh();
+    refreshView();
     return true;
   }
 
@@ -264,6 +307,7 @@ export function AdminEditProvider({
     <AdminEditContext.Provider
       value={{
         isAdmin,
+        setIsAdmin,
         editMode: isAdmin && editMode && !isOnAdminPage,
         setEditMode,
         settings,

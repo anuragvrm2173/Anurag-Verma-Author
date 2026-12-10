@@ -38,7 +38,7 @@ const devanagari = Noto_Serif_Devanagari({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = getSiteSettings();
+  const settings = await getSiteSettings();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   return {
     metadataBase: new URL(baseUrl),
@@ -76,16 +76,18 @@ export default async function RootLayout({
   const rawLocale = cookieStore.get(LOCALE_COOKIE)?.value;
   const initialLocale: Locale = rawLocale === "hi" ? "hi" : "en";
 
-  const settings = getSiteSettings();
-  const books = getBooks();
-  const isAdmin = await isAdminAuthenticated();
+  const [settings, books, isAdmin] = await Promise.all([
+    getSiteSettings(),
+    getBooks(),
+    isAdminAuthenticated(),
+  ]);
 
   return (
     <html
       lang={initialLocale}
       className={`${cormorant.variable} ${jakarta.variable} ${devanagari.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#151515] text-[#F1EBDD]">
+      <body className="flex min-h-full flex-col bg-[#FBF7F0] text-[#1F1B18]">
         <LocaleProvider initialLocale={initialLocale}>
           <AdminEditProvider
             initialIsAdmin={isAdmin}
