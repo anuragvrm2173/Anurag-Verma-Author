@@ -219,6 +219,69 @@ export function PublisherClient({
           </div>
         </Reveal>
 
+        {/* Official Imprint Partners (Pothi.com & Notion Press) */}
+        <Reveal delay={140}>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="literary-card flex flex-col justify-between rounded-2xl p-7">
+              <div>
+                <span className="text-[10px] tracking-[0.22em] text-[#D4C5A5] uppercase">
+                  {locale === "hi"
+                    ? "अंग्रेज़ी संस्करण प्रकाशक"
+                    : "English Edition Publisher"}
+                </span>
+                <h3 className="mt-2 font-literary text-2xl text-[#F1EBDD]">
+                  Pothi.com
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#F1EBDD]/75">
+                  {locale === "hi"
+                    ? "The Last Goodbye I Never Got (English Edition) — ISBN 979-8903304608, Pothi Store, Amazon और Flipkart पर उपलब्ध।"
+                    : "Official publisher for the English Edition of The Last Goodbye I Never Got (ISBN 979-8903304608), distributed via Pothi Store, Amazon India, and Flipkart."}
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href="https://store.pothi.com/book/anurag-verma-last-goodbye-i-never-got/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/45 px-5 py-2.5 text-xs font-medium tracking-[0.14em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5] hover:text-[#151515]"
+                >
+                  <span>Pothi Store</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="literary-card flex flex-col justify-between rounded-2xl p-7">
+              <div>
+                <span className="text-[10px] tracking-[0.22em] text-[#D4C5A5] uppercase">
+                  {locale === "hi"
+                    ? "हिंदी संस्करण प्रकाशक"
+                    : "Hindi Edition Publisher"}
+                </span>
+                <h3 className="mt-2 font-literary text-2xl text-[#F1EBDD]">
+                  Notion Press
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#F1EBDD]/75">
+                  {locale === "hi"
+                    ? "The Last Goodbye I Never Got (हिंदी Edition) — ISBN 979-8905607691, Notion Press, Amazon और Flipkart पर उपलब्ध।"
+                    : "Official publisher for the Hindi Edition of The Last Goodbye I Never Got (ISBN 979-8905607691), distributed via Notion Press, Amazon India, and Flipkart."}
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href="https://notionpress.com/in/read/the-last-goodbye-i-never-got"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/45 px-5 py-2.5 text-xs font-medium tracking-[0.14em] text-[#D4C5A5] uppercase transition hover:bg-[#D4C5A5] hover:text-[#151515]"
+                >
+                  <span>Notion Press</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
         <div className="mt-16">
           <h2 className="font-literary text-3xl text-[#F1EBDD]">
             {t.publisher.publishedCatalog}

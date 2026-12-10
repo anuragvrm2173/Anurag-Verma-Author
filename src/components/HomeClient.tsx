@@ -451,7 +451,8 @@ export function HomeClient({
                           {t.book.publisherLabel}
                         </p>
                         <p className="mt-1 text-[#F1EBDD]">
-                          {featuredBook.publisherName}
+                          {activeEdition.publisherName ||
+                            featuredBook.publisherName}
                         </p>
                       </div>
                       <div>
@@ -501,6 +502,19 @@ export function HomeClient({
                         >
                           <span>{t.book.buyFlipkart}</span>
                           <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {activeEdition.publisherUrl && (
+                        <a
+                          href={activeEdition.publisherUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/35 px-5 py-3 text-xs font-medium tracking-[0.15em] text-[#D4C5A5] uppercase transition hover:border-[#D4C5A5] hover:bg-[#D4C5A5]/10"
+                        >
+                          <Building2 className="h-3.5 w-3.5" />
+                          <span>
+                            {activeEdition.publisherName || t.book.buyPublisher}
+                          </span>
                         </a>
                       )}
                       {activeEdition.sampleExcerpt && (

@@ -154,25 +154,26 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     },
   ],
   publisherName: {
-    en: "Official Publishing House (Configure in Dashboard)",
-    hi: "आधिकारिक प्रकाशन गृह (डैशबोर्ड से अपडेट करें)",
+    en: "Pothi.com & Notion Press",
+    hi: "Pothi.com एवं Notion Press",
   },
   publisherTagline: {
-    en: "Curating Literary Voices in English & Hindi",
-    hi: "अंग्रेज़ी और हिंदी में सार्थक साहित्य का प्रकाशन",
+    en: "English Edition by Pothi.com · Hindi Edition by Notion Press",
+    hi: "अंग्रेज़ी संस्करण: Pothi.com · हिंदी संस्करण: Notion Press",
   },
   publisherDescription: {
-    en: "Anurag Verma's published editions are brought to readers through dedicated editorial craftsmanship, dual-language distribution, and worldwide print and digital availability. Update your publisher's official name, logo, imprint story, and direct bookstore URLs directly from the Author Dashboard.",
-    hi: "अनुराग वर्मा की प्रकाशित पुस्तकें समर्पित संपादकीय गुणवत्ता, द्विभाषी वितरण और देश-विदेश में प्रिंट व डिजिटल उपलब्धता के साथ पाठकों तक पहुँचती हैं। आप लेखक डैशबोर्ड से अपने प्रकाशक का नाम, लोगो और वेबसाइट लिंक कभी भी अपडेट कर सकते हैं।",
+    en: "Anurag Verma's literary works are available worldwide across print and digital editions. The English edition of The Last Goodbye I Never Got is published via Pothi.com, and the Hindi edition is published via Notion Press—available on Pothi Store, Notion Press, Amazon India, and Flipkart.",
+    hi: "अनुराग वर्मा की प्रकाशित कृतियाँ प्रिंट और डिजिटल संस्करणों में देश-विदेश के पाठकों के लिए उपलब्ध हैं। 'The Last Goodbye I Never Got' का अंग्रेज़ी संस्करण Pothi.com से और हिंदी संस्करण Notion Press से प्रकाशित है—जो Pothi Store, Notion Press, Amazon और Flipkart पर उपलब्ध हैं।",
   },
-  publisherWebsite: "https://anuragverma.com/publisher",
-  publisherEmail: "publishing@anuragverma.com",
+  publisherWebsite:
+    "https://store.pothi.com/book/anurag-verma-last-goodbye-i-never-got/",
+  publisherEmail: "vanuragverma2173@gmail.com",
   publisherCity: {
-    en: "New Delhi, India",
-    hi: "नई दिल्ली, भारत",
+    en: "India (Worldwide Distribution)",
+    hi: "भारत (विश्वव्यापी वितरण)",
   },
   publisherLogoUrl: "",
-  contactEmail: "contact@anuragverma.com",
+  contactEmail: "vanuragverma2173@gmail.com",
   instagramUrl: "https://www.instagram.com/Anuragvrm2173",
   youtubeUrl: "https://www.youtube.com/@Anuragvermavlog",
   xUrl: "https://x.com",
@@ -198,18 +199,19 @@ export const DEFAULT_BOOKS: Book[] = [
       en: "Literary Memoir & Contemporary Fiction",
       hi: "साहित्यिक संस्मरण एवं समकालीन कथा",
     },
-    publisherName: "Literary Imprint (Editable in Admin)",
-    publisherWebsite: "https://anuragverma.com/publisher",
+    publisherName: "Pothi.com (EN) · Notion Press (HI)",
+    publisherWebsite:
+      "https://store.pothi.com/book/anurag-verma-last-goodbye-i-never-got/",
     editions: {
       en: {
         language: "en",
         enabled: true,
         title: "The Last Goodbye I Never Got",
         subtitle: "A Story of Love, Loss, and the Echoes We Carry",
-        isbn: "978-93-00000-01-1 (Update in Admin)",
+        isbn: "979-8903304608",
         publicationDate: "2026",
         pages: "214 Pages",
-        format: "Paperback & Hardcover",
+        format: "Paperback & Digital",
         description:
           "What begins as a story of innocent school friendships slowly unfolds into a journey through first love, heartbreak, family conflicts, sacrifice, responsibility, and loss. From dusty roads and school buses to handwritten letters, train journeys, late-night conversations, and promises of forever, The Last Goodbye I Never Got is not just a story about losing someone you love—it is about losing parts of yourself, and learning to live with the echoes they leave behind.",
         authorNote:
@@ -219,20 +221,26 @@ export const DEFAULT_BOOKS: Book[] = [
         frontCoverUrl: "/images/covers/last-goodbye-en-front.jpg",
         backCoverUrl: "/images/covers/last-goodbye-en-back.jpg",
         spreadCoverUrl: "/images/covers/last-goodbye-en-spread.jpg",
-        amazonUrl: "https://www.amazon.in",
-        flipkartUrl: "https://www.flipkart.com",
-        publisherUrl: "https://anuragverma.com/publisher",
-        priceDisplay: "₹299",
+        publisherName: "Pothi.com",
+        publisherWebsite:
+          "https://store.pothi.com/book/anurag-verma-last-goodbye-i-never-got/",
+        amazonUrl:
+          "https://www.amazon.in/Last-Goodbye-Never-Got-Echoes/dp/B0H8L57ZRN",
+        flipkartUrl:
+          "https://www.flipkart.com/last-goodbye-never-got-story-love-loss-echoes-carry/p/itm26e159510945d?pid=9798903304608",
+        publisherUrl:
+          "https://store.pothi.com/book/anurag-verma-last-goodbye-i-never-got/",
+        priceDisplay: "Available Now",
       },
       hi: {
         language: "hi",
         enabled: true,
         title: "The Last Goodbye I Never Got (हिंदी Edition)",
         subtitle: "प्रेम, बिछड़न और उन यादों की कहानी जो हमेशा हमारे साथ रहती हैं",
-        isbn: "978-93-00000-02-8 (एडमिन में अपडेट करें)",
+        isbn: "979-8905607691",
         publicationDate: "2026",
         pages: "220 पृष्ठ",
-        format: "पेपरबैक एवं हार्डकवर",
+        format: "पेपरबैक एवं डिजिटल",
         description:
           "यह कहानी मासूम स्कूल की दोस्ती से शुरू होकर पहले प्रेम, दिल टूटने, पारिवारिक संघर्षों, त्याग, जिम्मेदारियों और बिछड़न की यात्रा में बदल जाती है। स्कूल बसों से लेकर हस्तलिखित पत्रों तक, ट्रेन यात्राओं से लेकर देर रात की बातों तक—यह आत्मकथात्मक उपन्यास उन पलों को संजोता है जिन्होंने एक लड़के को उस इंसान में बदल दिया जिसकी उसने कभी कल्पना भी नहीं की थी।",
         authorNote:
@@ -242,10 +250,16 @@ export const DEFAULT_BOOKS: Book[] = [
         frontCoverUrl: "/images/covers/last-goodbye-hi-front.jpg",
         backCoverUrl: "/images/covers/last-goodbye-hi-back.jpg",
         spreadCoverUrl: "/images/covers/last-goodbye-hi-spread.jpg",
-        amazonUrl: "https://www.amazon.in",
-        flipkartUrl: "https://www.flipkart.com",
-        publisherUrl: "https://anuragverma.com/publisher",
-        priceDisplay: "₹275",
+        publisherName: "Notion Press",
+        publisherWebsite:
+          "https://notionpress.com/in/read/the-last-goodbye-i-never-got",
+        amazonUrl:
+          "https://www.amazon.in/Last-Goodbye-Never-%E0%A4%B2%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F-%E0%A4%97%E0%A5%81%E0%A4%A1%E0%A4%AC%E0%A4%BE%E0%A4%AF/dp/B0H7X86J4G",
+        flipkartUrl:
+          "https://www.flipkart.com/last-goodbye-never-got/p/itm26e159510945d?pid=9798905607691",
+        publisherUrl:
+          "https://notionpress.com/in/read/the-last-goodbye-i-never-got",
+        priceDisplay: "अभी उपलब्ध",
       },
     },
     createdAt: "2025-01-15T00:00:00.000Z",

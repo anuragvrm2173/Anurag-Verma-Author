@@ -21,6 +21,8 @@ export interface BookEdition {
   backCoverUrl: string;
   spreadCoverUrl?: string;
   audioUrl?: string;
+  publisherName?: string;
+  publisherWebsite?: string;
   amazonUrl: string;
   flipkartUrl: string;
   publisherUrl: string;

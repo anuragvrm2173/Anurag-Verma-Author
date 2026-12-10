@@ -95,7 +95,7 @@ export function BookDetailClient({
               edition={edition}
               authorName={pickText(activeSettings.authorName, locale)}
               status={book.status}
-              publisherName={book.publisherName}
+              publisherName={edition.publisherName || book.publisherName}
               locale={locale}
               size="lg"
             />
@@ -198,14 +198,18 @@ export function BookDetailClient({
                 </p>
                 <p className="mt-1 text-sm text-[#F1EBDD]">
                   <EditableText
-                    value={book.publisherName}
+                    value={edition.publisherName || book.publisherName}
                     label="Publisher Name"
                     onSave={async (next) => {
-                      const saved = await saveBook({
-                        ...book,
-                        publisherName: next,
-                      });
-                      if (saved) setBook(saved);
+                      if (edition.publisherName !== undefined) {
+                        await updateEditionField("publisherName", next);
+                      } else {
+                        const saved = await saveBook({
+                          ...book,
+                          publisherName: next,
+                        });
+                        if (saved) setBook(saved);
+                      }
                     }}
                   />
                 </p>
