@@ -358,6 +358,15 @@ export function ContactClient({
                       <span>Goodreads</span>
                     </a>
                   )}
+                  <a
+                    href="https://amazon.in/stores/Anurag-Verma/author/B0H7PH8QW4"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    <span>Amazon Author Page</span>
+                  </a>
                 </div>
 
                 {editMode && (

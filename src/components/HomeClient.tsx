@@ -206,15 +206,15 @@ export function HomeClient({
               <div className="amber-halo pointer-events-none absolute -inset-10 rounded-full" />
               <div className="absolute -top-3 -right-1 bottom-11 left-3 rounded-2xl border border-[#D4C5A5]/25" />
               <div className="relative overflow-hidden rounded-xl border border-[#D4C5A5]/35 bg-[#262320] gold-glow">
-                <div className="aspect-[4/5] w-full overflow-hidden">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-[#f4efe4] via-[#ebe3d3] to-[#262320]">
                   <EditableImage
                     src={
                       activeSettings.authorPhotoUrl ||
-                      "/images/author-studio.jpg"
+                      "/images/author-portrait.jpg"
                     }
                     alt={pickText(activeSettings.authorName, locale)}
                     label="Author Portrait"
-                    className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top transition duration-700 hover:scale-[1.03]"
                     onSave={async (nextUrl) => {
                       await saveSettings({
                         ...activeSettings,

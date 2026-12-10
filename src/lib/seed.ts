@@ -31,10 +31,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     en: "Some stories never really end. They simply find new ways to be remembered.",
     hi: "कुछ कहानियाँ कभी सचमुच समाप्त नहीं होतीं। वे बस याद रखे जाने के नए रास्ते खोज लेती हैं।",
   },
-  authorPhotoUrl: "/images/author-studio.jpg",
+  authorPhotoUrl: "/images/author-portrait.jpg",
   authorPhotoCaption: {
-    en: "Editorial Studio Preview — Replace with your portrait anytime in Visual Edit Mode",
-    hi: "स्टूडियो पूर्वावलोकन — लाइव एडिट मोड से अपनी वास्तविक तस्वीर कभी भी जोड़ें",
+    en: "Anurag Verma — Author · Writer · Storyteller",
+    hi: "अनुराग वर्मा — लेखक · साहित्यकार · कथाकार",
   },
   shortBio: {
     en: "Anurag Verma is an Indian author and storyteller whose writing explores the complexities of love, loss, relationships, memories and the experiences that shape human life. Through emotionally driven narratives and reflective storytelling, he seeks to give words to feelings that often remain unspoken. For Anurag, writing is more than a creative expression; it is a way of preserving memories, understanding emotions and sharing stories that readers may find a part of themselves in.",
@@ -177,7 +177,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   instagramUrl: "https://www.instagram.com/Anuragvrm2173",
   youtubeUrl: "https://www.youtube.com/@Anuragvermavlog",
   xUrl: "https://x.com",
-  goodreadsUrl: "https://goodreads.com",
+  goodreadsUrl: "https://goodreads.com/anuragvrm2173",
   seoTitle: "Anurag Verma — Official Author Website | Books, Stories & Writings",
   seoDescription:
     "Official bilingual author website of Anurag Verma. Explore The Last Goodbye I Never Got, upcoming books, short stories, reflections, and poetry in English and Hindi.",
@@ -209,15 +209,15 @@ export const DEFAULT_BOOKS: Book[] = [
         title: "The Last Goodbye I Never Got",
         subtitle: "A Story of Love, Loss, and the Echoes We Carry",
         isbn: "979-8903304608",
-        publicationDate: "2026",
-        pages: "214 Pages",
+        publicationDate: "June 10, 2026",
+        pages: "198 Pages",
         format: "Paperback & Digital",
         description:
           "What begins as a story of innocent school friendships slowly unfolds into a journey through first love, heartbreak, family conflicts, sacrifice, responsibility, and loss. From dusty roads and school buses to handwritten letters, train journeys, late-night conversations, and promises of forever, The Last Goodbye I Never Got is not just a story about losing someone you love—it is about losing parts of yourself, and learning to live with the echoes they leave behind.",
         authorNote:
           "Some goodbyes are spoken. Some arrive without warning. And some stay unfinished forever. This is the story of the goodbyes I never got.",
         sampleExcerpt:
-          "We assume goodbyes arrive with ceremony—a crowded platform, a lingering glance, a final sentence folded neatly into memory. In truth, the most unforgettable farewells are the ones life forgets to schedule. You walk out on an ordinary Tuesday, thinking tomorrow has already promised to wait.",
+          "Some goodbyes are spoken. Others arrive without warning. And some remain unfinished forever.\n\nThe Last Goodbye I Never Got is an autobiographical novel that traces Anurag Verma's journey from the peaceful streets of Sikanderpur to the defining moments that transformed his life forever. The story begins with a childhood built on family, friendships, and the comforting belief that the people we love will always remain with us. But life slowly begins to challenge that innocence.\n\nMore than a story of romance, The Last Goodbye I Never Got is about growing up, carrying grief that never fully disappears, and discovering that life's hardest lessons are often hidden inside the goodbyes we never get to say.",
         frontCoverUrl: "/images/covers/last-goodbye-en-front.jpg",
         backCoverUrl: "/images/covers/last-goodbye-en-back.jpg",
         spreadCoverUrl: "/images/covers/last-goodbye-en-spread.jpg",
@@ -230,7 +230,7 @@ export const DEFAULT_BOOKS: Book[] = [
           "https://www.flipkart.com/last-goodbye-never-got-story-love-loss-echoes-carry/p/itm26e159510945d?pid=9798903304608",
         publisherUrl:
           "https://store.pothi.com/book/anurag-verma-last-goodbye-i-never-got/",
-        priceDisplay: "Available Now",
+        priceDisplay: "₹419",
       },
       hi: {
         language: "hi",
@@ -238,15 +238,15 @@ export const DEFAULT_BOOKS: Book[] = [
         title: "The Last Goodbye I Never Got (हिंदी Edition)",
         subtitle: "प्रेम, बिछड़न और उन यादों की कहानी जो हमेशा हमारे साथ रहती हैं",
         isbn: "979-8905607691",
-        publicationDate: "2026",
-        pages: "220 पृष्ठ",
+        publicationDate: "July 6, 2026",
+        pages: "262 पृष्ठ",
         format: "पेपरबैक एवं डिजिटल",
         description:
           "यह कहानी मासूम स्कूल की दोस्ती से शुरू होकर पहले प्रेम, दिल टूटने, पारिवारिक संघर्षों, त्याग, जिम्मेदारियों और बिछड़न की यात्रा में बदल जाती है। स्कूल बसों से लेकर हस्तलिखित पत्रों तक, ट्रेन यात्राओं से लेकर देर रात की बातों तक—यह आत्मकथात्मक उपन्यास उन पलों को संजोता है जिन्होंने एक लड़के को उस इंसान में बदल दिया जिसकी उसने कभी कल्पना भी नहीं की थी।",
         authorNote:
           "कुछ विदाइयाँ कही जाती हैं… कुछ बिना चेतावनी के आ जाती हैं… और कुछ हमेशा अधूरी रह जाती हैं… यह उन विदाइयों की कहानी है जो मुझे कभी नहीं मिलीं।",
         sampleExcerpt:
-          "हम मान लेते हैं कि विदाई हमेशा किसी दस्तक के साथ आती है—एक स्टेशन, एक मुड़ती हुई नज़र, एक अंतिम वाक्य। पर सच यह है कि सबसे गहरी विदाइयाँ वे होती हैं जिन्हें वक़्त तय करना भूल जाता है। हम एक आम मंगलवार को यूँ ही निकल पड़ते हैं, यह सोचकर कि कल तो हमारे इंतज़ार में खड़ा ही है।",
+          "कुछ अलविदा कहे जाते हैं। कुछ बिना किसी चेतावनी के आ जाते हैं। और कुछ हमेशा अधूरे रह जाते हैं।\n\nयह एक आत्मकथात्मक उपन्यास है जो एक साधारण लड़के अनुराग वर्मा की उस यात्रा को बयान करता है जिसने उसे जीवन, प्रेम और बिछड़ने का असली अर्थ सिखाया। कहानी एक ऐसे बचपन से शुरू होती है जहाँ परिवार, दोस्त और त्योहार ही पूरी दुनिया थे—लेकिन जीवन धीरे-धीरे सिखाता है कि समय के साथ सबसे मजबूत रिश्ते भी परीक्षा से गुज़रते हैं।\n\nयह सिर्फ़ एक प्रेम कहानी नहीं, बल्कि बड़े होने, अपनों को खोने, ज़िम्मेदारियों के बोझ तले खुद को खोजने और अधूरी विदाइयों के साथ जीना सीखने की कहानी है।",
         frontCoverUrl: "/images/covers/last-goodbye-hi-front.jpg",
         backCoverUrl: "/images/covers/last-goodbye-hi-back.jpg",
         spreadCoverUrl: "/images/covers/last-goodbye-hi-spread.jpg",
@@ -259,7 +259,7 @@ export const DEFAULT_BOOKS: Book[] = [
           "https://www.flipkart.com/last-goodbye-never-got/p/itm26e159510945d?pid=9798905607691",
         publisherUrl:
           "https://notionpress.com/in/read/the-last-goodbye-i-never-got",
-        priceDisplay: "अभी उपलब्ध",
+        priceDisplay: "₹399",
       },
     },
     createdAt: "2025-01-15T00:00:00.000Z",
@@ -293,7 +293,7 @@ export const DEFAULT_BOOKS: Book[] = [
         authorNote:
           "Every wound eventually teaches us a language we did not know we could speak. This book gathers those quiet lessons—one honest page at a time.",
         sampleExcerpt:
-          "Healing is rarely the dramatic return of who you used to be. More often, it is the gentle courage to become someone who can hold both joy and memory in the same open hands.",
+          "Every life leaves behind memories. Every memory leaves behind a lesson.\n\nEach chapter explores the lessons hidden inside love, heartbreak, grief, family, friendship, forgiveness, trust, hope, responsibility, self-respect, purpose, and healing. Instead of retelling the events, the book asks what those experiences taught, and how those lessons can help us navigate our own lives.\n\nThis is not a book about finding perfect answers. It is a book about asking better questions, embracing life's imperfections, and understanding that every goodbye leaves behind wisdom for those willing to learn from it.",
         frontCoverUrl: "/images/book-lessons-heart.jpg",
         backCoverUrl: "",
         amazonUrl: "",
@@ -392,6 +392,141 @@ export const DEFAULT_BOOKS: Book[] = [
 ];
 
 export const DEFAULT_STORIES: Story[] = [
+  {
+    id: "story-real-1",
+    slug: "why-i-wrote-the-last-goodbye",
+    language: "en",
+    category: "reflections",
+    title: "Why I Wrote The Last Goodbye I Never Got",
+    subtitle: "Behind the Book — Preserving memories before time softens their edges.",
+    excerpt:
+      "Some memories refuse to stay silent. Writing became the only way to preserve moments that shaped me before time softened their edges.",
+    content: `People often ask why I decided to write such a personal story. The answer is simple: some memories refuse to stay silent.
+
+For years, I carried moments I could not fully explain: love that changed me, loss that stayed with me, and conversations I replayed in my mind long after they were over.
+
+Writing became the only way to preserve those experiences before time softened their edges.
+
+I did not write this book because I had all the answers. I wrote it because I was still searching for them.
+
+If someone finds a piece of their own story inside mine, then every page was worth writing.`,
+    readingTimeMinutes: 3,
+    publishedDate: "2026-07-01",
+    isPublished: true,
+    featured: true,
+    views: 410,
+    coverAccent: "#D4C5A5",
+    createdAt: "2026-07-01T00:00:00.000Z",
+    updatedAt: "2026-07-01T00:00:00.000Z",
+  },
+  {
+    id: "story-real-2",
+    slug: "how-personal-loss-changed-my-writing",
+    language: "en",
+    category: "emotional_writings",
+    title: "How Personal Loss Changed My Writing",
+    subtitle: "The smallest moments often become the ones we carry forever.",
+    excerpt:
+      "Loss changed what I notice and what I choose to write. The smallest moments began to carry the deepest meaning.",
+    content: `Loss changes more than our lives. It changes the way we see people, the way we remember moments, and the way we tell stories.
+
+Before loss, I focused on events. After loss, I began noticing emotions hidden inside ordinary moments.
+
+A conversation with my father. A quiet sacrifice by my mother. A message from someone I loved.
+
+Those experiences taught me that the smallest moments often become the ones we carry forever.
+
+That realization changed not only what I write, but why I write.`,
+    readingTimeMinutes: 3,
+    publishedDate: "2026-06-15",
+    isPublished: true,
+    featured: true,
+    views: 356,
+    coverAccent: "#D4C5A5",
+    createdAt: "2026-06-15T00:00:00.000Z",
+    updatedAt: "2026-06-15T00:00:00.000Z",
+  },
+  {
+    id: "story-real-3",
+    slug: "difference-between-healing-and-moving-on",
+    language: "en",
+    category: "life_relationships",
+    title: "The Difference Between Healing and Moving On",
+    subtitle: "Healing is learning to carry memory without letting it define your life.",
+    excerpt:
+      "Moving on and healing are not the same. Healing is learning to carry memory without letting it define your life.",
+    content: `People often use healing and moving on as if they mean the same thing. I do not believe they do.
+
+Moving on suggests leaving something behind. Healing is learning how to carry it without letting it define every part of your life.
+
+Some people will always remain part of your story. Some losses never disappear completely.
+
+Healing does not erase memories. It changes the relationship you have with them.
+
+For me, writing has never been about forgetting. It has always been about understanding.`,
+    readingTimeMinutes: 3,
+    publishedDate: "2026-04-20",
+    isPublished: true,
+    featured: false,
+    views: 312,
+    coverAccent: "#D4C5A5",
+    createdAt: "2026-04-20T00:00:00.000Z",
+    updatedAt: "2026-04-20T00:00:00.000Z",
+  },
+  {
+    id: "story-real-4",
+    slug: "why-stories-matter-more-than-advice",
+    language: "en",
+    category: "reflections",
+    title: "Why Stories Matter More Than Advice",
+    subtitle: "Advice tells people what to do. Stories allow them to discover meaning.",
+    excerpt:
+      "Advice tells people what to do. Stories allow people to discover meaning in their own way.",
+    content: `Advice tells people what to do. Stories allow people to discover it for themselves.
+
+A lesson can be forgotten, but a story has a way of staying with us.
+
+Long after we finish a book, we remember a character, a conversation, or a single moment that changes how we see our own lives.
+
+That is why I choose stories over instructions.
+
+I do not want to tell readers what to think. I want to share honestly and let them find the meaning that speaks to them.`,
+    readingTimeMinutes: 3,
+    publishedDate: "2026-05-10",
+    isPublished: true,
+    featured: false,
+    views: 274,
+    coverAccent: "#F1EBDD",
+    createdAt: "2026-05-10T00:00:00.000Z",
+    updatedAt: "2026-05-10T00:00:00.000Z",
+  },
+  {
+    id: "story-real-5",
+    slug: "what-readers-carry-from-stories",
+    language: "en",
+    category: "short_stories",
+    title: "What Readers Carry from Stories",
+    subtitle: "The best books continue quietly in how readers think, remember, and heal.",
+    excerpt:
+      "The best books do not just end. They continue quietly in how readers think, remember, and heal.",
+    content: `A story lives twice: once in writing and once in the reader who receives it.
+
+Readers often remember one line, one chapter, one character that met them at the right time.
+
+Those fragments become emotional tools they return to during difficult days.
+
+That is the quiet power of literature. It does not always solve pain, but it gives shape to it.
+
+When a reader says, 'I felt seen,' that is the deepest form of success for any writer.`,
+    readingTimeMinutes: 3,
+    publishedDate: "2026-02-20",
+    isPublished: true,
+    featured: false,
+    views: 295,
+    coverAccent: "#D4C5A5",
+    createdAt: "2026-02-20T00:00:00.000Z",
+    updatedAt: "2026-02-20T00:00:00.000Z",
+  },
   {
     id: "story-1",
     slug: "the-chair-by-the-rain-window",

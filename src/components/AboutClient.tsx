@@ -84,14 +84,15 @@ export function AboutClient({
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-start">
           <Reveal className="lg:col-span-4">
             <div className="overflow-hidden rounded-2xl border border-[#D4C5A5]/25 bg-[#292725] gold-glow">
-              <div className="aspect-[4/5]">
+              <div className="aspect-[4/5] bg-gradient-to-b from-[#f4efe4] via-[#ebe3d3] to-[#262320]">
                 <EditableImage
                   src={
-                    activeSettings.authorPhotoUrl || "/images/author-studio.jpg"
+                    activeSettings.authorPhotoUrl ||
+                    "/images/author-portrait.jpg"
                   }
                   alt={activeSettings.authorName.en}
                   label="Author Portrait"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                   onSave={async (nextUrl) => {
                     await saveSettings({
                       ...activeSettings,
