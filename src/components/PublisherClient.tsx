@@ -1,0 +1,145 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, Building2, ExternalLink, Mail, MapPin } from "lucide-react";
+import { useLocale } from "./LocaleProvider";
+import { Reveal } from "./Reveal";
+import { pickText, UI_COPY } from "@/lib/i18n";
+import type { Book, SiteSettings } from "@/lib/types";
+
+export function PublisherClient({
+  settings,
+  books,
+}: {
+  settings: SiteSettings;
+  books: Book[];
+}) {
+  const { locale } = useLocale();
+  const t = UI_COPY[locale];
+
+  return (
+    <div className="cinematic-vignette py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="border-b border-[#D4C5A5]/15 pb-12">
+            <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
+              {t.publisher.eyebrow}
+            </p>
+            <h1 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-6xl">
+              {t.publisher.title}
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm text-[#F1EBDD]/75 sm:text-base">
+              {t.publisher.subtitle}
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={100}>
+          <div className="mt-12 rounded-2xl border border-[#D4C5A5]/25 bg-[#292725]/45 p-8 sm:p-12">
+            <div className="grid gap-8 md:grid-cols-12 md:items-center">
+              <div className="flex justify-center md:col-span-4">
+                {settings.publisherLogoUrl ? (
+                  <div className="overflow-hidden rounded-xl border border-[#D4C5A5]/25 bg-[#151515] p-4">
+                    <img
+                      src={settings.publisherLogoUrl}
+                      alt={pickText(settings.publisherName, locale)}
+                      className="max-h-40 w-auto object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex h-44 w-44 flex-col items-center justify-center rounded-2xl border border-[#D4C5A5]/30 bg-[#151515] text-center">
+                    <Building2 className="h-10 w-10 text-[#D4C5A5]" />
+                    <span className="mt-3 px-4 text-[10px] tracking-[0.22em] text-[#D4C5A5]/80 uppercase">
+                      Official Imprint
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-4 md:col-span-8">
+                <h2 className="font-literary text-3xl text-[#F1EBDD] sm:text-4xl">
+                  {pickText(settings.publisherName, locale)}
+                </h2>
+                <p className="font-literary text-lg italic text-[#D4C5A5]">
+                  {pickText(settings.publisherTagline, locale)}
+                </p>
+                <p className="text-sm leading-[1.85] text-[#F1EBDD]/80 sm:text-base">
+                  {pickText(settings.publisherDescription, locale)}
+                </p>
+
+                <div className="flex flex-wrap gap-6 pt-2 text-xs text-[#F1EBDD]/75">
+                  <span className="inline-flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-[#D4C5A5]" />
+                    {pickText(settings.publisherCity, locale)}
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <Mail className="h-4 w-4 text-[#D4C5A5]" />
+                    {settings.publisherEmail}
+                  </span>
+                </div>
+
+                {settings.publisherWebsite && (
+                  <div className="pt-3">
+                    <a
+                      href={settings.publisherWebsite}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#151515] uppercase transition hover:bg-[#e6d8ba]"
+                    >
+                      <span>{t.publisher.officialWebsite}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Books Under Imprint */}
+        <div className="mt-16">
+          <h2 className="font-literary text-3xl text-[#F1EBDD]">
+            {t.publisher.publishedCatalog}
+          </h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {books.map((book) => {
+              const ed =
+                locale === "hi" && book.editions.hi.enabled
+                  ? book.editions.hi
+                  : book.editions.en;
+              return (
+                <Link
+                  key={book.id}
+                  href={`/books/${book.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-[#D4C5A5]/15 bg-[#292725]/35 p-6 transition hover:border-[#D4C5A5]/45"
+                >
+                  <div>
+                    <span className="text-[10px] tracking-[0.2em] text-[#D4C5A5] uppercase">
+                      {book.status === "published"
+                        ? t.home.publishedBadge
+                        : t.home.comingSoonBadge}
+                    </span>
+                    <h3 className="mt-2 font-literary text-2xl text-[#F1EBDD] group-hover:text-[#D4C5A5]">
+                      {ed.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[#F1EBDD]/65">
+                      ISBN: {ed.isbn}
+                    </p>
+                    <p className="mt-3 line-clamp-3 text-sm text-[#F1EBDD]/75">
+                      {ed.description}
+                    </p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs tracking-[0.16em] text-[#D4C5A5] uppercase">
+                    <span>{t.book.viewBookPage}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
