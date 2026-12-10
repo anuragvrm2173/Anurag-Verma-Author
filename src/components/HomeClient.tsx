@@ -96,11 +96,27 @@ export function HomeClient({
   return (
     <div className="cinematic-vignette">
       {/* SECTION 1 — CINEMATIC HERO BANNER */}
-      <section className="relative overflow-hidden border-b border-[#D4C5A5]/15">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:gap-14 lg:px-8">
+      <section className="relative overflow-hidden border-b border-[#D4C5A5]/20">
+        {/* Warm atmospheric sunset backdrop inherited from flagship book art */}
+        {activeEdition?.frontCoverUrl && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <img
+              src={activeEdition.frontCoverUrl}
+              alt=""
+              className="h-full w-full scale-110 object-cover opacity-[0.16] blur-3xl saturate-125"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#131211]/95 via-[#131211]/78 to-[#131211]/65" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#131211] via-transparent to-[#131211]/80" />
+          </div>
+        )}
+
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:gap-14 lg:px-8">
           <div className="animate-fade-up space-y-7 lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C5A5]/25 bg-[#292725]/60 px-4 py-1.5 text-[11px] tracking-[0.26em] text-[#D4C5A5] uppercase">
-              <Feather className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C5A5]/35 bg-[#262320]/80 px-4 py-1.5 text-[11px] tracking-[0.26em] text-[#ebd9b4] uppercase shadow-sm">
+              <Feather className="h-3.5 w-3.5 text-[#d9914e]" />
               <EditableBilingual
                 value={activeSettings.heroEyebrow}
                 label="Hero Eyebrow"
@@ -111,7 +127,7 @@ export function HomeClient({
             </div>
 
             <div className="space-y-4">
-              <h1 className="font-literary text-5xl leading-[1.03] font-medium tracking-[0.06em] text-[#F1EBDD] uppercase sm:text-6xl lg:text-7xl">
+              <h1 className="font-literary text-5xl leading-[1.02] font-medium tracking-[0.06em] text-[#F1EBDD] uppercase sm:text-6xl lg:text-7xl">
                 <EditableBilingual
                   value={activeSettings.authorName}
                   label="Author Name"
@@ -120,7 +136,7 @@ export function HomeClient({
                   }}
                 />
               </h1>
-              <p className="font-literary text-2xl italic leading-snug text-[#D4C5A5] sm:text-3xl">
+              <p className="font-literary text-2xl italic leading-snug text-[#ebd9b4] sm:text-3xl">
                 <EditableBilingual
                   value={activeSettings.heroTagline}
                   label="Hero Tagline"
@@ -129,7 +145,7 @@ export function HomeClient({
                   }}
                 />
               </p>
-              <p className="max-w-xl text-base leading-relaxed text-[#F1EBDD]/80 sm:text-lg">
+              <p className="max-w-xl text-base leading-relaxed text-[#F1EBDD]/85 sm:text-lg">
                 <EditableBilingual
                   value={activeSettings.heroSubtitle}
                   label="Hero Subtitle"
@@ -144,7 +160,7 @@ export function HomeClient({
               </p>
             </div>
 
-            <blockquote className="max-w-xl border-l-2 border-[#D4C5A5]/50 pl-5 font-literary text-lg italic leading-relaxed text-[#F1EBDD]/85">
+            <blockquote className="max-w-xl border-l-2 border-[#d9914e]/75 pl-5 font-literary text-lg italic leading-relaxed text-[#F1EBDD]/90">
               “
               <EditableBilingual
                 value={activeSettings.heroQuote}
@@ -163,32 +179,33 @@ export function HomeClient({
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/books"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#D4C5A5] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#151515] uppercase transition hover:bg-[#e6d8ba]"
+                className="gold-shimmer-btn inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-semibold tracking-[0.18em] uppercase"
               >
                 <span>{t.hero.exploreBooks}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/stories"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C5A5]/40 bg-[#292725]/50 px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-[#F1EBDD] uppercase transition hover:border-[#D4C5A5] hover:bg-[#292725]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C5A5]/45 bg-[#262320]/70 px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-[#F1EBDD] uppercase transition hover:border-[#ebd9b4] hover:bg-[#35302c]"
               >
-                <BookOpen className="h-4 w-4 text-[#D4C5A5]" />
+                <BookOpen className="h-4 w-4 text-[#ebd9b4]" />
                 <span>{t.hero.readStories}</span>
               </Link>
               <Link
                 href="/about"
-                className="px-3 py-2 text-xs tracking-[0.16em] text-[#D4C5A5]/85 uppercase underline-offset-4 transition hover:text-[#D4C5A5] hover:underline"
+                className="px-3 py-2 text-xs tracking-[0.16em] text-[#D4C5A5]/90 uppercase underline-offset-4 transition hover:text-[#ebd9b4] hover:underline"
               >
                 {t.hero.aboutAuthor}
               </Link>
             </div>
           </div>
 
-          {/* Author Studio / Portrait Visual */}
+          {/* Author Portrait + Featured Book Dual Spotlight */}
           <div className="animate-fade-up lg:col-span-5">
-            <div className="relative mx-auto max-w-md">
-              <div className="absolute -inset-3 rounded-2xl border border-[#D4C5A5]/20" />
-              <div className="relative overflow-hidden rounded-xl border border-[#D4C5A5]/30 bg-[#292725] gold-glow">
+            <div className="relative mx-auto max-w-md pb-8 sm:pr-4">
+              <div className="amber-halo pointer-events-none absolute -inset-10 rounded-full" />
+              <div className="absolute -top-3 -right-1 bottom-11 left-3 rounded-2xl border border-[#D4C5A5]/25" />
+              <div className="relative overflow-hidden rounded-xl border border-[#D4C5A5]/35 bg-[#262320] gold-glow">
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <EditableImage
                     src={
@@ -206,8 +223,8 @@ export function HomeClient({
                     }}
                   />
                 </div>
-                <div className="border-t border-[#D4C5A5]/15 bg-[#151515]/90 px-5 py-3.5">
-                  <p className="text-[11px] tracking-wide text-[#D4C5A5]/80">
+                <div className="border-t border-[#D4C5A5]/15 bg-[#131211]/92 px-5 py-3.5 sm:pl-36">
+                  <p className="text-[11px] tracking-wide text-[#D4C5A5]/85">
                     <EditableBilingual
                       value={activeSettings.authorPhotoCaption}
                       label="Author Photo Caption"
@@ -221,6 +238,24 @@ export function HomeClient({
                   </p>
                 </div>
               </div>
+
+              {/* Overlapping Featured Book Cover Showcase */}
+              {featuredBook && activeEdition && (
+                <Link
+                  href={`/books/${featuredBook.slug}`}
+                  className="group absolute -bottom-2 -left-2 z-20 hidden w-32 overflow-hidden rounded-r-md rounded-l-[3px] border border-[#ebd9b4]/45 bg-[#151515] shadow-2xl transition duration-500 hover:-translate-y-1.5 sm:block"
+                  title={activeEdition.title}
+                >
+                  <img
+                    src={activeEdition.frontCoverUrl}
+                    alt={activeEdition.title}
+                    className="aspect-[2/3] w-full object-cover"
+                  />
+                  <div className="bg-[#131211]/95 px-2 py-1 text-center text-[9px] tracking-[0.16em] text-[#ebd9b4] uppercase">
+                    {t.home.publishedBadge}
+                  </div>
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -338,10 +373,12 @@ export function HomeClient({
             </Reveal>
 
             <Reveal delay={100}>
-              <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#292725]/40 p-6 sm:p-10 lg:p-14">
-                <div className="grid items-center gap-12 lg:grid-cols-12">
+              <div className="literary-card relative overflow-hidden rounded-2xl p-6 sm:p-10 lg:p-14">
+                <div className="amber-halo pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full" />
+                <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12">
                   {/* Cover Showcase */}
-                  <div className="flex justify-center lg:col-span-5">
+                  <div className="relative flex justify-center lg:col-span-5">
+                    <div className="amber-halo pointer-events-none absolute inset-4 rounded-full" />
                     <BookCoverCard
                       edition={activeEdition}
                       authorName={pickText(activeSettings.authorName, locale)}
@@ -449,7 +486,7 @@ export function HomeClient({
                           href={activeEdition.amazonUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-6 py-3 text-xs font-semibold tracking-[0.15em] text-[#151515] uppercase transition hover:bg-[#e6d8ba]"
+                          className="gold-shimmer-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-[0.15em] uppercase"
                         >
                           <ShoppingBag className="h-3.5 w-3.5" />
                           <span>{t.book.buyAmazon}</span>
@@ -525,7 +562,7 @@ export function HomeClient({
                     : book.editions.en;
                 return (
                   <Reveal key={book.id} delay={idx * 120}>
-                    <div className="flex h-full flex-col gap-8 rounded-2xl border border-[#D4C5A5]/15 bg-[#151515]/80 p-7 transition hover:border-[#D4C5A5]/35 sm:flex-row sm:items-center">
+                    <div className="literary-card flex h-full flex-col gap-8 rounded-2xl p-7 sm:flex-row sm:items-center">
                       <div className="shrink-0">
                         <BookCoverCard
                           edition={ed}
@@ -629,7 +666,7 @@ export function HomeClient({
               <Reveal key={story.id} delay={idx * 80}>
                 <Link
                   href={`/stories/${story.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#D4C5A5]/15 bg-[#292725]/35 p-7 transition duration-300 hover:-translate-y-1 hover:border-[#D4C5A5]/40 hover:bg-[#292725]/60"
+                  className="literary-card group flex h-full flex-col justify-between rounded-2xl p-7 hover:-translate-y-1"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-[0.16em] uppercase">
@@ -693,7 +730,7 @@ export function HomeClient({
           <div className="grid gap-6 md:grid-cols-3">
             {reviews.slice(0, 3).map((rev, idx) => (
               <Reveal key={rev.id} delay={idx * 90}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D4C5A5]/15 bg-[#151515]/80 p-7">
+                <div className="literary-card flex h-full flex-col justify-between rounded-2xl p-7">
                   <div>
                     <Quote className="h-6 w-6 text-[#D4C5A5]/50" />
                     <p className="mt-4 font-literary text-lg italic leading-relaxed text-[#F1EBDD]/90">
@@ -842,7 +879,7 @@ export function HomeClient({
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {journey.slice(0, 6).map((step, idx) => (
               <Reveal key={step.id} delay={idx * 70}>
-                <div className="relative h-full rounded-2xl border border-[#D4C5A5]/15 bg-[#292725]/30 p-6">
+                <div className="literary-card relative h-full rounded-2xl p-6">
                   <div className="flex items-center justify-between text-xs">
                     <span className="tracking-[0.2em] text-[#D4C5A5] uppercase">
                       <EditableBilingual
