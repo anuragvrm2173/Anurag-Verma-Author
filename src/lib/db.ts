@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import {
@@ -20,8 +21,23 @@ import type {
   Subscriber,
 } from "./types";
 
-const DB_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DB_DIR, "author.db");
+function resolveDbPath(): { dir: string; file: string } {
+  if (process.env.VERCEL) {
+    const dir = path.join(os.tmpdir(), "anurag-author-data");
+    return { dir, file: path.join(dir, "author.db") };
+  }
+  const localDir = path.join(process.cwd(), "data");
+  try {
+    if (!fs.existsSync(/*turbopackIgnore: true*/ localDir)) {
+      fs.mkdirSync(/*turbopackIgnore: true*/ localDir, { recursive: true });
+    }
+    fs.accessSync(/*turbopackIgnore: true*/ localDir, fs.constants.W_OK);
+    return { dir: localDir, file: path.join(localDir, "author.db") };
+  } catch {
+    const tmpDir = path.join(os.tmpdir(), "anurag-author-data");
+    return { dir: tmpDir, file: path.join(tmpDir, "author.db") };
+  }
+}
 
 declare global {
   var __authorDb: DatabaseSync | undefined;
@@ -29,12 +45,17 @@ declare global {
 }
 
 function getDb(): DatabaseSync {
-  if (!fs.existsSync(DB_DIR)) {
-    fs.mkdirSync(DB_DIR, { recursive: true });
+  const { dir, file } = resolveDbPath();
+  if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+    fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
   }
   if (!globalThis.__authorDb) {
-    globalThis.__authorDb = new DatabaseSync(DB_PATH);
-    globalThis.__authorDb.exec("PRAGMA journal_mode = WAL;");
+    globalThis.__authorDb = new DatabaseSync(file);
+    try {
+      globalThis.__authorDb.exec("PRAGMA journal_mode = WAL;");
+    } catch {
+      // Fallback to default journal mode if WAL is unsupported on tmpfs
+    }
     globalThis.__authorDb.exec("PRAGMA foreign_keys = ON;");
   }
   if (!globalThis.__authorDbInitialized) {

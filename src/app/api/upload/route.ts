@@ -66,10 +66,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!fs.existsSync(UPLOAD_DIR)) {
-      fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-    }
-
     const safeBase = path
       .basename(file.name, ext)
       .toLowerCase()
@@ -80,13 +76,43 @@ export async function POST(request: NextRequest) {
       .toString("hex")}${ext}`;
 
     const bytes = await file.arrayBuffer();
-    fs.writeFileSync(path.join(UPLOAD_DIR, filename), Buffer.from(bytes));
+    const buf = Buffer.from(bytes);
 
-    return NextResponse.json({
-      name: filename,
-      url: `/uploads/${filename}`,
-      kind: isAudio ? "audio" : "image",
-    });
+    try {
+      if (!fs.existsSync(UPLOAD_DIR)) {
+        fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+      }
+      fs.writeFileSync(path.join(UPLOAD_DIR, filename), buf);
+      return NextResponse.json({
+        name: filename,
+        url: `/uploads/${filename}`,
+        kind: isAudio ? "audio" : "image",
+      });
+    } catch {
+      // Read-only serverless filesystem fallback (Vercel): return data URL for small images
+      if (isImage && buf.byteLength <= 2 * 1024 * 1024) {
+        const mime =
+          ext === ".png"
+            ? "image/png"
+            : ext === ".webp"
+            ? "image/webp"
+            : ext === ".avif"
+            ? "image/avif"
+            : "image/jpeg";
+        return NextResponse.json({
+          name: filename,
+          url: `data:${mime};base64,${buf.toString("base64")}`,
+          kind: "image",
+        });
+      }
+      return NextResponse.json(
+        {
+          error:
+            "Server storage is read-only. Paste an external image/audio URL or connect cloud Blob storage.",
+        },
+        { status: 500 }
+      );
+    }
   } catch {
     return NextResponse.json(
       { error: "Failed to upload file." },

@@ -200,11 +200,10 @@ export function HomeClient({
             </div>
           </div>
 
-          {/* Author Portrait + Featured Book Dual Spotlight */}
+          {/* Author Portrait + Side-by-Side EN & HI Book Showcase */}
           <div className="animate-fade-up lg:col-span-5">
-            <div className="relative mx-auto max-w-md pb-8 sm:pr-4">
+            <div className="relative mx-auto max-w-md space-y-5">
               <div className="amber-halo pointer-events-none absolute -inset-10 rounded-full" />
-              <div className="absolute -top-3 -right-1 bottom-11 left-3 rounded-2xl border border-[#D4C5A5]/25" />
               <div className="relative overflow-hidden rounded-xl border border-[#D4C5A5]/35 bg-[#262320] gold-glow">
                 <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-[#f4efe4] via-[#ebe3d3] to-[#262320]">
                   <AuthorPortraitWithAlbum
@@ -222,7 +221,7 @@ export function HomeClient({
                     }}
                   />
                 </div>
-                <div className="border-t border-[#D4C5A5]/15 bg-[#131211]/92 px-5 py-3.5 sm:pl-36">
+                <div className="border-t border-[#D4C5A5]/15 bg-[#131211]/92 px-5 py-3 text-center">
                   <p className="text-[11px] tracking-wide text-[#D4C5A5]/85">
                     <EditableBilingual
                       value={activeSettings.authorPhotoCaption}
@@ -238,22 +237,49 @@ export function HomeClient({
                 </div>
               </div>
 
-              {/* Overlapping Featured Book Cover Showcase */}
-              {featuredBook && activeEdition && (
-                <Link
-                  href={`/books/${featuredBook.slug}`}
-                  className="group absolute -bottom-2 -left-2 z-20 hidden w-32 overflow-hidden rounded-r-md rounded-l-[3px] border border-[#ebd9b4]/45 bg-[#151515] shadow-2xl transition duration-500 hover:-translate-y-1.5 sm:block"
-                  title={activeEdition.title}
-                >
-                  <img
-                    src={activeEdition.frontCoverUrl}
-                    alt={activeEdition.title}
-                    className="aspect-[2/3] w-full object-cover"
-                  />
-                  <div className="bg-[#131211]/95 px-2 py-1 text-center text-[9px] tracking-[0.16em] text-[#ebd9b4] uppercase">
-                    {t.home.publishedBadge}
-                  </div>
-                </Link>
+              {/* Clean Side-by-Side English & Hindi Editions (No Portrait Overlap) */}
+              {featuredBook && (
+                <div className="relative z-10 grid grid-cols-2 gap-4">
+                  <Link
+                    href={`/books/${featuredBook.slug}`}
+                    className="group flex items-center gap-3 rounded-xl border border-[#D4C5A5]/25 bg-[#1a1816]/90 p-2.5 transition duration-300 hover:-translate-y-1 hover:border-[#D4C5A5]/60"
+                  >
+                    <img
+                      src={featuredBook.editions.en.frontCoverUrl}
+                      alt={featuredBook.editions.en.title}
+                      className="h-20 w-14 shrink-0 rounded-r rounded-l-[2px] border border-[#D4C5A5]/30 object-cover shadow-md transition duration-300 group-hover:scale-105"
+                    />
+                    <div className="min-w-0">
+                      <span className="block text-[9px] tracking-[0.18em] text-[#D4C5A5] uppercase">
+                        English Edition
+                      </span>
+                      <p className="mt-0.5 line-clamp-2 font-literary text-sm leading-tight text-[#F1EBDD]">
+                        {featuredBook.editions.en.title}
+                      </p>
+                    </div>
+                  </Link>
+
+                  {featuredBook.editions.hi.enabled && (
+                    <Link
+                      href={`/books/${featuredBook.slug}`}
+                      className="group flex items-center gap-3 rounded-xl border border-[#ebd9b4]/40 bg-[#1f1c18]/95 p-2.5 shadow-lg transition duration-500 hover:-translate-y-2 hover:scale-[1.03] hover:border-[#ebd9b4] hover:shadow-[0_18px_40px_-10px_rgba(217,145,78,0.45)]"
+                    >
+                      <img
+                        src={featuredBook.editions.hi.frontCoverUrl}
+                        alt={featuredBook.editions.hi.title}
+                        className="h-20 w-14 shrink-0 rounded-r rounded-l-[2px] border border-[#ebd9b4]/45 object-cover shadow-md transition duration-500 group-hover:rotate-2 group-hover:scale-110"
+                      />
+                      <div className="min-w-0">
+                        <span className="block text-[9px] tracking-[0.18em] text-[#ebd9b4] uppercase">
+                          हिंदी Edition
+                        </span>
+                        <p className="mt-0.5 line-clamp-2 font-literary text-sm leading-tight text-[#F1EBDD]">
+                          {featuredBook.editions.hi.title}
+                        </p>
+                      </div>
+                    </Link>
+                  )}
+                </div>
               )}
             </div>
           </div>
