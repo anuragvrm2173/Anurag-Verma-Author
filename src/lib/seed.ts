@@ -130,6 +130,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     en: "© 2026 Anurag Verma. All Literary Rights Reserved.",
     hi: "© 2026 अनुराग वर्मा। सर्वाधिकार सुरक्षित।",
   },
+  copyOverrides: {},
 };
 
 export const DEFAULT_BOOKS: Book[] = [

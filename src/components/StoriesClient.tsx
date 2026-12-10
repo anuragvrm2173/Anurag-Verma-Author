@@ -5,16 +5,25 @@ import Link from "next/link";
 import { ArrowRight, Clock, Search } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { Reveal } from "./Reveal";
+import { EditableCopy } from "./inline/EditableText";
+import { StoryInlineEditorButton } from "./inline/StoryInlineModal";
 import { STORY_CATEGORIES, UI_COPY } from "@/lib/i18n";
 import type { Story, StoryCategory } from "@/lib/types";
 
-export function StoriesClient({ stories }: { stories: Story[] }) {
+export function StoriesClient({ stories: initialStories }: { stories: Story[] }) {
   const { locale } = useLocale();
   const t = UI_COPY[locale].stories;
 
+  const [stories, setStories] = useState<Story[]>(initialStories);
+  const [prevStories, setPrevStories] = useState<Story[]>(initialStories);
   const [category, setCategory] = useState<StoryCategory | "all">("all");
   const [langFilter, setLangFilter] = useState<"all" | "en" | "hi">("all");
   const [query, setQuery] = useState("");
+
+  if (initialStories !== prevStories) {
+    setPrevStories(initialStories);
+    setStories(initialStories);
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -35,23 +44,44 @@ export function StoriesClient({ stories }: { stories: Story[] }) {
     <div className="cinematic-vignette py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="border-b border-[#D4C5A5]/15 pb-10">
-            <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-              03 · {t.eyebrow}
-            </p>
-            <h1 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-6xl">
-              {t.title}
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm text-[#F1EBDD]/75 sm:text-base">
-              {t.subtitle}
-            </p>
+          <div className="flex flex-col justify-between gap-4 border-b border-[#D4C5A5]/15 pb-10 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
+                03 ·{" "}
+                <EditableCopy
+                  copyKey="stories.eyebrow"
+                  fallbackEn={UI_COPY.en.stories.eyebrow}
+                  fallbackHi={UI_COPY.hi.stories.eyebrow}
+                  label="Reading Room Eyebrow"
+                />
+              </p>
+              <h1 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-6xl">
+                <EditableCopy
+                  copyKey="stories.title"
+                  fallbackEn={UI_COPY.en.stories.title}
+                  fallbackHi={UI_COPY.hi.stories.title}
+                  label="Reading Room Title"
+                />
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm text-[#F1EBDD]/75 sm:text-base">
+                <EditableCopy
+                  copyKey="stories.subtitle"
+                  fallbackEn={UI_COPY.en.stories.subtitle}
+                  fallbackHi={UI_COPY.hi.stories.subtitle}
+                  label="Reading Room Subtitle"
+                  multiline
+                />
+              </p>
+            </div>
+            <StoryInlineEditorButton
+              mode="create"
+              onSaved={(saved) => setStories((prev) => [saved, ...prev])}
+            />
           </div>
         </Reveal>
 
-        {/* Filter Bar */}
         <div className="mt-8 space-y-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            {/* Search */}
             <div className="relative w-full lg:max-w-sm">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#D4C5A5]/60" />
               <input
@@ -63,7 +93,6 @@ export function StoriesClient({ stories }: { stories: Story[] }) {
               />
             </div>
 
-            {/* Language Tabs */}
             <div className="inline-flex self-start rounded-full border border-[#D4C5A5]/25 bg-[#292725]/60 p-1 text-xs">
               {(
                 [
@@ -88,7 +117,6 @@ export function StoriesClient({ stories }: { stories: Story[] }) {
             </div>
           </div>
 
-          {/* Category Pills */}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -118,7 +146,6 @@ export function StoriesClient({ stories }: { stories: Story[] }) {
           </div>
         </div>
 
-        {/* Stories Grid */}
         {filtered.length === 0 ? (
           <div className="mt-16 rounded-2xl border border-[#D4C5A5]/15 bg-[#292725]/30 p-12 text-center text-sm text-[#F1EBDD]/70">
             {t.noResults}

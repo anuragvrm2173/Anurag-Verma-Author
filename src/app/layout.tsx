@@ -6,10 +6,12 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import { isAdminAuthenticated } from "@/lib/auth";
 import { getBooks, getSiteSettings } from "@/lib/db";
 import { LOCALE_COOKIE } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { AdminEditProvider } from "@/components/AdminEditProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VisitTracker } from "@/components/VisitTracker";
@@ -76,6 +78,7 @@ export default async function RootLayout({
 
   const settings = getSiteSettings();
   const books = getBooks();
+  const isAdmin = await isAdminAuthenticated();
 
   return (
     <html
@@ -84,10 +87,15 @@ export default async function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-[#151515] text-[#F1EBDD]">
         <LocaleProvider initialLocale={initialLocale}>
-          <VisitTracker />
-          <Navbar settings={settings} />
-          <main className="flex-1">{children}</main>
-          <Footer settings={settings} books={books} />
+          <AdminEditProvider
+            initialIsAdmin={isAdmin}
+            initialSettings={settings}
+          >
+            <VisitTracker />
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer books={books} />
+          </AdminEditProvider>
         </LocaleProvider>
       </body>
     </html>

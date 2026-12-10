@@ -122,6 +122,7 @@ export interface SiteSettings {
   seoTitle: string;
   seoDescription: string;
   copyrightNotice: BilingualText;
+  copyOverrides?: Record<string, BilingualText>;
 }
 
 export interface Enquiry {

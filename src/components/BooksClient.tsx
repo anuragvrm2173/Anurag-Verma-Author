@@ -4,23 +4,36 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, ShoppingBag } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
+import { useAdminEdit } from "./AdminEditProvider";
 import { BookCoverCard } from "./BookCoverCard";
 import { Reveal } from "./Reveal";
+import { EditableCopy } from "./inline/EditableText";
+import { BookInlineEditorButton } from "./inline/BookInlineModal";
 import { pickText, UI_COPY } from "@/lib/i18n";
 import type { Book, SiteSettings } from "@/lib/types";
 
 export function BooksClient({
-  books,
-  settings,
+  books: initialBooks,
+  settings: initialSettings,
 }: {
   books: Book[];
   settings: SiteSettings;
 }) {
   const { locale } = useLocale();
+  const { settings } = useAdminEdit();
+  const activeSettings = settings || initialSettings;
   const t = UI_COPY[locale];
+
+  const [books, setBooks] = useState<Book[]>(initialBooks);
+  const [prevBooks, setPrevBooks] = useState<Book[]>(initialBooks);
   const [filter, setFilter] = useState<"all" | "published" | "coming_soon">(
     "all"
   );
+
+  if (initialBooks !== prevBooks) {
+    setPrevBooks(initialBooks);
+    setBooks(initialBooks);
+  }
 
   const filtered = books.filter((b) =>
     filter === "all" ? true : b.status === filter
@@ -36,10 +49,21 @@ export function BooksClient({
                 02 · {t.nav.books}
               </p>
               <h1 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-6xl">
-                {t.book.allBooksTitle}
+                <EditableCopy
+                  copyKey="books.title"
+                  fallbackEn={UI_COPY.en.book.allBooksTitle}
+                  fallbackHi={UI_COPY.hi.book.allBooksTitle}
+                  label="Books Page Title"
+                />
               </h1>
               <p className="mt-3 max-w-2xl text-sm text-[#F1EBDD]/75 sm:text-base">
-                {t.book.allBooksSubtitle}
+                <EditableCopy
+                  copyKey="books.subtitle"
+                  fallbackEn={UI_COPY.en.book.allBooksSubtitle}
+                  fallbackHi={UI_COPY.hi.book.allBooksSubtitle}
+                  label="Books Page Subtitle"
+                  multiline
+                />
               </p>
             </div>
 
@@ -83,7 +107,7 @@ export function BooksClient({
                     <div className="flex justify-center lg:col-span-4">
                       <BookCoverCard
                         edition={ed}
-                        authorName={pickText(settings.authorName, locale)}
+                        authorName={pickText(activeSettings.authorName, locale)}
                         status={book.status}
                         publisherName={book.publisherName}
                         locale={locale}
@@ -92,22 +116,32 @@ export function BooksClient({
                     </div>
 
                     <div className="space-y-5 lg:col-span-8">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="rounded-full border border-[#D4C5A5]/40 bg-[#D4C5A5]/10 px-3.5 py-1 text-[11px] tracking-[0.18em] text-[#D4C5A5] uppercase">
-                          {book.status === "published"
-                            ? t.home.publishedBadge
-                            : t.home.comingSoonBadge}
-                        </span>
-                        {book.editions.en.enabled && (
-                          <span className="rounded-full border border-[#F1EBDD]/15 px-3 py-1 text-[11px] text-[#F1EBDD]/75">
-                            English
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="rounded-full border border-[#D4C5A5]/40 bg-[#D4C5A5]/10 px-3.5 py-1 text-[11px] tracking-[0.18em] text-[#D4C5A5] uppercase">
+                            {book.status === "published"
+                              ? t.home.publishedBadge
+                              : t.home.comingSoonBadge}
                           </span>
-                        )}
-                        {book.editions.hi.enabled && (
-                          <span className="rounded-full border border-[#F1EBDD]/15 px-3 py-1 text-[11px] text-[#F1EBDD]/75">
-                            हिंदी
-                          </span>
-                        )}
+                          {book.editions.en.enabled && (
+                            <span className="rounded-full border border-[#F1EBDD]/15 px-3 py-1 text-[11px] text-[#F1EBDD]/75">
+                              English
+                            </span>
+                          )}
+                          {book.editions.hi.enabled && (
+                            <span className="rounded-full border border-[#F1EBDD]/15 px-3 py-1 text-[11px] text-[#F1EBDD]/75">
+                              हिंदी
+                            </span>
+                          )}
+                        </div>
+                        <BookInlineEditorButton
+                          book={book}
+                          onSaved={(saved) =>
+                            setBooks((prev) =>
+                              prev.map((b) => (b.id === saved.id ? saved : b))
+                            )
+                          }
+                        />
                       </div>
 
                       <div>

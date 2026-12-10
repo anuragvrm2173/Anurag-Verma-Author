@@ -16,9 +16,17 @@ import {
   X,
 } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
+import { useAdminEdit } from "./AdminEditProvider";
 import { BookCoverCard } from "./BookCoverCard";
 import { NewsletterForm } from "./NewsletterForm";
 import { Reveal } from "./Reveal";
+import {
+  EditableBilingual,
+  EditableCopy,
+  EditableText,
+} from "./inline/EditableText";
+import { EditableImage } from "./inline/EditableImage";
+import { BookInlineEditorButton } from "./inline/BookInlineModal";
 import { pickText, STORY_CATEGORIES, UI_COPY } from "@/lib/i18n";
 import type {
   Book,
@@ -30,11 +38,11 @@ import type {
 } from "@/lib/types";
 
 export function HomeClient({
-  settings,
-  books,
+  settings: initialSettings,
+  books: initialBooks,
   stories,
-  journey,
-  reviews,
+  journey: initialJourney,
+  reviews: initialReviews,
 }: {
   settings: SiteSettings;
   books: Book[];
@@ -43,7 +51,31 @@ export function HomeClient({
   reviews: ReaderReview[];
 }) {
   const { locale } = useLocale();
+  const { settings, saveSettings, saveJourney, saveReview } = useAdminEdit();
+  const activeSettings = settings || initialSettings;
   const t = UI_COPY[locale];
+  const tEn = UI_COPY.en;
+  const tHi = UI_COPY.hi;
+
+  const [books, setBooks] = useState<Book[]>(initialBooks);
+  const [journey, setJourney] = useState<JourneyMilestone[]>(initialJourney);
+  const [reviews, setReviews] = useState<ReaderReview[]>(initialReviews);
+  const [prevBooks, setPrevBooks] = useState(initialBooks);
+  const [prevJourney, setPrevJourney] = useState(initialJourney);
+  const [prevReviews, setPrevReviews] = useState(initialReviews);
+
+  if (initialBooks !== prevBooks) {
+    setPrevBooks(initialBooks);
+    setBooks(initialBooks);
+  }
+  if (initialJourney !== prevJourney) {
+    setPrevJourney(initialJourney);
+    setJourney(initialJourney);
+  }
+  if (initialReviews !== prevReviews) {
+    setPrevReviews(initialReviews);
+    setReviews(initialReviews);
+  }
 
   const publishedBooks = books.filter((b) => b.status === "published");
   const featuredBook = publishedBooks[0] ?? books[0];
@@ -69,23 +101,60 @@ export function HomeClient({
           <div className="animate-fade-up space-y-7 lg:col-span-7">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C5A5]/25 bg-[#292725]/60 px-4 py-1.5 text-[11px] tracking-[0.26em] text-[#D4C5A5] uppercase">
               <Feather className="h-3.5 w-3.5" />
-              <span>{pickText(settings.heroEyebrow, locale)}</span>
+              <EditableBilingual
+                value={activeSettings.heroEyebrow}
+                label="Hero Eyebrow"
+                onSave={async (next) => {
+                  await saveSettings({ ...activeSettings, heroEyebrow: next });
+                }}
+              />
             </div>
 
             <div className="space-y-4">
               <h1 className="font-literary text-5xl leading-[1.03] font-medium tracking-[0.06em] text-[#F1EBDD] uppercase sm:text-6xl lg:text-7xl">
-                {pickText(settings.authorName, locale)}
+                <EditableBilingual
+                  value={activeSettings.authorName}
+                  label="Author Name"
+                  onSave={async (next) => {
+                    await saveSettings({ ...activeSettings, authorName: next });
+                  }}
+                />
               </h1>
               <p className="font-literary text-2xl italic leading-snug text-[#D4C5A5] sm:text-3xl">
-                {pickText(settings.heroTagline, locale)}
+                <EditableBilingual
+                  value={activeSettings.heroTagline}
+                  label="Hero Tagline"
+                  onSave={async (next) => {
+                    await saveSettings({ ...activeSettings, heroTagline: next });
+                  }}
+                />
               </p>
               <p className="max-w-xl text-base leading-relaxed text-[#F1EBDD]/80 sm:text-lg">
-                {pickText(settings.heroSubtitle, locale)}
+                <EditableBilingual
+                  value={activeSettings.heroSubtitle}
+                  label="Hero Subtitle"
+                  multiline
+                  onSave={async (next) => {
+                    await saveSettings({
+                      ...activeSettings,
+                      heroSubtitle: next,
+                    });
+                  }}
+                />
               </p>
             </div>
 
             <blockquote className="max-w-xl border-l-2 border-[#D4C5A5]/50 pl-5 font-literary text-lg italic leading-relaxed text-[#F1EBDD]/85">
-              “{pickText(settings.heroQuote, locale)}”
+              “
+              <EditableBilingual
+                value={activeSettings.heroQuote}
+                label="Hero Author Quote"
+                multiline
+                onSave={async (next) => {
+                  await saveSettings({ ...activeSettings, heroQuote: next });
+                }}
+              />
+              ”
             </blockquote>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -118,15 +187,34 @@ export function HomeClient({
               <div className="absolute -inset-3 rounded-2xl border border-[#D4C5A5]/20" />
               <div className="relative overflow-hidden rounded-xl border border-[#D4C5A5]/30 bg-[#292725] gold-glow">
                 <div className="aspect-[4/5] w-full overflow-hidden">
-                  <img
-                    src={settings.authorPhotoUrl || "/images/author-studio.jpg"}
-                    alt={pickText(settings.authorName, locale)}
+                  <EditableImage
+                    src={
+                      activeSettings.authorPhotoUrl ||
+                      "/images/author-studio.jpg"
+                    }
+                    alt={pickText(activeSettings.authorName, locale)}
+                    label="Author Portrait"
                     className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
+                    onSave={async (nextUrl) => {
+                      await saveSettings({
+                        ...activeSettings,
+                        authorPhotoUrl: nextUrl,
+                      });
+                    }}
                   />
                 </div>
                 <div className="border-t border-[#D4C5A5]/15 bg-[#151515]/90 px-5 py-3.5">
                   <p className="text-[11px] tracking-wide text-[#D4C5A5]/80">
-                    {pickText(settings.authorPhotoCaption, locale)}
+                    <EditableBilingual
+                      value={activeSettings.authorPhotoCaption}
+                      label="Author Photo Caption"
+                      onSave={async (next) => {
+                        await saveSettings({
+                          ...activeSettings,
+                          authorPhotoCaption: next,
+                        });
+                      }}
+                    />
                   </p>
                 </div>
               </div>
@@ -142,17 +230,34 @@ export function HomeClient({
             <div className="grid gap-10 md:grid-cols-12 md:items-start">
               <div className="md:col-span-4">
                 <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-                  {t.home.aboutEyebrow}
+                  <EditableCopy
+                    copyKey="home.aboutEyebrow"
+                    fallbackEn={tEn.home.aboutEyebrow}
+                    fallbackHi={tHi.home.aboutEyebrow}
+                    label="About Section Eyebrow"
+                  />
                 </p>
                 <h2 className="mt-3 font-literary text-3xl leading-tight text-[#F1EBDD] sm:text-4xl">
-                  {t.home.aboutHeading}
+                  <EditableCopy
+                    copyKey="home.aboutHeading"
+                    fallbackEn={tEn.home.aboutHeading}
+                    fallbackHi={tHi.home.aboutHeading}
+                    label="About Section Heading"
+                  />
                 </h2>
                 <div className="mt-5 h-px w-16 bg-[#D4C5A5]/50" />
               </div>
 
               <div className="space-y-6 md:col-span-8">
                 <p className="text-base leading-[1.85] text-[#F1EBDD]/85 sm:text-lg">
-                  {pickText(settings.shortBio, locale)}
+                  <EditableBilingual
+                    value={activeSettings.shortBio}
+                    label="Short Author Introduction"
+                    multiline
+                    onSave={async (next) => {
+                      await saveSettings({ ...activeSettings, shortBio: next });
+                    }}
+                  />
                 </p>
 
                 <div className="flex flex-wrap items-center gap-5 pt-2">
@@ -184,22 +289,48 @@ export function HomeClient({
               <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
                   <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-                    {t.home.booksEyebrow}
+                    <EditableCopy
+                      copyKey="home.booksEyebrow"
+                      fallbackEn={tEn.home.booksEyebrow}
+                      fallbackHi={tHi.home.booksEyebrow}
+                      label="Books Section Eyebrow"
+                    />
                   </p>
                   <h2 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-5xl">
-                    {t.home.booksHeading}
+                    <EditableCopy
+                      copyKey="home.booksHeading"
+                      fallbackEn={tEn.home.booksHeading}
+                      fallbackHi={tHi.home.booksHeading}
+                      label="Books Section Heading"
+                    />
                   </h2>
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#F1EBDD]/70 sm:text-base">
-                    {t.home.booksLead}
+                    <EditableCopy
+                      copyKey="home.booksLead"
+                      fallbackEn={tEn.home.booksLead}
+                      fallbackHi={tHi.home.booksLead}
+                      label="Books Section Lead"
+                      multiline
+                    />
                   </p>
                 </div>
-                <Link
-                  href="/books"
-                  className="inline-flex items-center gap-2 self-start text-xs font-semibold tracking-[0.18em] text-[#D4C5A5] uppercase hover:text-[#F1EBDD]"
-                >
-                  <span>{t.home.exploreAllBooks}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-3 self-start">
+                  <BookInlineEditorButton
+                    book={featuredBook}
+                    onSaved={(saved) =>
+                      setBooks((prev) =>
+                        prev.map((b) => (b.id === saved.id ? saved : b))
+                      )
+                    }
+                  />
+                  <Link
+                    href="/books"
+                    className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#D4C5A5] uppercase hover:text-[#F1EBDD]"
+                  >
+                    <span>{t.home.exploreAllBooks}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </Reveal>
 
@@ -210,7 +341,7 @@ export function HomeClient({
                   <div className="flex justify-center lg:col-span-5">
                     <BookCoverCard
                       edition={activeEdition}
-                      authorName={pickText(settings.authorName, locale)}
+                      authorName={pickText(activeSettings.authorName, locale)}
                       status={featuredBook.status}
                       publisherName={featuredBook.publisherName}
                       locale={locale}
@@ -230,7 +361,6 @@ export function HomeClient({
                         </span>
                       </span>
 
-                      {/* Edition Language Switch */}
                       <div className="inline-flex rounded-full border border-[#D4C5A5]/25 bg-[#151515]/80 p-1 text-xs">
                         <button
                           type="button"
@@ -310,7 +440,6 @@ export function HomeClient({
                       </div>
                     </div>
 
-                    {/* Purchase & Preview Actions */}
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       {activeEdition.amazonUrl && (
                         <a
@@ -367,10 +496,20 @@ export function HomeClient({
             <Reveal>
               <div className="mb-12 text-center">
                 <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-                  {t.home.upcomingEyebrow}
+                  <EditableCopy
+                    copyKey="home.upcomingEyebrow"
+                    fallbackEn={tEn.home.upcomingEyebrow}
+                    fallbackHi={tHi.home.upcomingEyebrow}
+                    label="Upcoming Eyebrow"
+                  />
                 </p>
                 <h2 className="mt-2 font-literary text-3xl text-[#F1EBDD] sm:text-4xl">
-                  {t.home.upcomingHeading}
+                  <EditableCopy
+                    copyKey="home.upcomingHeading"
+                    fallbackEn={tEn.home.upcomingHeading}
+                    fallbackHi={tHi.home.upcomingHeading}
+                    label="Upcoming Heading"
+                  />
                 </h2>
               </div>
             </Reveal>
@@ -387,7 +526,10 @@ export function HomeClient({
                       <div className="shrink-0">
                         <BookCoverCard
                           edition={ed}
-                          authorName={pickText(settings.authorName, locale)}
+                          authorName={pickText(
+                            activeSettings.authorName,
+                            locale
+                          )}
                           status={book.status}
                           publisherName={book.publisherName}
                           locale={locale}
@@ -410,13 +552,23 @@ export function HomeClient({
                             {ed.description}
                           </p>
                         </div>
-                        <Link
-                          href={`/books/${book.slug}`}
-                          className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#D4C5A5] uppercase hover:text-[#F1EBDD]"
-                        >
-                          <span>{t.book.viewBookPage}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <Link
+                            href={`/books/${book.slug}`}
+                            className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#D4C5A5] uppercase hover:text-[#F1EBDD]"
+                          >
+                            <span>{t.book.viewBookPage}</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                          <BookInlineEditorButton
+                            book={book}
+                            onSaved={(saved) =>
+                              setBooks((prev) =>
+                                prev.map((b) => (b.id === saved.id ? saved : b))
+                              )
+                            }
+                          />
+                        </div>
                       </div>
                     </div>
                   </Reveal>
@@ -434,13 +586,29 @@ export function HomeClient({
             <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-                  {t.home.readingRoomEyebrow}
+                  <EditableCopy
+                    copyKey="home.readingRoomEyebrow"
+                    fallbackEn={tEn.home.readingRoomEyebrow}
+                    fallbackHi={tHi.home.readingRoomEyebrow}
+                    label="Reading Room Eyebrow"
+                  />
                 </p>
                 <h2 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-5xl">
-                  {t.home.readingRoomHeading}
+                  <EditableCopy
+                    copyKey="home.readingRoomHeading"
+                    fallbackEn={tEn.home.readingRoomHeading}
+                    fallbackHi={tHi.home.readingRoomHeading}
+                    label="Reading Room Heading"
+                  />
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm text-[#F1EBDD]/70 sm:text-base">
-                  {t.home.readingRoomLead}
+                  <EditableCopy
+                    copyKey="home.readingRoomLead"
+                    fallbackEn={tEn.home.readingRoomLead}
+                    fallbackHi={tHi.home.readingRoomLead}
+                    label="Reading Room Lead"
+                    multiline
+                  />
                 </p>
               </div>
               <Link
@@ -501,10 +669,20 @@ export function HomeClient({
           <Reveal>
             <div className="mb-12 text-center">
               <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-                {t.home.reviewsEyebrow}
+                <EditableCopy
+                  copyKey="home.reviewsEyebrow"
+                  fallbackEn={tEn.home.reviewsEyebrow}
+                  fallbackHi={tHi.home.reviewsEyebrow}
+                  label="Reviews Eyebrow"
+                />
               </p>
               <h2 className="mt-2 font-literary text-3xl text-[#F1EBDD] sm:text-4xl">
-                {t.home.reviewsHeading}
+                <EditableCopy
+                  copyKey="home.reviewsHeading"
+                  fallbackEn={tEn.home.reviewsHeading}
+                  fallbackHi={tHi.home.reviewsHeading}
+                  label="Reviews Heading"
+                />
               </h2>
             </div>
           </Reveal>
@@ -516,15 +694,59 @@ export function HomeClient({
                   <div>
                     <Quote className="h-6 w-6 text-[#D4C5A5]/50" />
                     <p className="mt-4 font-literary text-lg italic leading-relaxed text-[#F1EBDD]/90">
-                      “{pickText(rev.quote, locale)}”
+                      “
+                      <EditableBilingual
+                        value={rev.quote}
+                        label={`Review Quote (${rev.readerName})`}
+                        multiline
+                        onSave={async (next) => {
+                          const updated = { ...rev, quote: next };
+                          const saved = await saveReview(updated);
+                          if (saved) {
+                            setReviews((prev) =>
+                              prev.map((r) => (r.id === saved.id ? saved : r))
+                            );
+                          }
+                        }}
+                      />
+                      ”
                     </p>
                   </div>
                   <div className="mt-6 border-t border-[#D4C5A5]/10 pt-4 text-xs">
                     <p className="font-semibold tracking-wider text-[#D4C5A5] uppercase">
-                      {rev.readerName}
+                      <EditableText
+                        value={rev.readerName}
+                        label="Reviewer Name"
+                        onSave={async (next) => {
+                          const saved = await saveReview({
+                            ...rev,
+                            readerName: next,
+                          });
+                          if (saved) {
+                            setReviews((prev) =>
+                              prev.map((r) => (r.id === saved.id ? saved : r))
+                            );
+                          }
+                        }}
+                      />
                     </p>
                     <p className="mt-0.5 text-[#F1EBDD]/55">
-                      {rev.location} · {rev.bookTitle}
+                      <EditableText
+                        value={rev.location}
+                        label="Reviewer City"
+                        onSave={async (next) => {
+                          const saved = await saveReview({
+                            ...rev,
+                            location: next,
+                          });
+                          if (saved) {
+                            setReviews((prev) =>
+                              prev.map((r) => (r.id === saved.id ? saved : r))
+                            );
+                          }
+                        }}
+                      />{" "}
+                      · {rev.bookTitle}
                     </p>
                   </div>
                 </div>
@@ -538,13 +760,29 @@ export function HomeClient({
               <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-5">
                   <p className="text-xs tracking-[0.24em] text-[#D4C5A5] uppercase">
-                    {t.home.newsletterEyebrow}
+                    <EditableCopy
+                      copyKey="home.newsletterEyebrow"
+                      fallbackEn={tEn.home.newsletterEyebrow}
+                      fallbackHi={tHi.home.newsletterEyebrow}
+                      label="Newsletter Eyebrow"
+                    />
                   </p>
                   <h3 className="mt-2 font-literary text-2xl text-[#F1EBDD] sm:text-3xl">
-                    {t.home.newsletterHeading}
+                    <EditableCopy
+                      copyKey="home.newsletterHeading"
+                      fallbackEn={tEn.home.newsletterHeading}
+                      fallbackHi={tHi.home.newsletterHeading}
+                      label="Newsletter Heading"
+                    />
                   </h3>
                   <p className="mt-2 text-sm text-[#F1EBDD]/70">
-                    {t.home.newsletterLead}
+                    <EditableCopy
+                      copyKey="home.newsletterLead"
+                      fallbackEn={tEn.home.newsletterLead}
+                      fallbackHi={tHi.home.newsletterLead}
+                      label="Newsletter Lead"
+                      multiline
+                    />
                   </p>
                 </div>
                 <div className="lg:col-span-7">
@@ -563,13 +801,29 @@ export function HomeClient({
             <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-                  {t.home.journeyEyebrow}
+                  <EditableCopy
+                    copyKey="home.journeyEyebrow"
+                    fallbackEn={tEn.home.journeyEyebrow}
+                    fallbackHi={tHi.home.journeyEyebrow}
+                    label="Journey Eyebrow"
+                  />
                 </p>
                 <h2 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-5xl">
-                  {t.home.journeyHeading}
+                  <EditableCopy
+                    copyKey="home.journeyHeading"
+                    fallbackEn={tEn.home.journeyHeading}
+                    fallbackHi={tHi.home.journeyHeading}
+                    label="Journey Heading"
+                  />
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm text-[#F1EBDD]/70 sm:text-base">
-                  {t.home.journeyLead}
+                  <EditableCopy
+                    copyKey="home.journeyLead"
+                    fallbackEn={tEn.home.journeyLead}
+                    fallbackHi={tHi.home.journeyLead}
+                    label="Journey Lead"
+                    multiline
+                  />
                 </p>
               </div>
               <Link
@@ -588,17 +842,74 @@ export function HomeClient({
                 <div className="relative h-full rounded-2xl border border-[#D4C5A5]/15 bg-[#292725]/30 p-6">
                   <div className="flex items-center justify-between text-xs">
                     <span className="tracking-[0.2em] text-[#D4C5A5] uppercase">
-                      {pickText(step.phase, locale)}
+                      <EditableBilingual
+                        value={step.phase}
+                        label="Milestone Phase"
+                        onSave={async (next) => {
+                          const saved = await saveJourney({
+                            ...step,
+                            phase: next,
+                          });
+                          if (saved) {
+                            setJourney((prev) =>
+                              prev.map((j) => (j.id === saved.id ? saved : j))
+                            );
+                          }
+                        }}
+                      />
                     </span>
                     <span className="rounded bg-[#151515] px-2.5 py-0.5 text-[11px] text-[#F1EBDD]/70">
-                      {step.year}
+                      <EditableText
+                        value={step.year}
+                        label="Milestone Year"
+                        onSave={async (next) => {
+                          const saved = await saveJourney({
+                            ...step,
+                            year: next,
+                          });
+                          if (saved) {
+                            setJourney((prev) =>
+                              prev.map((j) => (j.id === saved.id ? saved : j))
+                            );
+                          }
+                        }}
+                      />
                     </span>
                   </div>
                   <h3 className="mt-4 font-literary text-2xl text-[#F1EBDD]">
-                    {pickText(step.title, locale)}
+                    <EditableBilingual
+                      value={step.title}
+                      label="Milestone Title"
+                      onSave={async (next) => {
+                        const saved = await saveJourney({
+                          ...step,
+                          title: next,
+                        });
+                        if (saved) {
+                          setJourney((prev) =>
+                            prev.map((j) => (j.id === saved.id ? saved : j))
+                          );
+                        }
+                      }}
+                    />
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#F1EBDD]/75">
-                    {pickText(step.description, locale)}
+                    <EditableBilingual
+                      value={step.description}
+                      label="Milestone Description"
+                      multiline
+                      onSave={async (next) => {
+                        const saved = await saveJourney({
+                          ...step,
+                          description: next,
+                        });
+                        if (saved) {
+                          setJourney((prev) =>
+                            prev.map((j) => (j.id === saved.id ? saved : j))
+                          );
+                        }
+                      }}
+                    />
                   </p>
                 </div>
               </Reveal>
@@ -610,7 +921,6 @@ export function HomeClient({
       {/* SECTION 8 & 9 — PUBLISHER & CONTACT */}
       <section className="py-20 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          {/* Publisher Card */}
           <Reveal>
             <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D4C5A5]/20 bg-[#292725]/40 p-8 sm:p-10">
               <div>
@@ -619,13 +929,41 @@ export function HomeClient({
                   <span>{t.home.publisherEyebrow}</span>
                 </div>
                 <h3 className="mt-4 font-literary text-3xl text-[#F1EBDD]">
-                  {pickText(settings.publisherName, locale)}
+                  <EditableBilingual
+                    value={activeSettings.publisherName}
+                    label="Publisher Name"
+                    onSave={async (next) => {
+                      await saveSettings({
+                        ...activeSettings,
+                        publisherName: next,
+                      });
+                    }}
+                  />
                 </h3>
                 <p className="mt-1 font-literary text-base italic text-[#D4C5A5]">
-                  {pickText(settings.publisherTagline, locale)}
+                  <EditableBilingual
+                    value={activeSettings.publisherTagline}
+                    label="Publisher Tagline"
+                    onSave={async (next) => {
+                      await saveSettings({
+                        ...activeSettings,
+                        publisherTagline: next,
+                      });
+                    }}
+                  />
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-[#F1EBDD]/75">
-                  {pickText(settings.publisherDescription, locale)}
+                  <EditableBilingual
+                    value={activeSettings.publisherDescription}
+                    label="Publisher Description"
+                    multiline
+                    onSave={async (next) => {
+                      await saveSettings({
+                        ...activeSettings,
+                        publisherDescription: next,
+                      });
+                    }}
+                  />
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">
@@ -640,7 +978,6 @@ export function HomeClient({
             </div>
           </Reveal>
 
-          {/* Contact Card */}
           <Reveal delay={100}>
             <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D4C5A5]/20 bg-gradient-to-br from-[#292725]/50 to-[#151515] p-8 sm:p-10">
               <div>
@@ -649,10 +986,21 @@ export function HomeClient({
                   <span>{t.home.contactEyebrow}</span>
                 </div>
                 <h3 className="mt-4 font-literary text-3xl text-[#F1EBDD]">
-                  {t.home.contactHeading}
+                  <EditableCopy
+                    copyKey="home.contactHeading"
+                    fallbackEn={tEn.home.contactHeading}
+                    fallbackHi={tHi.home.contactHeading}
+                    label="Contact Card Heading"
+                  />
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#F1EBDD]/75">
-                  {t.home.contactLead}
+                  <EditableCopy
+                    copyKey="home.contactLead"
+                    fallbackEn={tEn.home.contactLead}
+                    fallbackHi={tHi.home.contactLead}
+                    label="Contact Card Lead"
+                    multiline
+                  />
                 </p>
                 <div className="mt-6 grid grid-cols-1 gap-2.5 text-xs text-[#F1EBDD]/80 sm:grid-cols-3">
                   <div className="rounded-lg border border-[#D4C5A5]/15 bg-[#151515]/70 px-3.5 py-2.5">
@@ -675,7 +1023,16 @@ export function HomeClient({
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <span className="text-xs text-[#D4C5A5]/80">
-                  {settings.contactEmail}
+                  <EditableText
+                    value={activeSettings.contactEmail}
+                    label="Contact Email"
+                    onSave={async (next) => {
+                      await saveSettings({
+                        ...activeSettings,
+                        contactEmail: next,
+                      });
+                    }}
+                  />
                 </span>
               </div>
             </div>

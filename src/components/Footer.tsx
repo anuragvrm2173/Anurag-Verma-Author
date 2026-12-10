@@ -2,7 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mail, BookOpen } from "lucide-react";
+import { Mail, BookOpen, Pencil } from "lucide-react";
+import { useLocale } from "./LocaleProvider";
+import { useAdminEdit } from "./AdminEditProvider";
+import { EditableBilingual, EditableText } from "./inline/EditableText";
+import { pickText, UI_COPY } from "@/lib/i18n";
+import type { Book } from "@/lib/types";
 
 function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -40,18 +45,17 @@ function YoutubeIcon({ className = "h-4 w-4" }: { className?: string }) {
     </svg>
   );
 }
-import { useLocale } from "./LocaleProvider";
-import { pickText, UI_COPY } from "@/lib/i18n";
-import type { Book, SiteSettings } from "@/lib/types";
 
-export function Footer({
-  settings,
-  books,
-}: {
-  settings: SiteSettings;
-  books: Book[];
-}) {
+export function Footer({ books }: { books: Book[] }) {
   const { locale } = useLocale();
+  const {
+    settings,
+    saveSettings,
+    isAdmin,
+    editMode,
+    setEditMode,
+    openLoginModal,
+  } = useAdminEdit();
   const t = UI_COPY[locale];
 
   return (
@@ -69,7 +73,14 @@ export function Footer({
               </p>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-[#F1EBDD]/70">
-              {pickText(settings.heroQuote, locale)}
+              <EditableBilingual
+                value={settings.heroQuote}
+                label="Footer Quote"
+                multiline
+                onSave={async (next) => {
+                  await saveSettings({ ...settings, heroQuote: next });
+                }}
+              />
             </p>
             <div className="mt-6 flex items-center gap-3">
               {settings.instagramUrl && (
@@ -218,15 +229,51 @@ export function Footer({
                   <span>→</span>
                 </Link>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isAdmin) {
+                      setEditMode(!editMode);
+                    } else {
+                      openLoginModal();
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs text-[#D4C5A5] hover:underline"
+                >
+                  <Pencil className="h-3 w-3" />
+                  <span>
+                    {isAdmin
+                      ? editMode
+                        ? "Exit Visual Edit Mode"
+                        : "Edit Website Visually"
+                      : "Unlock Live Page Editor"}
+                  </span>
+                </button>
+              </li>
             </ul>
             <p className="mt-6 text-xs text-[#F1EBDD]/50">
-              {settings.contactEmail}
+              <EditableText
+                value={settings.contactEmail}
+                label="Contact Email"
+                onSave={async (next) => {
+                  await saveSettings({ ...settings, contactEmail: next });
+                }}
+              />
             </p>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#D4C5A5]/10 pt-8 text-xs text-[#F1EBDD]/50 sm:flex-row">
-          <p>{pickText(settings.copyrightNotice, locale)}</p>
+          <p>
+            <EditableBilingual
+              value={settings.copyrightNotice}
+              label="Copyright Notice"
+              onSave={async (next) => {
+                await saveSettings({ ...settings, copyrightNotice: next });
+              }}
+            />
+          </p>
           <p className="tracking-wider uppercase text-[#D4C5A5]/60">
             {locale === "hi"
               ? "अंग्रेज़ी एवं हिंदी साहित्य"

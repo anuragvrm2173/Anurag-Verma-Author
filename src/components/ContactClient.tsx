@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  BookOpen,
-  CheckCircle2,
-  Mail,
-  Send,
-} from "lucide-react";
+import { BookOpen, CheckCircle2, Mail, Send } from "lucide-react";
+import { useLocale } from "./LocaleProvider";
+import { useAdminEdit } from "./AdminEditProvider";
+import { Reveal } from "./Reveal";
+import { EditableCopy, EditableText } from "./inline/EditableText";
+import { UI_COPY } from "@/lib/i18n";
+import type { Enquiry, SiteSettings } from "@/lib/types";
 
 function InstagramIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -44,13 +45,15 @@ function YoutubeIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
     </svg>
   );
 }
-import { useLocale } from "./LocaleProvider";
-import { Reveal } from "./Reveal";
-import { UI_COPY } from "@/lib/i18n";
-import type { Enquiry, SiteSettings } from "@/lib/types";
 
-export function ContactClient({ settings }: { settings: SiteSettings }) {
+export function ContactClient({
+  settings: initialSettings,
+}: {
+  settings: SiteSettings;
+}) {
   const { locale } = useLocale();
+  const { settings, saveSettings, editMode } = useAdminEdit();
+  const activeSettings = settings || initialSettings;
   const t = UI_COPY[locale].contact;
 
   const [name, setName] = useState("");
@@ -96,19 +99,34 @@ export function ContactClient({ settings }: { settings: SiteSettings }) {
         <Reveal>
           <div className="border-b border-[#D4C5A5]/15 pb-12">
             <p className="text-xs tracking-[0.26em] text-[#D4C5A5] uppercase">
-              {t.eyebrow}
+              <EditableCopy
+                copyKey="contact.eyebrow"
+                fallbackEn={UI_COPY.en.contact.eyebrow}
+                fallbackHi={UI_COPY.hi.contact.eyebrow}
+                label="Contact Eyebrow"
+              />
             </p>
             <h1 className="mt-2 font-literary text-4xl text-[#F1EBDD] sm:text-6xl">
-              {t.title}
+              <EditableCopy
+                copyKey="contact.title"
+                fallbackEn={UI_COPY.en.contact.title}
+                fallbackHi={UI_COPY.hi.contact.title}
+                label="Contact Page Title"
+              />
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#F1EBDD]/75 sm:text-base">
-              {t.subtitle}
+              <EditableCopy
+                copyKey="contact.subtitle"
+                fallbackEn={UI_COPY.en.contact.subtitle}
+                fallbackHi={UI_COPY.hi.contact.subtitle}
+                label="Contact Page Subtitle"
+                multiline
+              />
             </p>
           </div>
         </Reveal>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12">
-          {/* Contact Form */}
           <Reveal className="lg:col-span-7">
             <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#292725]/40 p-7 sm:p-10">
               {status === "done" ? (
@@ -223,7 +241,6 @@ export function ContactClient({ settings }: { settings: SiteSettings }) {
             </div>
           </Reveal>
 
-          {/* Direct Channels */}
           <Reveal delay={100} className="lg:col-span-5">
             <div className="space-y-6 rounded-2xl border border-[#D4C5A5]/20 bg-[#191817] p-7 sm:p-9">
               <h2 className="font-literary text-2xl text-[#F1EBDD]">
@@ -231,31 +248,47 @@ export function ContactClient({ settings }: { settings: SiteSettings }) {
               </h2>
 
               <div className="space-y-4 text-sm">
-                <a
-                  href={`mailto:${settings.contactEmail}`}
-                  className="flex items-center gap-3 rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/40 p-4 transition hover:border-[#D4C5A5]/45"
-                >
+                <div className="flex items-center gap-3 rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/40 p-4">
                   <Mail className="h-5 w-5 text-[#D4C5A5]" />
                   <div>
                     <p className="text-[11px] tracking-wider text-[#D4C5A5] uppercase">
                       Author Desk
                     </p>
-                    <p className="text-[#F1EBDD]">{settings.contactEmail}</p>
+                    <p className="text-[#F1EBDD]">
+                      <EditableText
+                        value={activeSettings.contactEmail}
+                        label="Author Contact Email"
+                        onSave={async (next) => {
+                          await saveSettings({
+                            ...activeSettings,
+                            contactEmail: next,
+                          });
+                        }}
+                      />
+                    </p>
                   </div>
-                </a>
+                </div>
 
-                <a
-                  href={`mailto:${settings.publisherEmail}`}
-                  className="flex items-center gap-3 rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/40 p-4 transition hover:border-[#D4C5A5]/45"
-                >
+                <div className="flex items-center gap-3 rounded-xl border border-[#D4C5A5]/15 bg-[#292725]/40 p-4">
                   <Mail className="h-5 w-5 text-[#D4C5A5]" />
                   <div>
                     <p className="text-[11px] tracking-wider text-[#D4C5A5] uppercase">
                       {t.enquiryTypes.publisher_media}
                     </p>
-                    <p className="text-[#F1EBDD]">{settings.publisherEmail}</p>
+                    <p className="text-[#F1EBDD]">
+                      <EditableText
+                        value={activeSettings.publisherEmail}
+                        label="Publisher Media Email"
+                        onSave={async (next) => {
+                          await saveSettings({
+                            ...activeSettings,
+                            publisherEmail: next,
+                          });
+                        }}
+                      />
+                    </p>
                   </div>
-                </a>
+                </div>
               </div>
 
               <div className="border-t border-[#D4C5A5]/15 pt-6">
@@ -263,9 +296,9 @@ export function ContactClient({ settings }: { settings: SiteSettings }) {
                   Social Channels
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  {settings.instagramUrl && (
+                  {activeSettings.instagramUrl && (
                     <a
-                      href={settings.instagramUrl}
+                      href={activeSettings.instagramUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
@@ -274,9 +307,9 @@ export function ContactClient({ settings }: { settings: SiteSettings }) {
                       <span>Instagram</span>
                     </a>
                   )}
-                  {settings.youtubeUrl && (
+                  {activeSettings.youtubeUrl && (
                     <a
-                      href={settings.youtubeUrl}
+                      href={activeSettings.youtubeUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
@@ -285,9 +318,9 @@ export function ContactClient({ settings }: { settings: SiteSettings }) {
                       <span>YouTube</span>
                     </a>
                   )}
-                  {settings.goodreadsUrl && (
+                  {activeSettings.goodreadsUrl && (
                     <a
-                      href={settings.goodreadsUrl}
+                      href={activeSettings.goodreadsUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/30 px-4 py-2 text-xs text-[#F1EBDD] hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
@@ -297,6 +330,53 @@ export function ContactClient({ settings }: { settings: SiteSettings }) {
                     </a>
                   )}
                 </div>
+
+                {editMode && (
+                  <div className="mt-5 space-y-2 rounded-xl border border-[#D4C5A5]/20 bg-[#151515]/80 p-3 text-xs">
+                    <p className="text-[10px] tracking-wider text-[#D4C5A5] uppercase">
+                      Edit Social URLs:
+                    </p>
+                    <p>
+                      Instagram:{" "}
+                      <EditableText
+                        value={activeSettings.instagramUrl}
+                        label="Instagram URL"
+                        onSave={async (next) => {
+                          await saveSettings({
+                            ...activeSettings,
+                            instagramUrl: next,
+                          });
+                        }}
+                      />
+                    </p>
+                    <p>
+                      YouTube:{" "}
+                      <EditableText
+                        value={activeSettings.youtubeUrl}
+                        label="YouTube URL"
+                        onSave={async (next) => {
+                          await saveSettings({
+                            ...activeSettings,
+                            youtubeUrl: next,
+                          });
+                        }}
+                      />
+                    </p>
+                    <p>
+                      Goodreads:{" "}
+                      <EditableText
+                        value={activeSettings.goodreadsUrl}
+                        label="Goodreads URL"
+                        onSave={async (next) => {
+                          await saveSettings({
+                            ...activeSettings,
+                            goodreadsUrl: next,
+                          });
+                        }}
+                      />
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </Reveal>

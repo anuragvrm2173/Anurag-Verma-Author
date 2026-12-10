@@ -13,21 +13,33 @@ import {
   Sun,
 } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
+import { useAdminEdit } from "./AdminEditProvider";
+import { EditableText } from "./inline/EditableText";
+import { StoryInlineEditorButton } from "./inline/StoryInlineModal";
 import { STORY_CATEGORIES, UI_COPY } from "@/lib/i18n";
 import type { Story } from "@/lib/types";
 
 export function StoryReaderClient({
-  story,
+  story: initialStory,
   related,
 }: {
   story: Story;
   related: Story[];
 }) {
   const { locale } = useLocale();
+  const { saveStory } = useAdminEdit();
   const t = UI_COPY[locale].stories;
+
+  const [story, setStory] = useState<Story>(initialStory);
+  const [prevStory, setPrevStory] = useState<Story>(initialStory);
   const [fontSize, setFontSize] = useState<"sm" | "md" | "lg">("md");
   const [paperMode, setPaperMode] = useState<"dark" | "ivory">("dark");
   const [copied, setCopied] = useState(false);
+
+  if (initialStory !== prevStory) {
+    setPrevStory(initialStory);
+    setStory(initialStory);
+  }
 
   const sizeClass =
     fontSize === "lg"
@@ -79,8 +91,12 @@ export function StoryReaderClient({
             {t.backToRoom}
           </Link>
 
-          {/* Reading Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <StoryInlineEditorButton
+              story={story}
+              mode="edit"
+              onSaved={(saved) => setStory(saved)}
+            />
             <div
               className={`inline-flex items-center rounded-full border p-0.5 text-[11px] ${
                 paperMode === "ivory"
@@ -125,7 +141,6 @@ export function StoryReaderClient({
           </div>
         </div>
 
-        {/* Story Header */}
         <header
           className={`mt-10 border-b pb-8 ${
             paperMode === "ivory"
@@ -146,7 +161,14 @@ export function StoryReaderClient({
           </div>
 
           <h1 className="mt-4 font-literary text-4xl leading-tight sm:text-5xl">
-            {story.title}
+            <EditableText
+              value={story.title}
+              label="Story Title"
+              onSave={async (next) => {
+                const saved = await saveStory({ ...story, title: next });
+                if (saved) setStory(saved);
+              }}
+            />
           </h1>
           {story.subtitle && (
             <p
@@ -154,7 +176,14 @@ export function StoryReaderClient({
                 paperMode === "ivory" ? "text-[#5A5247]" : "text-[#D4C5A5]/90"
               }`}
             >
-              {story.subtitle}
+              <EditableText
+                value={story.subtitle}
+                label="Story Subtitle"
+                onSave={async (next) => {
+                  const saved = await saveStory({ ...story, subtitle: next });
+                  if (saved) setStory(saved);
+                }}
+              />
             </p>
           )}
 
@@ -174,16 +203,20 @@ export function StoryReaderClient({
           </div>
         </header>
 
-        {/* Story Body */}
         <div
           className={`mt-10 space-y-6 font-literary whitespace-pre-line ${sizeClass}`}
         >
-          {story.content.split("\n\n").map((para, idx) => (
-            <p key={idx}>{para}</p>
-          ))}
+          <EditableText
+            value={story.content}
+            label="Full Story Content"
+            multiline
+            onSave={async (next) => {
+              const saved = await saveStory({ ...story, content: next });
+              if (saved) setStory(saved);
+            }}
+          />
         </div>
 
-        {/* Author Signature & Share Bar */}
         <div
           className={`mt-14 flex flex-col justify-between gap-6 border-y py-7 sm:flex-row sm:items-center ${
             paperMode === "ivory"
@@ -230,7 +263,6 @@ export function StoryReaderClient({
           </div>
         </div>
 
-        {/* Related Stories */}
         {related.length > 0 && (
           <section className="mt-14">
             <h2 className="font-literary text-2xl sm:text-3xl">

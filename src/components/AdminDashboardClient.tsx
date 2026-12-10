@@ -1,15 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   BarChart3,
   BookOpen,
   Check,
+  ExternalLink,
   Feather,
   ImagePlus,
   Lock,
   LogOut,
   Mail,
+  Pencil,
   Plus,
   Save,
   Settings,
@@ -17,6 +20,7 @@ import {
   Upload,
   Users,
 } from "lucide-react";
+import { useAdminEdit } from "./AdminEditProvider";
 import type {
   Book,
   Enquiry,
@@ -74,6 +78,8 @@ export function AdminDashboardClient({
   initialAnalytics: AnalyticsSummary;
   initialUploads: UploadedFile[];
 }) {
+  const router = useRouter();
+  const { setEditMode, setSettings: setGlobalSettings } = useAdminEdit();
   const [authenticated, setAuthenticated] = useState(initiallyAuthenticated);
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
@@ -158,6 +164,7 @@ export function AdminDashboardClient({
       setAuthenticated(true);
       setPassword("");
       await refreshAllData();
+      router.refresh();
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : "Login failed");
     } finally {
@@ -168,6 +175,12 @@ export function AdminDashboardClient({
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
     setAuthenticated(false);
+    router.refresh();
+  }
+
+  function launchVisualEditor() {
+    setEditMode(true);
+    router.push("/");
   }
 
   // Book actions
@@ -349,8 +362,11 @@ export function AdminDashboardClient({
       body: JSON.stringify(nextSettings),
     });
     if (res.ok) {
-      setSettings(await res.json());
+      const saved = (await res.json()) as SiteSettings;
+      setSettings(saved);
+      setGlobalSettings(saved);
       showToast("Website settings updated.");
+      router.refresh();
     }
   }
 
@@ -460,13 +476,22 @@ export function AdminDashboardClient({
               Anurag Verma · Studio Dashboard
             </h1>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {toast && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-950/60 px-4 py-1.5 text-xs text-emerald-200">
                 <Check className="h-3.5 w-3.5" />
                 {toast}
               </span>
             )}
+            <button
+              type="button"
+              onClick={launchVisualEditor}
+              className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-5 py-2 text-xs font-semibold tracking-wider text-[#151515] uppercase transition hover:bg-[#e6d8ba]"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              <span>Edit Live Website Visually</span>
+              <ExternalLink className="h-3 w-3" />
+            </button>
             <button
               type="button"
               onClick={handleLogout}
@@ -553,11 +578,19 @@ export function AdminDashboardClient({
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button
                     type="button"
+                    onClick={launchVisualEditor}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-5 py-2.5 text-xs font-semibold tracking-wider text-[#151515] uppercase"
+                  >
+                    <Pencil className="h-4 w-4" />
+                    <span>Open Live Visual Editor</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => {
                       setTab("stories");
                       createBlankStory();
                     }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-5 py-2.5 text-xs font-semibold tracking-wider text-[#151515] uppercase"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/40 px-5 py-2.5 text-xs tracking-wider text-[#D4C5A5] uppercase"
                   >
                     <Plus className="h-4 w-4" />
                     <span>Publish New Story</span>
@@ -1372,6 +1405,79 @@ export function AdminDashboardClient({
                   <Save className="h-3.5 w-3.5" />
                   <span>Save All Settings</span>
                 </button>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-[11px] text-[#D4C5A5] uppercase">
+                    Author Name (EN / HI)
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={settings.authorName.en}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          authorName: {
+                            ...settings.authorName,
+                            en: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full rounded-lg border border-[#D4C5A5]/20 bg-[#151515] px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={settings.authorName.hi}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          authorName: {
+                            ...settings.authorName,
+                            hi: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full rounded-lg border border-[#D4C5A5]/20 bg-[#151515] px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] text-[#D4C5A5] uppercase">
+                    Hero Quote (EN / HI)
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={settings.heroQuote.en}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          heroQuote: {
+                            ...settings.heroQuote,
+                            en: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full rounded-lg border border-[#D4C5A5]/20 bg-[#151515] px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={settings.heroQuote.hi}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          heroQuote: {
+                            ...settings.heroQuote,
+                            hi: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full rounded-lg border border-[#D4C5A5]/20 bg-[#151515] px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">

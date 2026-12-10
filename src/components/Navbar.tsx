@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
+import { useAdminEdit } from "./AdminEditProvider";
 import { pickText, UI_COPY } from "@/lib/i18n";
-import type { SiteSettings } from "@/lib/types";
 
-export function Navbar({ settings }: { settings: SiteSettings }) {
+export function Navbar() {
   const { locale, setLocale } = useLocale();
+  const { settings } = useAdminEdit();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const t = UI_COPY[locale].nav;

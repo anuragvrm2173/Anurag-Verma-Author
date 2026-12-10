@@ -11,14 +11,17 @@ import {
   X,
 } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
+import { useAdminEdit } from "./AdminEditProvider";
 import { BookCoverCard } from "./BookCoverCard";
 import { NewsletterForm } from "./NewsletterForm";
+import { EditableBilingual, EditableText } from "./inline/EditableText";
+import { BookInlineEditorButton } from "./inline/BookInlineModal";
 import { pickText, UI_COPY } from "@/lib/i18n";
 import type { Book, Locale, ReaderReview, SiteSettings } from "@/lib/types";
 
 export function BookDetailClient({
-  book,
-  settings,
+  book: initialBook,
+  settings: initialSettings,
   reviews,
 }: {
   book: Book;
@@ -26,34 +29,66 @@ export function BookDetailClient({
   reviews: ReaderReview[];
 }) {
   const { locale } = useLocale();
+  const { settings, saveBook } = useAdminEdit();
+  const activeSettings = settings || initialSettings;
   const t = UI_COPY[locale];
 
+  const [book, setBook] = useState<Book>(initialBook);
+  const [prevBook, setPrevBook] = useState<Book>(initialBook);
   const [editionLang, setEditionLang] = useState<Locale>(
-    locale === "hi" && book.editions.hi.enabled ? "hi" : "en"
+    locale === "hi" && initialBook.editions.hi.enabled ? "hi" : "en"
   );
   const [excerptOpen, setExcerptOpen] = useState(false);
+
+  if (initialBook !== prevBook) {
+    setPrevBook(initialBook);
+    setBook(initialBook);
+  }
 
   const edition =
     editionLang === "hi" && book.editions.hi.enabled
       ? book.editions.hi
       : book.editions.en;
 
+  async function updateEditionField(
+    field: keyof typeof edition,
+    value: string
+  ) {
+    const updated: Book = {
+      ...book,
+      editions: {
+        ...book.editions,
+        [edition.language]: {
+          ...edition,
+          [field]: value,
+        },
+      },
+    };
+    const saved = await saveBook(updated);
+    if (saved) setBook(saved);
+  }
+
   return (
     <div className="cinematic-vignette py-14 md:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/books"
-          className="inline-flex items-center text-xs tracking-[0.18em] text-[#D4C5A5] uppercase hover:underline"
-        >
-          {t.book.backToBooks}
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Link
+            href="/books"
+            className="inline-flex items-center text-xs tracking-[0.18em] text-[#D4C5A5] uppercase hover:underline"
+          >
+            {t.book.backToBooks}
+          </Link>
+          <BookInlineEditorButton
+            book={book}
+            onSaved={(saved) => setBook(saved)}
+          />
+        </div>
 
         <div className="mt-10 grid items-start gap-12 lg:grid-cols-12">
-          {/* Left: Interactive Front/Back Cover */}
           <div className="flex flex-col items-center lg:sticky lg:top-28 lg:col-span-5">
             <BookCoverCard
               edition={edition}
-              authorName={pickText(settings.authorName, locale)}
+              authorName={pickText(activeSettings.authorName, locale)}
               status={book.status}
               publisherName={book.publisherName}
               locale={locale}
@@ -61,7 +96,6 @@ export function BookDetailClient({
             />
           </div>
 
-          {/* Right: Edition Switcher & Full Details */}
           <div className="space-y-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <span className="rounded-full border border-[#D4C5A5]/40 bg-[#D4C5A5]/10 px-4 py-1.5 text-[11px] tracking-[0.2em] text-[#D4C5A5] uppercase">
@@ -100,21 +134,40 @@ export function BookDetailClient({
 
             <div>
               <p className="text-xs tracking-[0.2em] text-[#D4C5A5]/85 uppercase">
-                {pickText(book.genre, locale)}
+                <EditableBilingual
+                  value={book.genre}
+                  label="Book Genre"
+                  onSave={async (next) => {
+                    const saved = await saveBook({ ...book, genre: next });
+                    if (saved) setBook(saved);
+                  }}
+                />
               </p>
               <h1 className="mt-2 font-literary text-4xl leading-tight text-[#F1EBDD] sm:text-5xl">
-                {edition.title}
+                <EditableText
+                  value={edition.title}
+                  label="Book Title"
+                  onSave={(next) => updateEditionField("title", next)}
+                />
               </h1>
               <p className="mt-2 font-literary text-xl italic text-[#D4C5A5]">
-                {edition.subtitle}
+                <EditableText
+                  value={edition.subtitle}
+                  label="Book Subtitle"
+                  onSave={(next) => updateEditionField("subtitle", next)}
+                />
               </p>
             </div>
 
             <p className="text-base leading-[1.9] text-[#F1EBDD]/85">
-              {edition.description}
+              <EditableText
+                value={edition.description}
+                label="Book Description"
+                multiline
+                onSave={(next) => updateEditionField("description", next)}
+              />
             </p>
 
-            {/* Metadata Grid */}
             <div className="grid grid-cols-2 gap-5 rounded-2xl border border-[#D4C5A5]/15 bg-[#292725]/35 p-6 text-xs sm:grid-cols-3">
               <div>
                 <p className="text-[#D4C5A5]/65 uppercase">
@@ -129,7 +182,17 @@ export function BookDetailClient({
                   {t.book.publisherLabel}
                 </p>
                 <p className="mt-1 text-sm text-[#F1EBDD]">
-                  {book.publisherName}
+                  <EditableText
+                    value={book.publisherName}
+                    label="Publisher Name"
+                    onSave={async (next) => {
+                      const saved = await saveBook({
+                        ...book,
+                        publisherName: next,
+                      });
+                      if (saved) setBook(saved);
+                    }}
+                  />
                 </p>
               </div>
               <div>
@@ -137,30 +200,53 @@ export function BookDetailClient({
                   {t.book.releaseLabel}
                 </p>
                 <p className="mt-1 text-sm text-[#F1EBDD]">
-                  {edition.publicationDate}
+                  <EditableText
+                    value={edition.publicationDate}
+                    label="Publication Date"
+                    onSave={(next) =>
+                      updateEditionField("publicationDate", next)
+                    }
+                  />
                 </p>
               </div>
               <div>
                 <p className="text-[#D4C5A5]/65 uppercase">
                   {t.book.isbnLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">{edition.isbn}</p>
+                <p className="mt-1 text-sm text-[#F1EBDD]">
+                  <EditableText
+                    value={edition.isbn}
+                    label="ISBN"
+                    onSave={(next) => updateEditionField("isbn", next)}
+                  />
+                </p>
               </div>
               <div>
                 <p className="text-[#D4C5A5]/65 uppercase">
                   {t.book.pagesLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">{edition.pages}</p>
+                <p className="mt-1 text-sm text-[#F1EBDD]">
+                  <EditableText
+                    value={edition.pages}
+                    label="Page Count"
+                    onSave={(next) => updateEditionField("pages", next)}
+                  />
+                </p>
               </div>
               <div>
                 <p className="text-[#D4C5A5]/65 uppercase">
                   {t.book.formatLabel}
                 </p>
-                <p className="mt-1 text-sm text-[#F1EBDD]">{edition.format}</p>
+                <p className="mt-1 text-sm text-[#F1EBDD]">
+                  <EditableText
+                    value={edition.format}
+                    label="Book Format"
+                    onSave={(next) => updateEditionField("format", next)}
+                  />
+                </p>
               </div>
             </div>
 
-            {/* Purchase Buttons or Coming Soon */}
             {book.status === "published" ? (
               <div className="flex flex-wrap items-center gap-3.5">
                 {edition.amazonUrl && (
@@ -226,19 +312,24 @@ export function BookDetailClient({
               </div>
             )}
 
-            {/* Author's Note */}
             {edition.authorNote && (
               <div className="rounded-2xl border border-[#D4C5A5]/20 bg-[#191817] p-7">
                 <p className="text-xs tracking-[0.22em] text-[#D4C5A5] uppercase">
                   {t.book.authorsNote}
                 </p>
                 <p className="mt-3 font-literary text-xl italic leading-relaxed text-[#F1EBDD]/90">
-                  “{edition.authorNote}”
+                  “
+                  <EditableText
+                    value={edition.authorNote}
+                    label="Author's Note"
+                    multiline
+                    onSave={(next) => updateEditionField("authorNote", next)}
+                  />
+                  ”
                 </p>
               </div>
             )}
 
-            {/* Book Reviews */}
             {reviews.length > 0 && (
               <div className="space-y-4 pt-4">
                 <h2 className="font-literary text-2xl text-[#F1EBDD]">
@@ -266,7 +357,6 @@ export function BookDetailClient({
         </div>
       </div>
 
-      {/* Excerpt Modal */}
       {excerptOpen && (
         <div
           role="dialog"

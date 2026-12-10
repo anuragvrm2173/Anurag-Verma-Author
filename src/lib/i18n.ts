@@ -1,9 +1,22 @@
-import type { BilingualText, Locale, StoryCategory } from "./types";
+import type { BilingualText, Locale, SiteSettings, StoryCategory } from "./types";
 
 export const LOCALE_COOKIE = "anurag_locale";
 
 export function pickText(text: BilingualText, locale: Locale): string {
   return locale === "hi" ? text.hi || text.en : text.en || text.hi;
+}
+
+export function getBilingualCopy(
+  settings: SiteSettings,
+  key: string,
+  fallbackEn: string,
+  fallbackHi: string
+): BilingualText {
+  const override = settings.copyOverrides?.[key];
+  return {
+    en: override?.en || fallbackEn,
+    hi: override?.hi || fallbackHi,
+  };
 }
 
 export const STORY_CATEGORIES: Record<
