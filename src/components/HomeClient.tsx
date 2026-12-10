@@ -97,24 +97,18 @@ export function HomeClient({
     <div className="cinematic-vignette">
       {/* SECTION 1 — CINEMATIC HERO BANNER */}
       <section className="relative overflow-hidden border-b border-[#D4C5A5]/20">
-        {/* Warm atmospheric sunset backdrop inherited from flagship book art */}
-        {activeEdition?.frontCoverUrl && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            <img
-              src={activeEdition.frontCoverUrl}
-              alt=""
-              className="h-full w-full scale-110 object-cover opacity-[0.16] blur-3xl saturate-125"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#131211]/95 via-[#131211]/78 to-[#131211]/65" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#131211] via-transparent to-[#131211]/80" />
-          </div>
-        )}
+        {/* Lightweight CSS-only sunset glow (zero GPU blur lag) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 70% at 78% 35%, rgba(217, 145, 78, 0.16) 0%, rgba(140, 61, 53, 0.08) 45%, transparent 75%)",
+          }}
+        />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:gap-14 lg:px-8">
-          <div className="animate-fade-up space-y-7 lg:col-span-7">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-14 lg:px-8">
+          <div className="space-y-7 lg:col-span-7">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4C5A5]/35 bg-[#262320]/80 px-4 py-1.5 text-[11px] tracking-[0.26em] text-[#ebd9b4] uppercase shadow-sm">
               <Feather className="h-3.5 w-3.5 text-[#d9914e]" />
               <EditableBilingual
@@ -201,7 +195,7 @@ export function HomeClient({
           </div>
 
           {/* Author Portrait + Side-by-Side EN & HI Book Showcase */}
-          <div className="animate-fade-up lg:col-span-5">
+          <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md space-y-5">
               <div className="amber-halo pointer-events-none absolute -inset-10 rounded-full" />
               <div className="relative overflow-hidden rounded-xl border border-[#D4C5A5]/35 bg-[#262320] gold-glow">

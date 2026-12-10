@@ -378,7 +378,9 @@ export function AboutClient({
                         <img
                           src={item.src}
                           alt={item.caption}
-                          className="h-full w-full object-cover object-top transition duration-500 hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top transition duration-300 hover:scale-105"
                         />
                       </div>
                       <p className="px-3.5 py-2.5 text-center text-[11px] tracking-wider text-[#D4C5A5]">

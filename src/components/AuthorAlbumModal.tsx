@@ -131,7 +131,7 @@ export function AuthorPortraitWithAlbum({
         <img
           src={primarySrc || AUTHOR_ALBUM_PHOTOS[0].src}
           alt={alt}
-          className="h-full w-full object-cover object-top transition duration-700 group-hover/album:scale-[1.04]"
+          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/album:scale-[1.03]"
         />
 
         {/* Hover Album Preview Overlay */}
@@ -150,6 +150,8 @@ export function AuthorPortraitWithAlbum({
                   <img
                     src={p.src}
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
@@ -168,7 +170,7 @@ export function AuthorPortraitWithAlbum({
         </div>
 
         {/* Always-subtle corner indicator on touch/mobile */}
-        <div className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#D4C5A5]/35 bg-[#131211]/75 px-2.5 py-1 text-[10px] tracking-wider text-[#D4C5A5] uppercase backdrop-blur-sm transition-opacity group-hover/album:opacity-0">
+        <div className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#D4C5A5]/35 bg-[#131211]/90 px-2.5 py-1 text-[10px] tracking-wider text-[#D4C5A5] uppercase transition-opacity group-hover/album:opacity-0">
           <Images className="h-3 w-3" />
           <span>{photos.length}</span>
         </div>
@@ -273,6 +275,8 @@ export function AuthorPortraitWithAlbum({
                   <img
                     src={photo.src}
                     alt={pickText(photo.caption, locale)}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
                 </button>

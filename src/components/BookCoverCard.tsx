@@ -50,6 +50,8 @@ export function BookCoverCard({
                 <img
                   src={edition.frontCoverUrl}
                   alt={edition.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -68,7 +70,7 @@ export function BookCoverCard({
                   </div>
 
                   <div className="space-y-2.5 px-1">
-                    <span className="inline-block rounded-full border border-[#D4C5A5]/35 bg-[#151515]/75 px-2.5 py-0.5 text-[9px] tracking-[0.2em] text-[#D4C5A5] uppercase backdrop-blur-sm">
+                    <span className="inline-block rounded-full border border-[#D4C5A5]/35 bg-[#151515]/90 px-2.5 py-0.5 text-[9px] tracking-[0.2em] text-[#D4C5A5] uppercase">
                       {status === "published"
                         ? edition.language === "hi"
                           ? "हिंदी संस्करण"
@@ -98,6 +100,8 @@ export function BookCoverCard({
               <img
                 src={edition.backCoverUrl}
                 alt={`${edition.title} — Back Cover`}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
               <div className="book-spine-shadow pointer-events-none absolute inset-0" />
