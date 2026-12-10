@@ -25,7 +25,7 @@ import {
   EditableCopy,
   EditableText,
 } from "./inline/EditableText";
-import { EditableImage } from "./inline/EditableImage";
+import { AuthorPortraitWithAlbum } from "./AuthorAlbumModal";
 import { BookInlineEditorButton } from "./inline/BookInlineModal";
 import { pickText, STORY_CATEGORIES, UI_COPY } from "@/lib/i18n";
 import type {
@@ -207,15 +207,14 @@ export function HomeClient({
               <div className="absolute -top-3 -right-1 bottom-11 left-3 rounded-2xl border border-[#D4C5A5]/25" />
               <div className="relative overflow-hidden rounded-xl border border-[#D4C5A5]/35 bg-[#262320] gold-glow">
                 <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-[#f4efe4] via-[#ebe3d3] to-[#262320]">
-                  <EditableImage
-                    src={
+                  <AuthorPortraitWithAlbum
+                    primarySrc={
                       activeSettings.authorPhotoUrl ||
-                      "/images/author-portrait.jpg"
+                      "/images/author/author-reading.jpg"
                     }
                     alt={pickText(activeSettings.authorName, locale)}
-                    label="Author Portrait"
-                    className="h-full w-full object-cover object-top transition duration-700 hover:scale-[1.03]"
-                    onSave={async (nextUrl) => {
+                    caption={pickText(activeSettings.authorPhotoCaption, locale)}
+                    onSavePrimary={async (nextUrl) => {
                       await saveSettings({
                         ...activeSettings,
                         authorPhotoUrl: nextUrl,

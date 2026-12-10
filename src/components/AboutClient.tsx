@@ -2,12 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Feather, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, BookOpen, Feather, Mail, Plus, Trash2 } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
 import { Reveal } from "./Reveal";
 import { EditableBilingual, EditableCopy } from "./inline/EditableText";
-import { EditableImage } from "./inline/EditableImage";
+import { AuthorPortraitWithAlbum } from "./AuthorAlbumModal";
 import { UI_COPY } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/types";
 
@@ -85,15 +85,14 @@ export function AboutClient({
           <Reveal className="lg:col-span-4">
             <div className="overflow-hidden rounded-2xl border border-[#D4C5A5]/25 bg-[#292725] gold-glow">
               <div className="aspect-[4/5] bg-gradient-to-b from-[#f4efe4] via-[#ebe3d3] to-[#262320]">
-                <EditableImage
-                  src={
+                <AuthorPortraitWithAlbum
+                  primarySrc={
                     activeSettings.authorPhotoUrl ||
-                    "/images/author-portrait.jpg"
+                    "/images/author/author-reading.jpg"
                   }
                   alt={activeSettings.authorName.en}
-                  label="Author Portrait"
-                  className="h-full w-full object-cover object-top"
-                  onSave={async (nextUrl) => {
+                  caption={activeSettings.authorPhotoCaption.en}
+                  onSavePrimary={async (nextUrl) => {
                     await saveSettings({
                       ...activeSettings,
                       authorPhotoUrl: nextUrl,
@@ -394,7 +393,7 @@ export function AboutClient({
             <div className="flex flex-wrap gap-4 pt-4">
               <Link
                 href="/books"
-                className="inline-flex items-center gap-2 rounded-full bg-[#D4C5A5] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#151515] uppercase transition hover:bg-[#e6d8ba]"
+                className="gold-shimmer-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase"
               >
                 <BookOpen className="h-4 w-4" />
                 <span>{t.hero.exploreBooks}</span>
@@ -407,6 +406,64 @@ export function AboutClient({
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+
+            {/* Direct Contact the Author Card inside About Page */}
+            <Reveal delay={200}>
+              <div className="literary-card rounded-2xl p-7 sm:p-8">
+                <div className="flex items-center gap-2.5 text-xs tracking-[0.22em] text-[#D4C5A5] uppercase">
+                  <Mail className="h-4 w-4" />
+                  <span>
+                    {locale === "hi" ? "लेखक से संपर्क" : "Connect with Anurag Verma"}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-literary text-2xl text-[#F1EBDD] sm:text-3xl">
+                  {locale === "hi"
+                    ? "संदेश, साक्षात्कार या पुस्तक पूछताछ के लिए जुड़ें"
+                    : "Letters, Interviews, Signed Copies & Collaborations"}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#F1EBDD]/75">
+                  {locale === "hi"
+                    ? "यदि कोई कहानी आपके दिल को छू गई हो, या आप पुस्तक, पॉडकास्ट, साहित्यिक संवाद अथवा प्रकाशन संबंधी बात करना चाहते हैं, तो सीधे संपर्क करें।"
+                    : "Whether a chapter resonated deeply or you'd like to reach out regarding books, signed copies, literary events, or media conversations, your message is always welcome."}
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/contact"
+                    className="gold-shimmer-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-[0.16em] uppercase"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>{t.home.sendEnquiry}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={`mailto:${activeSettings.contactEmail}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D4C5A5]/35 px-5 py-3 text-xs text-[#D4C5A5] transition hover:border-[#D4C5A5] hover:bg-[#D4C5A5]/10"
+                  >
+                    <span>{activeSettings.contactEmail}</span>
+                  </a>
+                  {activeSettings.instagramUrl && (
+                    <a
+                      href={activeSettings.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-[#D4C5A5]/25 px-4 py-3 text-xs text-[#F1EBDD]/85 hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                    >
+                      Instagram
+                    </a>
+                  )}
+                  {activeSettings.goodreadsUrl && (
+                    <a
+                      href={activeSettings.goodreadsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-[#D4C5A5]/25 px-4 py-3 text-xs text-[#F1EBDD]/85 hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                    >
+                      Goodreads
+                    </a>
+                  )}
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>
