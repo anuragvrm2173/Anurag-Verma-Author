@@ -114,16 +114,16 @@ export function JourneyClient({
           </p>
         </div>
 
-        <div className="relative mt-16 space-y-10 pl-8 before:absolute before:top-2 before:bottom-2 before:left-3 before:w-[2px] before:bg-gradient-to-b before:from-[#C2592B] before:via-[#2B4C7E] before:to-[#2E6F5E] sm:pl-12">
+        <div className="relative mt-12 space-y-8 pl-8 before:absolute before:top-2 before:bottom-2 before:left-[11px] before:w-[2px] before:bg-gradient-to-b before:from-[#C2592B] before:via-[#2B4C7E] before:to-[#2E6F5E] sm:mt-16 sm:space-y-10 sm:pl-12 sm:before:left-[19px]">
           {milestones.map((item, idx) => {
             const p = STEP_PALETTE[idx % STEP_PALETTE.length];
             return (
               <div
                 key={item.id}
-                className="literary-card relative rounded-2xl p-7 sm:p-9"
+                className="literary-card relative rounded-2xl p-5 sm:p-9"
               >
                 <span
-                  className={`absolute top-8 -left-[25px] flex h-4 w-4 items-center justify-center rounded-full border-2 sm:-left-[42px] ${p.dot}`}
+                  className={`absolute top-7 -left-[28px] flex h-4 w-4 items-center justify-center rounded-full border-2 sm:top-8 sm:-left-[36px] ${p.dot}`}
                 >
                   <span className={`h-1.5 w-1.5 rounded-full ${p.inner}`} />
                 </span>

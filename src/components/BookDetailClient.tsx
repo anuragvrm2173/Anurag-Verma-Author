@@ -74,7 +74,7 @@ export function BookDetailClient({
   }
 
   return (
-    <div className="cinematic-vignette py-14 text-[#1F1B18] md:py-22">
+    <div className="cinematic-vignette py-10 text-[#1F1B18] sm:py-14 md:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link

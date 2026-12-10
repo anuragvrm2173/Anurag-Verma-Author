@@ -82,7 +82,7 @@ export function StoriesClient({
   const categories = Object.keys(STORY_CATEGORIES) as StoryCategory[];
 
   return (
-    <div className="cinematic-vignette py-14 text-[#1F1B18] md:py-22">
+    <div className="cinematic-vignette py-10 text-[#1F1B18] sm:py-14 md:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#E5DACB] pb-10 sm:flex-row sm:items-end">
           <div>
@@ -156,11 +156,11 @@ export function StoriesClient({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setCategory("all")}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition ${
+              className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider whitespace-nowrap uppercase transition ${
                 category === "all"
                   ? "border-[#C2592B] bg-[#C2592B] text-white"
                   : "border-[#DFD1BE] bg-white text-[#4E463F] hover:border-[#C2592B]"
@@ -175,7 +175,7 @@ export function StoriesClient({
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition ${
+                  className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider whitespace-nowrap uppercase transition ${
                     category === cat
                       ? col.pillActive
                       : "border-[#DFD1BE] bg-white text-[#4E463F] hover:border-[#C2592B]"

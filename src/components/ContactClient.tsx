@@ -116,7 +116,7 @@ export function ContactClient({
   }
 
   return (
-    <div className="cinematic-vignette py-14 text-[#1F1B18] md:py-22">
+    <div className="cinematic-vignette py-10 text-[#1F1B18] sm:py-14 md:py-22">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="border-b border-[#E5DACB] pb-12">
           <p className="text-xs font-semibold tracking-[0.26em] text-[#C2592B] uppercase">
@@ -148,7 +148,7 @@ export function ContactClient({
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="literary-card rounded-3xl p-7 sm:p-10">
+            <div className="literary-card rounded-3xl p-5 sm:p-10">
               {status === "done" ? (
                 <div className="space-y-4 py-8 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-[#2E6F5E]" />

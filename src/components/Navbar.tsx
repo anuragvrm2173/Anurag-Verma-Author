@@ -35,22 +35,22 @@ export function Navbar() {
       {/* Subtle colourful top literary hairline */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#C2592B] via-[#D9A441] via-[#2E6F5E] to-[#2B4C7E]" />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5 lg:px-8">
         <Link
           href="/"
-          className="group flex items-center gap-3 leading-none"
+          className="group flex min-w-0 items-center gap-2.5 leading-none sm:gap-3"
           onClick={() => setOpen(false)}
         >
           <img
             src="/images/av-emblem.jpg"
             alt="Anurag Verma Emblem"
-            className="h-10 w-10 rounded-full border border-[#C2592B]/35 object-cover shadow-sm ring-2 ring-[#FFF1E6]"
+            className="h-9 w-9 shrink-0 rounded-full border border-[#C2592B]/35 object-cover shadow-sm ring-2 ring-[#FFF1E6] sm:h-10 sm:w-10"
           />
-          <div className="flex flex-col">
-            <span className="font-literary text-xl font-semibold tracking-[0.16em] text-[#1F1B18] uppercase transition-colors group-hover:text-[#C2592B] sm:text-2xl">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-literary text-[17px] font-semibold tracking-[0.1em] text-[#1F1B18] uppercase transition-colors group-hover:text-[#C2592B] sm:text-2xl sm:tracking-[0.16em]">
               {pickText(settings.authorName, locale)}
             </span>
-            <span className="mt-1 text-[9px] font-medium tracking-[0.26em] text-[#9E3B52] uppercase">
+            <span className="mt-0.5 max-w-[155px] truncate text-[8px] font-medium tracking-[0.14em] text-[#9E3B52] uppercase sm:mt-1 sm:max-w-none sm:text-[9px] sm:tracking-[0.26em]">
               {pickText(settings.authorTitle, locale)}
             </span>
           </div>
@@ -92,16 +92,16 @@ export function Navbar() {
         </nav>
 
         {/* Right Controls: Language Switch + Mobile Menu */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div
             role="group"
             aria-label="Language switcher"
-            className="flex items-center rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-0.5 text-[11px]"
+            className="flex items-center rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-0.5 text-[10px] sm:text-[11px]"
           >
             <button
               type="button"
               onClick={() => setLocale("en")}
-              className={`rounded-full px-2.5 py-1 tracking-wider transition-all ${
+              className={`rounded-full px-2 py-1 tracking-wider transition-all sm:px-2.5 ${
                 locale === "en"
                   ? "bg-[#C2592B] font-semibold text-white shadow-sm"
                   : "text-[#4E463F] hover:text-[#1F1B18]"
@@ -112,7 +112,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLocale("hi")}
-              className={`rounded-full px-2.5 py-1 transition-all ${
+              className={`rounded-full px-2 py-1 transition-all sm:px-2.5 ${
                 locale === "hi"
                   ? "bg-[#2B4C7E] font-semibold text-white shadow-sm"
                   : "text-[#4E463F] hover:text-[#1F1B18]"
@@ -126,7 +126,7 @@ export function Navbar() {
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center justify-center rounded-md border border-[#DFD1BE] bg-white p-2 text-[#1F1B18] transition-colors hover:border-[#C2592B] hover:text-[#C2592B] lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DFD1BE] bg-white text-[#1F1B18] transition-colors hover:border-[#C2592B] hover:text-[#C2592B] lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -135,8 +135,8 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {open && (
-        <div className="border-t border-[#E5DACB] bg-[#FFFDF9] px-4 py-6 lg:hidden">
-          <nav className="flex flex-col space-y-2.5">
+        <div className="border-t border-[#E5DACB] bg-[#FFFDF9] px-4 py-5 shadow-lg lg:hidden">
+          <nav className="grid grid-cols-1 gap-1.5">
             {navItems.map((item) => {
               const active = isActive(item.href);
               return (
@@ -144,20 +144,41 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium tracking-[0.1em] uppercase transition-colors ${
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium tracking-[0.08em] uppercase transition-colors ${
                     active
                       ? "bg-[#FFF1E6] text-[#C2592B]"
                       : "text-[#4E463F] hover:bg-[#F4ECE0]"
                   }`}
                 >
-                  <span className="w-6 text-xs font-semibold text-[#B8862D]">
-                    {item.num || "00"}
+                  <span className="flex items-center gap-3">
+                    <span className="w-6 text-xs font-semibold text-[#B8862D]">
+                      {item.num || "00"}
+                    </span>
+                    <span>{item.label}</span>
                   </span>
-                  <span>{item.label}</span>
+                  {active && (
+                    <span className="h-2 w-2 rounded-full bg-[#C2592B]" />
+                  )}
                 </Link>
               );
             })}
           </nav>
+          <div className="mt-4 flex items-center gap-2 border-t border-[#E5DACB] pt-4">
+            <Link
+              href="/books"
+              onClick={() => setOpen(false)}
+              className="gold-shimmer-btn flex-1 rounded-full py-2.5 text-center text-xs font-semibold tracking-wider uppercase"
+            >
+              {t.books}
+            </Link>
+            <Link
+              href="/admin"
+              onClick={() => setOpen(false)}
+              className="rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] px-4 py-2.5 text-xs font-semibold tracking-wider text-[#2B4C7E] uppercase"
+            >
+              {locale === "hi" ? "स्टूडियो" : "Studio"}
+            </Link>
+          </div>
         </div>
       )}
     </header>

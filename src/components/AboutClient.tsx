@@ -361,7 +361,7 @@ export function AboutClient({
                   ? "लेखक की झलकियाँ"
                   : "In Frame — Author Moments"}
               </p>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
                 {[
                   {
                     src: "/images/author/author-side.jpg",
@@ -398,7 +398,7 @@ export function AboutClient({
                         className="h-full w-full object-cover object-top transition duration-300 hover:scale-105"
                       />
                     </div>
-                    <p className="px-3.5 py-2.5 text-center text-[11px] font-semibold tracking-wider text-[#C2592B]">
+                    <p className="px-2 py-2 text-center text-[10px] font-semibold tracking-wider text-[#C2592B] sm:px-3.5 sm:py-2.5 sm:text-[11px]">
                       {item.caption}
                     </p>
                   </div>

@@ -338,7 +338,7 @@ export function AdminEditProvider({
 
       {/* Floating Author Live Studio Bar (visible when signed in) */}
       {isAdmin && !isOnAdminPage && (
-        <div className="fixed bottom-4 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#D4C5A5]/40 bg-[#151515]/95 px-3 py-2 text-xs text-[#F1EBDD] shadow-2xl backdrop-blur-md sm:gap-3 sm:px-4">
+        <div className="no-scrollbar fixed bottom-3 left-1/2 z-[70] flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-2 overflow-x-auto rounded-full border border-[#D4C5A5]/40 bg-[#151515]/95 px-3 py-2 text-xs whitespace-nowrap text-[#F1EBDD] shadow-2xl sm:bottom-4 sm:gap-3 sm:px-4">
           <span className="hidden items-center gap-1.5 text-[10px] tracking-[0.2em] text-[#D4C5A5] uppercase md:inline-flex">
             <Pencil className="h-3 w-3" />
             <span>Author Studio</span>

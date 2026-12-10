@@ -39,7 +39,7 @@ export function BooksClient({
   );
 
   return (
-    <div className="cinematic-vignette py-14 text-[#1F1B18] md:py-22">
+    <div className="cinematic-vignette py-10 text-[#1F1B18] sm:py-14 md:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-[#E5DACB] pb-10 md:flex-row md:items-end">
           <div>
@@ -100,7 +100,7 @@ export function BooksClient({
             return (
               <div
                 key={book.id}
-                className="literary-card rounded-3xl p-6 sm:p-10"
+                className="literary-card rounded-3xl p-5 sm:p-10"
               >
                 <div className="grid items-center gap-10 lg:grid-cols-12">
                   <div className="flex justify-center lg:col-span-4">

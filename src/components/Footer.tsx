@@ -60,10 +60,10 @@ export function Footer({ books }: { books: Book[] }) {
 
   return (
     <footer className="border-t border-[#DFD1BE] bg-gradient-to-b from-[#F4ECE0] to-[#EDE2D2] text-[#1F1B18]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Author Intro */}
-          <div className="lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3">
               <img
                 src="/images/av-emblem.jpg"
@@ -218,7 +218,7 @@ export function Footer({ books }: { books: Book[] }) {
           </div>
 
           {/* Legal & Author Portal */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h3 className="text-xs font-semibold tracking-[0.2em] text-[#2E6F5E] uppercase">
               {t.footer.legalTitle}
             </h3>

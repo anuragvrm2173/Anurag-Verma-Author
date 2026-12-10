@@ -154,9 +154,9 @@ export function HomeClient({
           }}
         />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 md:py-18 lg:grid-cols-12 lg:gap-14 lg:px-8">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E6C9AD] bg-gradient-to-r from-[#FFF3E8] via-[#FDF6E3] to-[#FCEEF2] px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#9E3B52] uppercase shadow-sm">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:gap-12 sm:px-6 sm:py-14 md:py-18 lg:grid-cols-12 lg:gap-14 lg:px-8">
+          <div className="space-y-5 sm:space-y-6 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E6C9AD] bg-gradient-to-r from-[#FFF3E8] via-[#FDF6E3] to-[#FCEEF2] px-3.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-[#9E3B52] uppercase shadow-sm sm:gap-2.5 sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.22em]">
               <Feather className="h-3.5 w-3.5 text-[#C2592B]" />
               <EditableBilingual
                 value={activeSettings.heroEyebrow}
@@ -167,8 +167,8 @@ export function HomeClient({
               />
             </div>
 
-            <div className="space-y-3.5">
-              <h1 className="font-literary text-5xl leading-[1.01] font-semibold tracking-[0.04em] text-[#1F1B18] uppercase sm:text-6xl lg:text-[4.35rem]">
+            <div className="space-y-3 sm:space-y-3.5">
+              <h1 className="font-literary text-[2.35rem] leading-[1.04] font-semibold tracking-[0.04em] text-[#1F1B18] uppercase sm:text-6xl lg:text-[4.35rem]">
                 <EditableBilingual
                   value={activeSettings.authorName}
                   label="Author Name"
@@ -177,8 +177,8 @@ export function HomeClient({
                   }}
                 />
               </h1>
-              <div className="h-1 w-24 rounded-full bg-gradient-to-r from-[#C2592B] via-[#D9A441] to-[#2B4C7E]" />
-              <p className="pt-1 font-literary text-2xl font-medium italic leading-snug text-[#C2592B] sm:text-3xl">
+              <div className="h-1 w-20 rounded-full bg-gradient-to-r from-[#C2592B] via-[#D9A441] to-[#2B4C7E] sm:w-24" />
+              <p className="pt-0.5 font-literary text-xl font-medium italic leading-snug text-[#C2592B] sm:text-3xl">
                 <EditableBilingual
                   value={activeSettings.heroTagline}
                   label="Hero Tagline"
@@ -187,7 +187,7 @@ export function HomeClient({
                   }}
                 />
               </p>
-              <p className="max-w-xl text-base leading-relaxed text-[#4E463F] sm:text-lg">
+              <p className="max-w-xl text-[15px] leading-relaxed text-[#4E463F] sm:text-lg">
                 <EditableBilingual
                   value={activeSettings.heroSubtitle}
                   label="Hero Subtitle"
@@ -202,7 +202,7 @@ export function HomeClient({
               </p>
             </div>
 
-            <blockquote className="max-w-xl rounded-r-2xl border border-[#E5DACB] border-l-4 border-l-[#C2592B] bg-white/95 px-6 py-4 font-literary text-lg italic leading-relaxed text-[#2C2520] shadow-sm">
+            <blockquote className="max-w-xl rounded-r-2xl border border-[#E5DACB] border-l-4 border-l-[#C2592B] bg-white/95 px-4 py-3.5 font-literary text-base italic leading-relaxed text-[#2C2520] shadow-sm sm:px-6 sm:py-4 sm:text-lg">
               “
               <EditableBilingual
                 value={activeSettings.heroQuote}
@@ -213,57 +213,57 @@ export function HomeClient({
                 }}
               />
               ”
-              <footer className="mt-2 font-sans text-xs font-semibold not-italic tracking-[0.2em] text-[#9E3B52] uppercase">
+              <footer className="mt-2 font-sans text-[11px] font-semibold not-italic tracking-[0.18em] text-[#9E3B52] uppercase sm:text-xs sm:tracking-[0.2em]">
                 — {pickText(activeSettings.authorName, locale)}
               </footer>
             </blockquote>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
               <Link
                 href="/books"
-                className="gold-shimmer-btn inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-semibold tracking-[0.18em] uppercase"
+                className="gold-shimmer-btn inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-[11px] font-semibold tracking-[0.12em] uppercase sm:px-7 sm:py-3.5 sm:text-xs sm:tracking-[0.18em]"
               >
                 <span>{t.hero.exploreBooks}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
               <Link
                 href="/stories"
-                className="inline-flex items-center gap-2.5 rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#2B4C7E] uppercase transition hover:bg-[#2B4C7E] hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] px-4 py-3 text-[11px] font-semibold tracking-[0.12em] text-[#2B4C7E] uppercase transition hover:bg-[#2B4C7E] hover:text-white sm:px-7 sm:py-3.5 sm:text-xs sm:tracking-[0.16em]"
               >
-                <BookOpen className="h-4 w-4" />
+                <BookOpen className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span>{t.hero.readStories}</span>
               </Link>
               <Link
                 href="/about"
-                className="px-3 py-2 text-xs font-semibold tracking-[0.16em] text-[#2E6F5E] uppercase underline-offset-4 transition hover:text-[#C2592B] hover:underline"
+                className="col-span-2 py-1.5 text-center text-xs font-semibold tracking-[0.16em] text-[#2E6F5E] uppercase underline-offset-4 transition hover:text-[#C2592B] hover:underline sm:col-span-1 sm:px-3 sm:py-2"
               >
                 {t.hero.aboutAuthor}
               </Link>
             </div>
 
             {/* Sunlit Quick Literary Highlights Strip */}
-            <div className="grid grid-cols-3 gap-3 pt-2 sm:max-w-lg">
-              <div className="rounded-xl border border-[#E8D7C3] bg-white/90 px-3.5 py-2.5 shadow-xs">
-                <p className="font-literary text-xl font-bold text-[#C2592B]">
+            <div className="grid grid-cols-3 gap-2 pt-1 sm:max-w-lg sm:gap-3 sm:pt-2">
+              <div className="rounded-xl border border-[#E8D7C3] bg-white/90 px-2.5 py-2 shadow-xs sm:px-3.5 sm:py-2.5">
+                <p className="font-literary text-lg font-bold text-[#C2592B] sm:text-xl">
                   {books.length}
                 </p>
-                <p className="text-[10px] font-semibold tracking-wider text-[#6E6359] uppercase">
+                <p className="text-[9px] font-semibold tracking-wider text-[#6E6359] uppercase sm:text-[10px]">
                   {locale === "hi" ? "पुस्तकें" : "Book Titles"}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#D4DFEE] bg-white/90 px-3.5 py-2.5 shadow-xs">
-                <p className="font-literary text-xl font-bold text-[#2B4C7E]">
+              <div className="rounded-xl border border-[#D4DFEE] bg-white/90 px-2.5 py-2 shadow-xs sm:px-3.5 sm:py-2.5">
+                <p className="font-literary text-lg font-bold text-[#2B4C7E] sm:text-xl">
                   {stories.length}+
                 </p>
-                <p className="text-[10px] font-semibold tracking-wider text-[#6E6359] uppercase">
+                <p className="text-[9px] font-semibold tracking-wider text-[#6E6359] uppercase sm:text-[10px]">
                   {locale === "hi" ? "कहानियाँ व लेख" : "Stories & Notes"}
                 </p>
               </div>
-              <div className="rounded-xl border border-[#CCE4DB] bg-white/90 px-3.5 py-2.5 shadow-xs">
-                <p className="font-literary text-xl font-bold text-[#2E6F5E]">
+              <div className="rounded-xl border border-[#CCE4DB] bg-white/90 px-2.5 py-2 shadow-xs sm:px-3.5 sm:py-2.5">
+                <p className="font-literary text-lg font-bold text-[#2E6F5E] sm:text-xl">
                   EN · हिं
                 </p>
-                <p className="text-[10px] font-semibold tracking-wider text-[#6E6359] uppercase">
+                <p className="text-[9px] font-semibold tracking-wider text-[#6E6359] uppercase sm:text-[10px]">
                   {locale === "hi" ? "द्विभाषी संसार" : "Bilingual Editions"}
                 </p>
               </div>
@@ -309,21 +309,21 @@ export function HomeClient({
 
               {/* Clean Side-by-Side English & Hindi Editions (No Portrait Overlap) */}
               {featuredBook && (
-                <div className="relative z-10 grid grid-cols-2 gap-3.5">
+                <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3.5">
                   <Link
                     href={`/books/${featuredBook.slug}`}
-                    className="group flex items-center gap-3 rounded-xl border border-[#D4DFEE] bg-white p-2.5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#2B4C7E] hover:shadow-md"
+                    className="group flex items-center gap-2 rounded-xl border border-[#D4DFEE] bg-white p-2 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#2B4C7E] hover:shadow-md sm:gap-3 sm:p-2.5"
                   >
                     <img
                       src={featuredBook.editions.en.frontCoverUrl}
                       alt={featuredBook.editions.en.title}
-                      className="h-20 w-14 shrink-0 rounded-r rounded-l-[2px] border border-[#E5DACB] object-cover shadow-sm transition duration-200 group-hover:scale-105"
+                      className="h-16 w-11 shrink-0 rounded-r rounded-l-[2px] border border-[#E5DACB] object-cover shadow-sm transition duration-200 group-hover:scale-105 sm:h-20 sm:w-14"
                     />
                     <div className="min-w-0">
-                      <span className="inline-block rounded-full bg-[#EEF4FC] px-2 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-[#2B4C7E] uppercase">
+                      <span className="inline-block rounded-full bg-[#EEF4FC] px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.06em] text-[#2B4C7E] uppercase sm:px-2 sm:text-[9px] sm:tracking-[0.14em]">
                         English Edition
                       </span>
-                      <p className="mt-1 line-clamp-2 font-literary text-sm font-semibold leading-tight text-[#1F1B18]">
+                      <p className="mt-1 line-clamp-2 font-literary text-xs font-semibold leading-tight text-[#1F1B18] sm:text-sm">
                         {featuredBook.editions.en.title}
                       </p>
                     </div>
@@ -332,18 +332,18 @@ export function HomeClient({
                   {featuredBook.editions.hi.enabled && (
                     <Link
                       href={`/books/${featuredBook.slug}`}
-                      className="group flex items-center gap-3 rounded-xl border border-[#F0C8AE] bg-gradient-to-br from-[#FFF4EC] to-white p-2.5 shadow-md transition duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:border-[#C2592B] hover:shadow-[0_18px_35px_-12px_rgba(194,89,43,0.32)]"
+                      className="group flex items-center gap-2 rounded-xl border border-[#F0C8AE] bg-gradient-to-br from-[#FFF4EC] to-white p-2 shadow-md transition duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:border-[#C2592B] hover:shadow-[0_18px_35px_-12px_rgba(194,89,43,0.32)] sm:gap-3 sm:p-2.5"
                     >
                       <img
                         src={featuredBook.editions.hi.frontCoverUrl}
                         alt={featuredBook.editions.hi.title}
-                        className="h-20 w-14 shrink-0 rounded-r rounded-l-[2px] border border-[#E8C5A5] object-cover shadow-sm transition duration-300 group-hover:rotate-2 group-hover:scale-110"
+                        className="h-16 w-11 shrink-0 rounded-r rounded-l-[2px] border border-[#E8C5A5] object-cover shadow-sm transition duration-300 group-hover:rotate-2 group-hover:scale-110 sm:h-20 sm:w-14"
                       />
                       <div className="min-w-0">
-                        <span className="inline-block rounded-full bg-[#FFF1E6] px-2 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-[#C2592B] uppercase">
+                        <span className="inline-block rounded-full bg-[#FFF1E6] px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.06em] text-[#C2592B] uppercase sm:px-2 sm:text-[9px] sm:tracking-[0.14em]">
                           हिंदी Edition
                         </span>
-                        <p className="mt-1 line-clamp-2 font-literary text-sm font-semibold leading-tight text-[#1F1B18]">
+                        <p className="mt-1 line-clamp-2 font-literary text-xs font-semibold leading-tight text-[#1F1B18] sm:text-sm">
                           {featuredBook.editions.hi.title}
                         </p>
                       </div>
@@ -357,9 +357,9 @@ export function HomeClient({
       </section>
 
       {/* COLOURFUL LITERARY THEMES STRIP */}
-      <section className="border-b border-[#E5DACB] bg-[#FFFDF9] py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#7A6F64] uppercase">
+      <section className="border-b border-[#E5DACB] bg-[#FFFDF9] py-4 sm:py-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#7A6F64] uppercase sm:text-xs sm:tracking-[0.2em]">
             <Compass className="h-4 w-4 text-[#C2592B]" />
             <span>
               {locale === "hi"
@@ -367,14 +367,14 @@ export function HomeClient({
                 : "Explore by Mood & Genre"}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0">
             {categoryList.map((cat) => {
               const palette = CATEGORY_PALETTE[cat];
               return (
                 <Link
                   key={cat}
                   href={`/stories?category=${cat}`}
-                  className={`inline-flex items-center gap-1.5 rounded-full border ${palette.border} ${palette.badgeBg} px-4 py-1.5 text-xs font-semibold ${palette.badgeText} transition hover:-translate-y-0.5 hover:shadow-sm`}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border ${palette.border} ${palette.badgeBg} px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap ${palette.badgeText} transition hover:-translate-y-0.5 hover:shadow-sm sm:px-4`}
                 >
                   <Heart className="h-3 w-3 opacity-75" />
                   <span>{STORY_CATEGORIES[cat][locale]}</span>
@@ -386,7 +386,7 @@ export function HomeClient({
       </section>
 
       {/* SECTION 2 — A LITTLE ABOUT ME */}
-      <section className="border-b border-[#E5DACB] bg-gradient-to-b from-[#F4ECE0]/70 to-[#FBF7F0] py-18 md:py-24">
+      <section className="border-b border-[#E5DACB] bg-gradient-to-b from-[#F4ECE0]/70 to-[#FBF7F0] py-12 sm:py-18 md:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-12 md:items-center">
             <div className="md:col-span-5">
@@ -450,7 +450,7 @@ export function HomeClient({
 
       {/* SECTION 3 — FEATURED PUBLISHED BOOK */}
       {featuredBook && activeEdition && (
-        <section className="border-b border-[#E5DACB] bg-[#FFFDF9] py-20 md:py-24">
+        <section className="border-b border-[#E5DACB] bg-[#FFFDF9] py-14 sm:py-20 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -654,7 +654,7 @@ export function HomeClient({
                     )}
                     <Link
                       href={`/books/${featuredBook.slug}`}
-                      className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] text-[#C2592B] uppercase hover:underline"
+                      className="flex w-full items-center justify-center gap-1.5 pt-1 text-xs font-semibold tracking-[0.16em] text-[#C2592B] uppercase hover:underline sm:ml-auto sm:w-auto sm:justify-start sm:pt-0"
                     >
                       <span>{t.book.viewBookPage}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -669,9 +669,9 @@ export function HomeClient({
 
       {/* SECTION 4 — TWO UPCOMING BOOKS */}
       {upcomingBooks.length > 0 && (
-        <section className="border-b border-[#E5DACB] bg-[#F4ECE0]/70 py-20 md:py-24">
+        <section className="border-b border-[#E5DACB] bg-[#F4ECE0]/70 py-14 sm:py-20 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-12 text-center">
+            <div className="mb-9 text-center sm:mb-12">
               <p className="text-xs font-semibold tracking-[0.26em] text-[#9E3B52] uppercase">
                 <EditableCopy
                   copyKey="home.upcomingEyebrow"
@@ -690,7 +690,7 @@ export function HomeClient({
               </h2>
             </div>
 
-            <div className="grid gap-8 lg:grid-cols-2">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-2">
               {upcomingBooks.map((book, idx) => {
                 const ed =
                   locale === "hi" && book.editions.hi.enabled
@@ -700,7 +700,7 @@ export function HomeClient({
                 return (
                   <div
                     key={book.id}
-                    className="literary-card flex h-full flex-col gap-7 overflow-hidden rounded-2xl p-7 sm:flex-row sm:items-center"
+                    className="literary-card flex h-full flex-col items-center gap-6 overflow-hidden rounded-2xl p-5 text-center sm:flex-row sm:items-center sm:gap-7 sm:p-7 sm:text-left"
                   >
                     <div className="shrink-0">
                       <BookCoverCard
@@ -734,7 +734,7 @@ export function HomeClient({
                           {ed.description}
                         </p>
                       </div>
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
                         <Link
                           href={`/books/${book.slug}`}
                           className="inline-flex items-center gap-2 rounded-full border border-[#C2592B]/35 bg-[#FFF1E6] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#C2592B] uppercase transition hover:bg-[#C2592B] hover:text-white"
@@ -761,7 +761,7 @@ export function HomeClient({
       )}
 
       {/* SECTION 5 — STORIES & THOUGHTS (THE READING ROOM) */}
-      <section className="border-b border-[#E5DACB] bg-[#FBF7F0] py-20 md:py-24">
+      <section className="border-b border-[#E5DACB] bg-[#FBF7F0] py-14 sm:py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -852,7 +852,7 @@ export function HomeClient({
       </section>
 
       {/* SECTION 6 — READER REVIEWS & LITERARY DISPATCH */}
-      <section className="border-b border-[#E5DACB] bg-gradient-to-b from-[#F4ECE0]/70 to-[#FFFDF9] py-20 md:py-24">
+      <section className="border-b border-[#E5DACB] bg-gradient-to-b from-[#F4ECE0]/70 to-[#FFFDF9] py-14 sm:py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <p className="text-xs font-semibold tracking-[0.26em] text-[#9E3B52] uppercase">
@@ -992,7 +992,7 @@ export function HomeClient({
       </section>
 
       {/* SECTION 7 — MY JOURNEY TIMELINE PREVIEW */}
-      <section className="border-b border-[#E5DACB] bg-[#FFFDF9] py-20 md:py-24">
+      <section className="border-b border-[#E5DACB] bg-[#FFFDF9] py-14 sm:py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -1121,7 +1121,7 @@ export function HomeClient({
       </section>
 
       {/* SECTION 8 & 9 — PUBLISHER & CONTACT */}
-      <section className="bg-[#FBF7F0] py-20 md:py-24">
+      <section className="bg-[#FBF7F0] py-14 sm:py-20 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="flex h-full flex-col justify-between rounded-3xl border border-[#2E6F5E]/25 bg-gradient-to-br from-[#EAF6F1]/75 via-white to-[#FBF7F0] p-8 shadow-sm sm:p-10">
             <div>
