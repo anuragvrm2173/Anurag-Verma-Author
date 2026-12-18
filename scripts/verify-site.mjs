@@ -66,7 +66,7 @@ async function run() {
     page.on("console", (msg) => {
       if (msg.type() === "error") {
         const txt = msg.text();
-        if (allow404Console && txt.includes("404 (Not Found)")) return;
+        if (allow404Console && txt.includes("status of 404")) return;
         consoleErrors.push(txt);
       }
     });
