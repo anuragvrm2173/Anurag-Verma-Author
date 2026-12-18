@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
+import { SmartImage } from "./SmartImage";
 import { pickText, UI_COPY } from "@/lib/i18n";
 
 export function Navbar() {
@@ -41,9 +42,12 @@ export function Navbar() {
           className="group flex min-w-0 items-center gap-2.5 leading-none sm:gap-3"
           onClick={() => setOpen(false)}
         >
-          <img
+          <SmartImage
             src="/images/av-emblem.jpg"
             alt="Anurag Verma Emblem"
+            width={40}
+            height={40}
+            priority
             className="h-9 w-9 shrink-0 rounded-full border border-[#C2592B]/35 object-cover shadow-sm ring-2 ring-[#FFF1E6] sm:h-10 sm:w-10"
           />
           <div className="flex min-w-0 flex-col">

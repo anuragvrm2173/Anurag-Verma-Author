@@ -28,15 +28,27 @@ export function BooksClient({
   const [filter, setFilter] = useState<"all" | "published" | "coming_soon">(
     "all"
   );
+  const [langFilter, setLangFilter] = useState<"all" | "en" | "hi">("all");
+  const [genreFilter, setGenreFilter] = useState<string>("all");
 
   if (initialBooks !== prevBooks) {
     setPrevBooks(initialBooks);
     setBooks(initialBooks);
   }
 
-  const filtered = books.filter((b) =>
-    filter === "all" ? true : b.status === filter
+  const genres = Array.from(
+    new Set(books.map((b) => pickText(b.genre, locale)).filter(Boolean))
   );
+
+  const filtered = books.filter((b) => {
+    if (filter !== "all" && b.status !== filter) return false;
+    if (langFilter === "en" && !b.editions.en.enabled) return false;
+    if (langFilter === "hi" && !b.editions.hi.enabled) return false;
+    if (genreFilter !== "all" && pickText(b.genre, locale) !== genreFilter) {
+      return false;
+    }
+    return true;
+  });
 
   return (
     <div className="cinematic-vignette py-10 text-[#1F1B18] sm:py-14 md:py-22">
@@ -65,29 +77,72 @@ export function BooksClient({
             </p>
           </div>
 
-          <div className="inline-flex self-start rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-1 text-xs">
-            {(["all", "published", "coming_soon"] as const).map((key) => {
-              const label =
-                key === "all"
-                  ? t.book.filterAll
-                  : key === "published"
-                  ? t.book.filterPublished
-                  : t.book.filterUpcoming;
-              return (
+          <div className="flex flex-wrap items-center gap-3 self-start">
+            <div className="inline-flex rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-1 text-xs">
+              {(["all", "published", "coming_soon"] as const).map((key) => {
+                const label =
+                  key === "all"
+                    ? t.book.filterAll
+                    : key === "published"
+                    ? t.book.filterPublished
+                    : t.book.filterUpcoming;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setFilter(key)}
+                    className={`rounded-full px-4 py-1.5 transition ${
+                      filter === key
+                        ? "bg-[#C2592B] font-semibold text-white shadow-sm"
+                        : "text-[#4E463F] hover:text-[#1F1B18]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="inline-flex rounded-full border border-[#DFD1BE] bg-white p-1 text-xs">
+              {(["all", "en", "hi"] as const).map((langKey) => (
                 <button
-                  key={key}
+                  key={langKey}
                   type="button"
-                  onClick={() => setFilter(key)}
-                  className={`rounded-full px-4 py-1.5 transition ${
-                    filter === key
-                      ? "bg-[#C2592B] font-semibold text-white shadow-sm"
+                  onClick={() => setLangFilter(langKey)}
+                  className={`rounded-full px-3.5 py-1.5 transition ${
+                    langFilter === langKey
+                      ? "bg-[#2B4C7E] font-semibold text-white shadow-xs"
                       : "text-[#4E463F] hover:text-[#1F1B18]"
                   }`}
                 >
-                  {label}
+                  {langKey === "all"
+                    ? locale === "hi"
+                      ? "सभी भाषाएँ"
+                      : "All Editions"
+                    : langKey === "en"
+                    ? "English"
+                    : "हिंदी"}
                 </button>
-              );
-            })}
+              ))}
+            </div>
+
+            {genres.length > 1 && (
+              <select
+                aria-label={locale === "hi" ? "शैली चुनें" : "Filter by genre"}
+                value={genreFilter}
+                onChange={(e) => setGenreFilter(e.target.value)}
+                className="rounded-full border border-[#DFD1BE] bg-white px-4 py-2 text-xs font-medium text-[#1F1B18] focus:border-[#C2592B] focus:outline-none"
+              >
+                <option value="all">
+                  {locale === "hi" ? "सभी शैलियाँ" : "All Genres"}
+                </option>
+                {genres.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         </div>
 
@@ -136,6 +191,11 @@ export function BooksClient({
                         {book.editions.hi.enabled && (
                           <span className="rounded-full bg-[#FCEEF2] px-3 py-1 text-[11px] font-medium text-[#9E3B52]">
                             हिंदी
+                          </span>
+                        )}
+                        {book.status === "published" && ed.priceDisplay && (
+                          <span className="rounded-full border border-[#DFD1BE] bg-[#FBF7F0] px-3 py-1 text-[11px] font-semibold text-[#1F1B18]">
+                            {ed.priceDisplay}
                           </span>
                         )}
                       </div>
@@ -201,6 +261,26 @@ export function BooksClient({
               </div>
             );
           })}
+          {filtered.length === 0 && (
+            <div className="rounded-3xl border border-[#DFD1BE] bg-white p-10 text-center shadow-xs">
+              <p className="font-literary text-2xl font-semibold text-[#1F1B18]">
+                {locale === "hi"
+                  ? "इस फ़िल्टर के लिए कोई पुस्तक नहीं मिली।"
+                  : "No books match the selected filters."}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setFilter("all");
+                  setLangFilter("all");
+                  setGenreFilter("all");
+                }}
+                className="mt-4 rounded-full border border-[#C2592B]/35 bg-[#FFF1E6] px-5 py-2 text-xs font-semibold text-[#C2592B] uppercase transition hover:bg-[#C2592B] hover:text-white"
+              >
+                {locale === "hi" ? "फ़िल्टर रीसेट करें" : "Reset Filters"}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

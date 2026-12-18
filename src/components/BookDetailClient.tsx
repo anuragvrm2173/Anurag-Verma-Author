@@ -20,6 +20,8 @@ import { AudioReadingPlayer } from "./AudioReadingPlayer";
 import { QuoteCardButton } from "./QuoteCardModal";
 import { EditableBilingual, EditableText } from "./inline/EditableText";
 import { BookInlineEditorButton } from "./inline/BookInlineModal";
+import { SmartImage } from "./SmartImage";
+import { useDialogA11y } from "@/lib/useDialogA11y";
 import { pickText, UI_COPY } from "@/lib/i18n";
 import type { Book, Locale, ReaderReview, SiteSettings } from "@/lib/types";
 
@@ -44,6 +46,10 @@ export function BookDetailClient({
   );
   const [excerptOpen, setExcerptOpen] = useState(false);
   const [spreadOpen, setSpreadOpen] = useState(false);
+  const excerptDialogRef = useDialogA11y(excerptOpen, () =>
+    setExcerptOpen(false)
+  );
+  const spreadDialogRef = useDialogA11y(spreadOpen, () => setSpreadOpen(false));
 
   if (initialBook !== prevBook) {
     setPrevBook(initialBook);
@@ -268,6 +274,11 @@ export function BookDetailClient({
                     label="Book Format"
                     onSave={(next) => updateEditionField("format", next)}
                   />
+                  {edition.priceDisplay && (
+                    <span className="ml-2 inline-block rounded-full bg-[#EAF6F1] px-2.5 py-0.5 text-xs font-semibold text-[#2E6F5E]">
+                      {edition.priceDisplay}
+                    </span>
+                  )}
                 </p>
               </div>
             </div>
@@ -428,10 +439,13 @@ export function BookDetailClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          aria-label={t.book.previewExcerpt}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1B18]/45 p-4 backdrop-blur-sm"
           onClick={() => setExcerptOpen(false)}
         >
           <div
+            ref={excerptDialogRef}
+            tabIndex={-1}
             className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DFD1BE] bg-[#FFFDF9] p-7 text-[#1F1B18] shadow-2xl sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >
@@ -466,10 +480,13 @@ export function BookDetailClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          aria-label={t.book.viewFullSpread}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1B18]/55 p-4 backdrop-blur-sm"
           onClick={() => setSpreadOpen(false)}
         >
           <div
+            ref={spreadDialogRef}
+            tabIndex={-1}
             className="max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-[#DFD1BE] bg-[#FFFDF9] p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
@@ -485,9 +502,11 @@ export function BookDetailClient({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <img
+            <SmartImage
               src={edition.spreadCoverUrl}
               alt={`${edition.title} Full Cover Spread`}
+              width={1200}
+              height={850}
               className="max-h-[78vh] w-full rounded-lg object-contain"
             />
           </div>

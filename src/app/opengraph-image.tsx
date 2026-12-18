@@ -18,10 +18,10 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           background:
-            "radial-gradient(circle at 50% 30%, #292725 0%, #151515 70%)",
-          color: "#F1EBDD",
+            "radial-gradient(circle at 80% 20%, #FFF1E6 0%, #FBF7F0 55%, #F4ECE0 100%)",
+          color: "#1F1B18",
           padding: "64px 76px",
-          border: "2px solid rgba(212, 197, 165, 0.35)",
+          border: "3px solid #DFD1BE",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -32,12 +32,12 @@ export default async function OpenGraphImage() {
             alignItems: "center",
             fontSize: 20,
             letterSpacing: "0.28em",
-            color: "#D4C5A5",
+            color: "#C2592B",
             textTransform: "uppercase",
           }}
         >
           <span>OFFICIAL AUTHOR WEBSITE</span>
-          <span>EN · हिंदी</span>
+          <span style={{ color: "#2B4C7E" }}>EN · हिंदी</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -46,7 +46,7 @@ export default async function OpenGraphImage() {
               fontSize: 78,
               fontWeight: 600,
               letterSpacing: "0.08em",
-              color: "#F1EBDD",
+              color: "#1F1B18",
               textTransform: "uppercase",
             }}
           >
@@ -56,7 +56,7 @@ export default async function OpenGraphImage() {
             style={{
               fontSize: 36,
               fontStyle: "italic",
-              color: "#D4C5A5",
+              color: "#C2592B",
             }}
           >
             {settings.heroTagline.en}
@@ -65,7 +65,7 @@ export default async function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: 24,
-              color: "rgba(241, 235, 221, 0.78)",
+              color: "#4E463F",
               maxWidth: 920,
               lineHeight: 1.45,
             }}
@@ -78,10 +78,10 @@ export default async function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(212, 197, 165, 0.25)",
+            borderTop: "2px solid #DFD1BE",
             paddingTop: 22,
             fontSize: 20,
-            color: "#D4C5A5",
+            color: "#2E6F5E",
             letterSpacing: "0.14em",
           }}
         >

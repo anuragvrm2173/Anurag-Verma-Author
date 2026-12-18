@@ -185,6 +185,68 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     en: "© 2026 Anurag Verma. All Literary Rights Reserved.",
     hi: "© 2026 अनुराग वर्मा। सर्वाधिकार सुरक्षित।",
   },
+  mediaAppearances: [
+    {
+      id: "media-release-en",
+      kind: "release",
+      date: "June 2026",
+      outlet: "Pothi.com · Amazon India · Flipkart",
+      title: {
+        en: "The Last Goodbye I Never Got (English Edition Release)",
+        hi: "The Last Goodbye I Never Got (अंग्रेज़ी संस्करण विमोचन)",
+      },
+      description: {
+        en: "Published autobiographical novel tracing childhood memories in Sikanderpur, first love, family ties, and enduring emotional lessons.",
+        hi: "सिकंदरपुर की बचपन की यादों, पहले प्रेम, पारिवारिक रिश्तों और जीवन की गहरी सीख को समेटे प्रकाशित आत्मकथात्मक उपन्यास।",
+      },
+      url: "https://store.pothi.com/book/anurag-verma-last-goodbye-i-never-got/",
+    },
+    {
+      id: "media-release-hi",
+      kind: "release",
+      date: "2026",
+      outlet: "Notion Press · Amazon India · Flipkart",
+      title: {
+        en: "The Last Goodbye I Never Got (Hindi Edition Release)",
+        hi: "The Last Goodbye I Never Got (हिंदी संस्करण विमोचन)",
+      },
+      description: {
+        en: "The Hindi edition bringing Anurag Verma's deeply personal narrative directly to Hindi literary readers.",
+        hi: "हिंदी पाठकों के लिए संवेदनशील भाषा में प्रस्तुत आत्मकथात्मक उपन्यास का हिंदी संस्करण।",
+      },
+      url: "https://notionpress.com/in/read/the-last-goodbye-i-never-got",
+    },
+    {
+      id: "media-goodreads",
+      kind: "press",
+      date: "Author Profile",
+      outlet: "Goodreads & YouTube (@Anuragvermavlog)",
+      title: {
+        en: "Official Author Index & Spoken Video Reflections",
+        hi: "आधिकारिक लेखक प्रोफ़ाइल एवं वीडियो संवाद",
+      },
+      description: {
+        en: "Follow verified book editions, reader discussions on Goodreads, and spoken storytelling sessions on YouTube.",
+        hi: "Goodreads पर सत्यापित पुस्तक विवरण, पाठक समीक्षाएँ और YouTube पर वीडियो संवाद देखें।",
+      },
+      url: "https://www.goodreads.com/author/show/14547500.Anurag_Verma",
+    },
+    {
+      id: "media-press-desk",
+      kind: "interview",
+      date: "Open for Press",
+      outlet: "Podcasts · Literature Festivals · Book Reviews",
+      title: {
+        en: "Interviews, Readings & Media Press Desk",
+        hi: "साक्षात्कार, साहित्यिक गोष्ठी एवं मीडिया संपर्क",
+      },
+      description: {
+        en: "Journalists, podcast hosts, campus literature clubs, and book reviewers can request review copies or interviews via the Contact page.",
+        hi: "पत्रकार, पॉडकास्ट होस्ट, साहित्यिक मंच एवं समीक्षक संपर्क पृष्ठ के माध्यम से साक्षात्कार या समीक्षा प्रति के लिए जुड़ सकते हैं।",
+      },
+      url: "/contact?type=publisher_media",
+    },
+  ],
   copyOverrides: {},
 };
 

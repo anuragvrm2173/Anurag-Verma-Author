@@ -29,10 +29,10 @@ export default async function BookOpenGraphImage({
           flexDirection: "column",
           justifyContent: "space-between",
           background:
-            "radial-gradient(circle at 30% 30%, #292725 0%, #151515 75%)",
-          color: "#F1EBDD",
+            "radial-gradient(circle at 25% 25%, #FFF1E6 0%, #FBF7F0 58%, #F4ECE0 100%)",
+          color: "#1F1B18",
           padding: "64px 76px",
-          border: "2px solid rgba(212, 197, 165, 0.35)",
+          border: "3px solid #DFD1BE",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -42,28 +42,28 @@ export default async function BookOpenGraphImage({
             justifyContent: "space-between",
             fontSize: 20,
             letterSpacing: "0.24em",
-            color: "#D4C5A5",
+            color: "#C2592B",
           }}
         >
           <span>ANURAG VERMA</span>
-          <span>{statusLabel}</span>
+          <span style={{ color: "#2E6F5E" }}>{statusLabel}</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 66, fontWeight: 600, lineHeight: 1.1 }}>
+          <div style={{ fontSize: 66, fontWeight: 600, lineHeight: 1.1, color: "#1F1B18" }}>
             {title}
           </div>
-          <div style={{ fontSize: 32, fontStyle: "italic", color: "#D4C5A5" }}>
+          <div style={{ fontSize: 32, fontStyle: "italic", color: "#4E463F" }}>
             {subtitle}
           </div>
         </div>
 
         <div
           style={{
-            borderTop: "1px solid rgba(212, 197, 165, 0.25)",
+            borderTop: "2px solid #DFD1BE",
             paddingTop: 22,
             fontSize: 20,
-            color: "rgba(241, 235, 221, 0.78)",
+            color: "#2B4C7E",
             letterSpacing: "0.12em",
           }}
         >

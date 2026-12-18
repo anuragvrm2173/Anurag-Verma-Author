@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getStories, getStoryBySlug, incrementStoryViews } from "@/lib/db";
+import { getStories, getStoryBySlug } from "@/lib/db";
 import { StoryReaderClient } from "@/components/StoryReaderClient";
 
 export const dynamic = "force-dynamic";
@@ -27,8 +27,6 @@ export default async function StoryDetailPage({
   const { slug } = await params;
   const story = await getStoryBySlug(slug);
   if (!story || !story.isPublished) notFound();
-
-  await incrementStoryViews(slug);
 
   const related = (await getStories(false))
     .filter((s) => s.slug !== story.slug)

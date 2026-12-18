@@ -17,11 +17,15 @@
 }
 
 @theme inline {
-  --color-midnight: var(--ivory-bg);
-  --color-obsidian: var(--cream-band);
-  --color-charcoal: var(--paper-white);
-  --color-gold: var(--brass-gold);
-  --color-ivory: var(--ink-primary);
+  --color-ivory-surface: var(--ivory-bg);
+  --color-cream-band: var(--cream-band);
+  --color-paper-white: var(--paper-white);
+  --color-brass: var(--brass-gold);
+  --color-ink-dark: var(--ink-primary);
+  --color-terracotta: var(--terracotta);
+  --color-indigo-accent: var(--indigo);
+  --color-sage-accent: var(--sage);
+  --color-rose-plum: var(--rose-plum);
   --font-serif: var(--font-cormorant), var(--font-devanagari), Georgia, serif;
   --font-sans: var(--font-jakarta), var(--font-devanagari), system-ui, sans-serif;
 }

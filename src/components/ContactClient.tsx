@@ -84,6 +84,7 @@ export function ContactClient({
       : ""
   );
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "done" | "error"
   >("idle");
@@ -98,7 +99,14 @@ export function ContactClient({
       const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, enquiryType, subject, message }),
+        body: JSON.stringify({
+          name,
+          email,
+          enquiryType,
+          subject,
+          message,
+          website,
+        }),
       });
       if (!res.ok) {
         const data = (await res.json()) as { error?: string };
@@ -235,6 +243,19 @@ export function ContactClient({
                     </div>
                   </div>
 
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="contact-website-hp">Website</label>
+                    <input
+                      id="contact-website-hp"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
+
                   <div>
                     <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#2E6F5E] uppercase">
                       {t.messageLabel}
@@ -361,6 +382,16 @@ export function ContactClient({
                       <span>Goodreads</span>
                     </a>
                   )}
+                  {activeSettings.xUrl && (
+                    <a
+                      href={activeSettings.xUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#6E6359]/30 bg-[#F4ECE0] px-4 py-2 text-xs font-semibold text-[#1F1B18] transition hover:bg-[#1F1B18] hover:text-white"
+                    >
+                      <span>X / Twitter</span>
+                    </a>
+                  )}
                   <a
                     href="https://amazon.in/stores/Anurag-Verma/author/B0H7PH8QW4"
                     target="_blank"
@@ -412,6 +443,19 @@ export function ContactClient({
                           await saveSettings({
                             ...activeSettings,
                             goodreadsUrl: next,
+                          });
+                        }}
+                      />
+                    </p>
+                    <p>
+                      X / Twitter:{" "}
+                      <EditableText
+                        value={activeSettings.xUrl}
+                        label="X / Twitter URL"
+                        onSave={async (next) => {
+                          await saveSettings({
+                            ...activeSettings,
+                            xUrl: next,
                           });
                         }}
                       />

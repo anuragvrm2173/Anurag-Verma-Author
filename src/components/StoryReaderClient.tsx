@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -42,6 +42,22 @@ export function StoryReaderClient({
     setPrevStory(initialStory);
     setStory(initialStory);
   }
+
+  useEffect(() => {
+    if (!story.slug) return;
+    const key = `viewed_story_${story.slug}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // ignore storage errors
+    }
+    fetch("/api/analytics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "story_view", slug: story.slug }),
+    }).catch(() => {});
+  }, [story.slug]);
 
   const sizeClass =
     fontSize === "lg"

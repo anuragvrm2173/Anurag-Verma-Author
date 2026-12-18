@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
   createSessionToken,
-  getExpectedAdminPassword,
+  verifyAdminPassword,
 } from "@/lib/auth";
 import {
   getAnalyticsSummary,
@@ -14,17 +14,43 @@ import {
   getStories,
   getSubscribers,
 } from "@/lib/db";
+import { checkRateLimit, getClientIp } from "@/lib/security";
 import { listUploadedMedia } from "@/lib/uploads";
 
 export async function POST(request: NextRequest) {
+  const ip = getClientIp(request);
+  const rate = checkRateLimit(`login:${ip}`, 10, 10 * 60 * 1000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error: `Too many sign-in attempts. Please wait ${rate.retryAfterSeconds} seconds before trying again.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      }
+    );
+  }
+
   try {
     const body = (await request.json()) as {
       password?: string;
       includeSnapshot?: boolean;
     };
-    const expected = getExpectedAdminPassword().trim();
-    const raw = body.password ?? "";
-    if (!raw || (raw !== expected && raw.trim() !== expected)) {
+    const raw = typeof body.password === "string" ? body.password : "";
+    const verification = verifyAdminPassword(raw);
+
+    if (!verification.configured) {
+      return NextResponse.json(
+        {
+          error:
+            "Author dashboard credentials are not configured on this server.",
+        },
+        { status: 503 }
+      );
+    }
+
+    if (!verification.ok) {
       return NextResponse.json(
         { error: "Invalid author passphrase." },
         { status: 401 }

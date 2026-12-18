@@ -18,6 +18,7 @@ export function NewsletterForm({
   const t = UI_COPY[locale].newsletter;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">(
     "idle"
   );
@@ -38,6 +39,7 @@ export function NewsletterForm({
           email,
           preferredLanguage: locale,
           bookInterest,
+          website,
         }),
       });
       if (!res.ok) {
@@ -70,6 +72,18 @@ export function NewsletterForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="newsletter-website-hp">Website</label>
+        <input
+          id="newsletter-website-hp"
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
       <div
         className={`flex flex-col gap-3 ${
           compact ? "sm:flex-row" : "md:flex-row"

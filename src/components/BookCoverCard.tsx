@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { RotateCcw } from "lucide-react";
+import { SmartImage } from "./SmartImage";
 import type { BookEdition, Locale } from "@/lib/types";
 import { UI_COPY } from "@/lib/i18n";
 
@@ -48,12 +49,12 @@ export function BookCoverCard({
           {side === "front" ? (
             <>
               {edition.frontCoverUrl ? (
-                <img
+                <SmartImage
                   src={edition.frontCoverUrl}
                   alt={edition.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="(max-width: 640px) 235px, 310px"
+                  className="object-cover"
                 />
               ) : (
                 <div className="h-full w-full bg-gradient-to-br from-[#292725] to-[#151515]" />
@@ -98,12 +99,12 @@ export function BookCoverCard({
             </>
           ) : hasCustomBack ? (
             <div className="relative h-full w-full">
-              <img
+              <SmartImage
                 src={edition.backCoverUrl}
                 alt={`${edition.title} — Back Cover`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 640px) 235px, 310px"
+                className="object-cover"
               />
               <div className="book-spine-shadow pointer-events-none absolute inset-0" />
             </div>

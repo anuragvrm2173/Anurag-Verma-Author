@@ -20,6 +20,7 @@ import {
 import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
 import { BookCoverCard } from "./BookCoverCard";
+import { SmartImage } from "./SmartImage";
 import { NewsletterForm } from "./NewsletterForm";
 import {
   EditableBilingual,
@@ -28,6 +29,7 @@ import {
 } from "./inline/EditableText";
 import { AuthorPortraitWithAlbum } from "./AuthorAlbumModal";
 import { BookInlineEditorButton } from "./inline/BookInlineModal";
+import { useDialogA11y } from "@/lib/useDialogA11y";
 import { pickText, STORY_CATEGORIES, UI_COPY } from "@/lib/i18n";
 import type {
   Book,
@@ -131,6 +133,9 @@ export function HomeClient({
   const [featuredEditionLang, setFeaturedEditionLang] =
     useState<Locale>(locale);
   const [excerptOpen, setExcerptOpen] = useState(false);
+  const excerptDialogRef = useDialogA11y(excerptOpen, () =>
+    setExcerptOpen(false)
+  );
 
   const activeEdition = featuredBook
     ? featuredEditionLang === "hi" && featuredBook.editions.hi.enabled
@@ -314,9 +319,12 @@ export function HomeClient({
                     href={`/books/${featuredBook.slug}`}
                     className="group flex items-center gap-2 rounded-xl border border-[#D4DFEE] bg-white p-2 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#2B4C7E] hover:shadow-md sm:gap-3 sm:p-2.5"
                   >
-                    <img
+                    <SmartImage
                       src={featuredBook.editions.en.frontCoverUrl}
                       alt={featuredBook.editions.en.title}
+                      width={56}
+                      height={80}
+                      priority
                       className="h-16 w-11 shrink-0 rounded-r rounded-l-[2px] border border-[#E5DACB] object-cover shadow-sm transition duration-200 group-hover:scale-105 sm:h-20 sm:w-14"
                     />
                     <div className="min-w-0">
@@ -334,9 +342,12 @@ export function HomeClient({
                       href={`/books/${featuredBook.slug}`}
                       className="group flex items-center gap-2 rounded-xl border border-[#F0C8AE] bg-gradient-to-br from-[#FFF4EC] to-white p-2 shadow-md transition duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:border-[#C2592B] hover:shadow-[0_18px_35px_-12px_rgba(194,89,43,0.32)] sm:gap-3 sm:p-2.5"
                     >
-                      <img
+                      <SmartImage
                         src={featuredBook.editions.hi.frontCoverUrl}
                         alt={featuredBook.editions.hi.title}
+                        width={56}
+                        height={80}
+                        priority
                         className="h-16 w-11 shrink-0 rounded-r rounded-l-[2px] border border-[#E8C5A5] object-cover shadow-sm transition duration-300 group-hover:rotate-2 group-hover:scale-110 sm:h-20 sm:w-14"
                       />
                       <div className="min-w-0">
@@ -602,6 +613,11 @@ export function HomeClient({
                       </p>
                       <p className="mt-1 font-medium text-[#1F1B18]">
                         {activeEdition.format}
+                        {activeEdition.priceDisplay && (
+                          <span className="ml-2 inline-block rounded-full bg-[#EAF6F1] px-2 py-0.5 text-[10px] font-semibold text-[#2E6F5E]">
+                            {activeEdition.priceDisplay}
+                          </span>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -1246,10 +1262,13 @@ export function HomeClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          aria-label={t.book.previewExcerpt}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1B18]/45 p-4 backdrop-blur-sm"
           onClick={() => setExcerptOpen(false)}
         >
           <div
+            ref={excerptDialogRef}
+            tabIndex={-1}
             className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DFD1BE] bg-[#FFFDF9] p-7 text-[#1F1B18] shadow-2xl sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >

@@ -7,7 +7,8 @@ import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
 import { EditableBilingual, EditableCopy } from "./inline/EditableText";
 import { AuthorPortraitWithAlbum } from "./AuthorAlbumModal";
-import { UI_COPY } from "@/lib/i18n";
+import { SmartImage } from "./SmartImage";
+import { pickText, UI_COPY } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/types";
 
 const BIO_CARD_ACCENTS = [
@@ -389,13 +390,13 @@ export function AboutClient({
                     key={item.src}
                     className="literary-card overflow-hidden rounded-xl bg-white"
                   >
-                    <div className="aspect-[3/4] overflow-hidden bg-[#f4efe4]">
-                      <img
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#f4efe4]">
+                      <SmartImage
                         src={item.src}
                         alt={item.caption}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top transition duration-300 hover:scale-105"
+                        fill
+                        sizes="(max-width: 640px) 50vw, 25vw"
+                        className="object-cover object-top transition duration-300 hover:scale-105"
                       />
                     </div>
                     <p className="px-2 py-2 text-center text-[10px] font-semibold tracking-wider text-[#C2592B] sm:px-3.5 sm:py-2.5 sm:text-[11px]">
@@ -422,6 +423,79 @@ export function AboutClient({
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+
+            {/* Media, Releases & Press Appearances */}
+            {(activeSettings.mediaAppearances?.length ?? 0) > 0 && (
+              <div className="space-y-4 pt-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold tracking-[0.22em] text-[#9E3B52] uppercase">
+                      {locale === "hi"
+                        ? "मीडिया, विमोचन एवं उपस्थिति"
+                        : "Media, Releases & Appearances"}
+                    </p>
+                    <h2 className="mt-1 font-literary text-2xl font-semibold text-[#1F1B18] sm:text-3xl">
+                      {locale === "hi"
+                        ? "प्रकाशन, संवाद एवं प्रेस डेस्क"
+                        : "Publications, Talks & Press Desk"}
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {activeSettings.mediaAppearances?.map((item) => {
+                    const isInternal = item.url.startsWith("/");
+                    const cardContent = (
+                      <div className="literary-card flex h-full flex-col justify-between rounded-2xl p-5 transition hover:-translate-y-0.5">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase">
+                            <span className="rounded-full bg-[#FCEEF2] px-2.5 py-0.5 text-[#9E3B52]">
+                              {item.kind}
+                            </span>
+                            <span className="text-[#7A6F64]">{item.date}</span>
+                          </div>
+                          <p className="mt-2.5 text-[11px] font-semibold text-[#2B4C7E]">
+                            {item.outlet}
+                          </p>
+                          <h3 className="mt-1 font-literary text-xl font-semibold text-[#1F1B18]">
+                            {pickText(item.title, locale)}
+                          </h3>
+                          <p className="mt-2 text-xs leading-relaxed text-[#4E463F]">
+                            {pickText(item.description, locale)}
+                          </p>
+                        </div>
+                        {item.url && (
+                          <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#C2592B] uppercase">
+                            <span>
+                              {locale === "hi" ? "अधिक देखें" : "Open Link"}
+                            </span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
+                        )}
+                      </div>
+                    );
+
+                    if (!item.url) {
+                      return <div key={item.id}>{cardContent}</div>;
+                    }
+                    return isInternal ? (
+                      <Link key={item.id} href={item.url}>
+                        {cardContent}
+                      </Link>
+                    ) : (
+                      <a
+                        key={item.id}
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {cardContent}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Direct Contact the Author Card inside About Page */}
             <div className="rounded-3xl border border-[#C2592B]/25 bg-gradient-to-br from-[#FFF1E6]/80 via-white to-[#FCEEF2]/50 p-7 shadow-sm sm:p-8">

@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
+import { SmartImage } from "./SmartImage";
+import { useDialogA11y } from "@/lib/useDialogA11y";
 import type { BilingualText } from "@/lib/types";
 import { pickText } from "@/lib/i18n";
 
@@ -68,6 +70,7 @@ export function AuthorPortraitWithAlbum({
   const [albumOpen, setAlbumOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [uploading, setUploading] = useState(false);
+  const albumDialogRef = useDialogA11y(albumOpen, () => setAlbumOpen(false));
 
   // Ensure primarySrc is always included as the first photo if customized
   const photos: AlbumPhoto[] = [
@@ -128,14 +131,17 @@ export function AuthorPortraitWithAlbum({
           locale === "hi" ? "लेखक फोटो एल्बम खोलें" : "Open Author Photo Album"
         }
       >
-        <img
+        <SmartImage
           src={primarySrc || AUTHOR_ALBUM_PHOTOS[0].src}
           alt={alt}
-          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/album:scale-[1.03]"
+          fill
+          priority
+          sizes="(max-width: 768px) 92vw, 380px"
+          className="object-cover object-top transition-transform duration-300 group-hover/album:scale-[1.03]"
         />
 
         {/* Hover Album Preview Overlay */}
-        <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#131211]/95 via-[#131211]/35 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover/album:opacity-100">
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#1F1B18]/80 via-[#1F1B18]/20 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover/album:opacity-100">
           <div className="flex items-end justify-between gap-3">
             {/* Fanned mini album stack */}
             <div className="flex items-center -space-x-3">
@@ -145,20 +151,20 @@ export function AuthorPortraitWithAlbum({
                   style={{
                     transform: `rotate(${(idx - 1.5) * 5}deg)`,
                   }}
-                  className="h-14 w-11 overflow-hidden rounded-md border border-[#ebd9b4]/70 bg-[#151515] shadow-lg transition-transform duration-300 group-hover/album:translate-y-0"
+                  className="h-14 w-11 overflow-hidden rounded-md border-2 border-white bg-[#FBF7F0] shadow-lg transition-transform duration-300 group-hover/album:translate-y-0"
                 >
-                  <img
+                  <SmartImage
                     src={p.src}
                     alt=""
-                    loading="lazy"
-                    decoding="async"
+                    width={44}
+                    height={56}
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
               ))}
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ebd9b4]/50 bg-[#151515]/90 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#ebd9b4] uppercase shadow-lg">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFD1BE] bg-white/95 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-[#C2592B] uppercase shadow-lg">
               <Images className="h-3.5 w-3.5" />
               <span>
                 {locale === "hi"
@@ -170,8 +176,8 @@ export function AuthorPortraitWithAlbum({
         </div>
 
         {/* Always-subtle corner indicator on touch/mobile */}
-        <div className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#D4C5A5]/35 bg-[#131211]/90 px-2.5 py-1 text-[10px] tracking-wider text-[#D4C5A5] uppercase transition-opacity group-hover/album:opacity-0">
-          <Images className="h-3 w-3" />
+        <div className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-[#DFD1BE] bg-white/92 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#1F1B18] uppercase shadow-xs transition-opacity group-hover/album:opacity-0">
+          <Images className="h-3 w-3 text-[#C2592B]" />
           <span>{photos.length}</span>
         </div>
 
@@ -179,7 +185,7 @@ export function AuthorPortraitWithAlbum({
         {editMode && onSavePrimary && (
           <label
             onClick={(e) => e.stopPropagation()}
-            className="absolute top-3 left-3 z-20 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#D4C5A5] bg-[#151515]/90 px-3 py-1.5 text-[10px] font-semibold tracking-wider text-[#D4C5A5] uppercase shadow-lg hover:bg-[#D4C5A5] hover:text-[#151515]"
+            className="gold-shimmer-btn absolute top-3 left-3 z-20 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold tracking-wider uppercase shadow-lg"
           >
             <ImagePlus className="h-3.5 w-3.5" />
             <span>{uploading ? "Uploading..." : "Change Photo"}</span>
@@ -198,21 +204,24 @@ export function AuthorPortraitWithAlbum({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+          aria-label="Author Photo Album"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1F1B18]/55 p-4 backdrop-blur-md"
           onClick={() => setAlbumOpen(false)}
         >
           <div
+            ref={albumDialogRef}
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex w-full max-w-4xl flex-col gap-5 rounded-2xl border border-[#D4C5A5]/30 bg-[#191817] p-5 text-[#F1EBDD] shadow-2xl sm:p-7"
+            className="relative flex w-full max-w-4xl flex-col gap-5 rounded-3xl border border-[#DFD1BE] bg-[#FFFDF9] p-5 text-[#1F1B18] shadow-[0_30px_80px_-20px_rgba(31,27,24,0.35)] sm:p-7"
           >
-            <div className="flex items-center justify-between border-b border-[#D4C5A5]/15 pb-3">
+            <div className="flex items-center justify-between border-b border-[#E5DACB] pb-3">
               <div>
-                <p className="text-[10px] tracking-[0.24em] text-[#D4C5A5] uppercase">
+                <p className="text-[10px] font-semibold tracking-[0.24em] text-[#C2592B] uppercase">
                   {locale === "hi"
                     ? `लेखक फोटो एल्बम · ${activeIndex + 1} / ${photos.length}`
                     : `Author Photo Album · ${activeIndex + 1} / ${photos.length}`}
                 </p>
-                <h3 className="mt-0.5 font-literary text-2xl text-[#F1EBDD]">
+                <h3 className="mt-0.5 font-literary text-2xl font-semibold text-[#1F1B18]">
                   {pickText(photos[activeIndex].caption, locale)}
                 </h3>
               </div>
@@ -220,17 +229,19 @@ export function AuthorPortraitWithAlbum({
                 type="button"
                 aria-label="Close album"
                 onClick={() => setAlbumOpen(false)}
-                className="rounded-full border border-[#D4C5A5]/30 p-2 text-[#F1EBDD]/80 hover:border-[#D4C5A5] hover:text-[#D4C5A5]"
+                className="rounded-full border border-[#DFD1BE] bg-[#FBF7F0] p-2 text-[#4E463F] transition hover:border-[#C2592B] hover:text-[#C2592B]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Active Image Stage */}
-            <div className="relative flex items-center justify-center overflow-hidden rounded-xl border border-[#D4C5A5]/15 bg-[#121110]">
-              <img
+            <div className="relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#E5DACB] bg-[#F4ECE0]">
+              <SmartImage
                 src={photos[activeIndex].src}
                 alt={pickText(photos[activeIndex].caption, locale)}
+                width={900}
+                height={1100}
                 className="max-h-[62vh] w-auto object-contain"
               />
 
@@ -242,7 +253,7 @@ export function AuthorPortraitWithAlbum({
                     (i) => (i - 1 + photos.length) % photos.length
                   )
                 }
-                className="absolute left-3 rounded-full border border-[#D4C5A5]/35 bg-[#151515]/80 p-2.5 text-[#D4C5A5] transition hover:bg-[#D4C5A5] hover:text-[#151515]"
+                className="absolute left-3 rounded-full border border-[#DFD1BE] bg-white/90 p-2.5 text-[#1F1B18] shadow-md transition hover:bg-[#C2592B] hover:text-white"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -253,7 +264,7 @@ export function AuthorPortraitWithAlbum({
                 onClick={() =>
                   setActiveIndex((i) => (i + 1) % photos.length)
                 }
-                className="absolute right-3 rounded-full border border-[#D4C5A5]/35 bg-[#151515]/80 p-2.5 text-[#D4C5A5] transition hover:bg-[#D4C5A5] hover:text-[#151515]"
+                className="absolute right-3 rounded-full border border-[#DFD1BE] bg-white/90 p-2.5 text-[#1F1B18] shadow-md transition hover:bg-[#C2592B] hover:text-white"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -268,15 +279,15 @@ export function AuthorPortraitWithAlbum({
                   onClick={() => setActiveIndex(idx)}
                   className={`h-16 w-14 shrink-0 overflow-hidden rounded-lg border-2 transition ${
                     idx === activeIndex
-                      ? "border-[#D4C5A5] scale-105"
-                      : "border-transparent opacity-55 hover:opacity-90"
+                      ? "scale-105 border-[#C2592B] shadow-sm"
+                      : "border-transparent opacity-60 hover:opacity-95"
                   }`}
                 >
-                  <img
+                  <SmartImage
                     src={photo.src}
                     alt={pickText(photo.caption, locale)}
-                    loading="lazy"
-                    decoding="async"
+                    width={56}
+                    height={64}
                     className="h-full w-full object-cover object-top"
                   />
                 </button>

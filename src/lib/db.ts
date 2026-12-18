@@ -4,6 +4,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import {
   DEFAULT_BOOKS,
   DEFAULT_JOURNEY,
@@ -416,7 +418,7 @@ function initializeSqliteSchema(db: DatabaseSync) {
 
 /* ---------------- Public Async Data API ---------------- */
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+async function readSiteSettingsRaw(): Promise<SiteSettings> {
   const sql = await getPgIfReady();
   if (sql) {
     const rows = (await sql`SELECT data FROM site_settings WHERE id = 1`) as {
@@ -432,6 +434,16 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   if (!row) return DEFAULT_SITE_SETTINGS;
   return { ...DEFAULT_SITE_SETTINGS, ...JSON.parse(row.data) };
 }
+
+const getCachedSiteSettings = unstable_cache(
+  readSiteSettingsRaw,
+  ["site-settings"],
+  { tags: ["site-settings"], revalidate: 300 }
+);
+
+export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
+  return getCachedSiteSettings();
+});
 
 export async function updateSiteSettings(
   settings: SiteSettings
@@ -456,7 +468,7 @@ export async function updateSiteSettings(
   return settings;
 }
 
-export async function getBooks(): Promise<Book[]> {
+async function readBooksRaw(): Promise<Book[]> {
   const sql = await getPgIfReady();
   if (sql) {
     const rows = (await sql`
@@ -471,7 +483,16 @@ export async function getBooks(): Promise<Book[]> {
   return rows.map((r) => JSON.parse(r.data) as Book);
 }
 
-export async function getBookBySlug(slug: string): Promise<Book | null> {
+const getCachedBooks = unstable_cache(readBooksRaw, ["books-list"], {
+  tags: ["books"],
+  revalidate: 300,
+});
+
+export const getBooks = cache(async (): Promise<Book[]> => {
+  return getCachedBooks();
+});
+
+async function readBookBySlugRaw(slug: string): Promise<Book | null> {
   const sql = await getPgIfReady();
   if (sql) {
     const rows = (await sql`SELECT data FROM books WHERE slug = ${slug}`) as {
@@ -485,6 +506,15 @@ export async function getBookBySlug(slug: string): Promise<Book | null> {
     .get(slug) as { data: string } | undefined;
   return row ? (JSON.parse(row.data) as Book) : null;
 }
+
+export const getBookBySlug = cache(async (slug: string): Promise<Book | null> => {
+  const cached = unstable_cache(
+    () => readBookBySlugRaw(slug),
+    ["book-by-slug", slug],
+    { tags: ["books"], revalidate: 300 }
+  );
+  return cached();
+});
 
 export async function saveBook(book: Book): Promise<Book> {
   const now = new Date().toISOString();
@@ -553,7 +583,7 @@ export async function deleteBook(id: string): Promise<void> {
   db.prepare("DELETE FROM books WHERE id = ?").run(id);
 }
 
-export async function getStories(includeUnpublished = false): Promise<Story[]> {
+async function readStoriesRaw(includeUnpublished = false): Promise<Story[]> {
   const sql = await getPgIfReady();
   if (sql) {
     const rows = (
@@ -571,7 +601,22 @@ export async function getStories(includeUnpublished = false): Promise<Story[]> {
   return rows.map((r) => ({ ...(JSON.parse(r.data) as Story), views: r.views }));
 }
 
-export async function getStoryBySlug(slug: string): Promise<Story | null> {
+const getCachedPublishedStories = unstable_cache(
+  () => readStoriesRaw(false),
+  ["stories-published"],
+  { tags: ["stories"], revalidate: 300 }
+);
+
+export const getStories = cache(
+  async (includeUnpublished = false): Promise<Story[]> => {
+    if (includeUnpublished) {
+      return readStoriesRaw(true);
+    }
+    return getCachedPublishedStories();
+  }
+);
+
+async function readStoryBySlugRaw(slug: string): Promise<Story | null> {
   const sql = await getPgIfReady();
   if (sql) {
     const rows = (await sql`
@@ -587,6 +632,17 @@ export async function getStoryBySlug(slug: string): Promise<Story | null> {
   if (!row) return null;
   return { ...(JSON.parse(row.data) as Story), views: row.views };
 }
+
+export const getStoryBySlug = cache(
+  async (slug: string): Promise<Story | null> => {
+    const cached = unstable_cache(
+      () => readStoryBySlugRaw(slug),
+      ["story-by-slug", slug],
+      { tags: ["stories"], revalidate: 300 }
+    );
+    return cached();
+  }
+);
 
 export async function incrementStoryViews(slug: string): Promise<void> {
   const sql = await getPgIfReady();
@@ -675,7 +731,7 @@ export async function deleteStory(id: string): Promise<void> {
   db.prepare("DELETE FROM stories WHERE id = ?").run(id);
 }
 
-export async function getJourney(): Promise<JourneyMilestone[]> {
+async function readJourneyRaw(): Promise<JourneyMilestone[]> {
   const sql = await getPgIfReady();
   if (sql) {
     const rows = (await sql`SELECT data FROM journey ORDER BY sort_order ASC`) as {
@@ -689,6 +745,15 @@ export async function getJourney(): Promise<JourneyMilestone[]> {
     .all() as { data: string }[];
   return rows.map((r) => JSON.parse(r.data) as JourneyMilestone);
 }
+
+const getCachedJourney = unstable_cache(readJourneyRaw, ["journey-list"], {
+  tags: ["journey"],
+  revalidate: 300,
+});
+
+export const getJourney = cache(async (): Promise<JourneyMilestone[]> => {
+  return getCachedJourney();
+});
 
 export async function saveJourneyMilestone(
   item: JourneyMilestone
@@ -730,7 +795,7 @@ export async function deleteJourneyMilestone(id: string): Promise<void> {
   db.prepare("DELETE FROM journey WHERE id = ?").run(id);
 }
 
-export async function getReviews(): Promise<ReaderReview[]> {
+async function readReviewsRaw(): Promise<ReaderReview[]> {
   const sql = await getPgIfReady();
   if (sql) {
     const rows = (await sql`SELECT data FROM reviews`) as { data: string }[];
@@ -742,6 +807,15 @@ export async function getReviews(): Promise<ReaderReview[]> {
   }[];
   return rows.map((r) => JSON.parse(r.data) as ReaderReview);
 }
+
+const getCachedReviews = unstable_cache(readReviewsRaw, ["reviews-list"], {
+  tags: ["reviews"],
+  revalidate: 300,
+});
+
+export const getReviews = cache(async (): Promise<ReaderReview[]> => {
+  return getCachedReviews();
+});
 
 export async function saveReview(review: ReaderReview): Promise<ReaderReview> {
   const record: ReaderReview = {
@@ -1116,5 +1190,180 @@ export async function getAnalyticsSummary() {
     storyCount,
     unreadEnquiries,
     subscriberCount,
+  };
+}
+
+export interface BackupSnapshot {
+  version: number;
+  exportedAt: string;
+  settings: SiteSettings;
+  books: Book[];
+  stories: Story[];
+  journey: JourneyMilestone[];
+  reviews: ReaderReview[];
+  enquiries: Enquiry[];
+  subscribers: Subscriber[];
+  siteVisits: number;
+}
+
+export async function exportBackupSnapshot(): Promise<BackupSnapshot> {
+  const [
+    settings,
+    books,
+    stories,
+    journey,
+    reviews,
+    enquiries,
+    subscribers,
+    analytics,
+  ] = await Promise.all([
+    readSiteSettingsRaw(),
+    readBooksRaw(),
+    readStoriesRaw(true),
+    readJourneyRaw(),
+    readReviewsRaw(),
+    getEnquiries(),
+    getSubscribers(),
+    getAnalyticsSummary(),
+  ]);
+
+  return {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    settings,
+    books,
+    stories,
+    journey,
+    reviews,
+    enquiries,
+    subscribers,
+    siteVisits: analytics.visits,
+  };
+}
+
+export async function importBackupSnapshot(snapshot: {
+  settings?: SiteSettings;
+  books?: Book[];
+  stories?: Story[];
+  journey?: JourneyMilestone[];
+  reviews?: ReaderReview[];
+  enquiries?: Enquiry[];
+  subscribers?: Subscriber[];
+  siteVisits?: number;
+}): Promise<{
+  restored: {
+    settings: boolean;
+    books: number;
+    stories: number;
+    journey: number;
+    reviews: number;
+    enquiries: number;
+    subscribers: number;
+  };
+}> {
+  let restoredSettings = false;
+  if (snapshot.settings) {
+    await updateSiteSettings(snapshot.settings);
+    restoredSettings = true;
+  }
+
+  for (const book of snapshot.books ?? []) {
+    await saveBook(book);
+  }
+  for (const story of snapshot.stories ?? []) {
+    await saveStory(story);
+  }
+  for (const item of snapshot.journey ?? []) {
+    await saveJourneyMilestone(item);
+  }
+  for (const review of snapshot.reviews ?? []) {
+    await saveReview(review);
+  }
+
+  const sql = await getPgIfReady();
+  let restoredEnquiries = 0;
+  let restoredSubscribers = 0;
+
+  if (sql) {
+    for (const enq of snapshot.enquiries ?? []) {
+      await sql`
+        INSERT INTO enquiries (id, name, email, enquiry_type, subject, message, status, created_at)
+        VALUES (${enq.id}, ${enq.name}, ${enq.email}, ${enq.enquiryType}, ${enq.subject}, ${enq.message}, ${enq.status}, ${enq.createdAt})
+        ON CONFLICT (id) DO UPDATE SET
+          name = EXCLUDED.name,
+          email = EXCLUDED.email,
+          enquiry_type = EXCLUDED.enquiry_type,
+          subject = EXCLUDED.subject,
+          message = EXCLUDED.message,
+          status = EXCLUDED.status
+      `;
+      restoredEnquiries++;
+    }
+    for (const sub of snapshot.subscribers ?? []) {
+      await sql`
+        INSERT INTO subscribers (id, email, name, preferred_language, book_interests, created_at)
+        VALUES (${sub.id}, ${sub.email}, ${sub.name}, ${sub.preferredLanguage}, ${JSON.stringify(sub.bookInterests ?? [])}, ${sub.createdAt})
+        ON CONFLICT (email) DO UPDATE SET
+          name = EXCLUDED.name,
+          preferred_language = EXCLUDED.preferred_language,
+          book_interests = EXCLUDED.book_interests
+      `;
+      restoredSubscribers++;
+    }
+    if (typeof snapshot.siteVisits === "number" && snapshot.siteVisits >= 0) {
+      await sql`
+        INSERT INTO analytics (key, count)
+        VALUES ('site_visits', ${snapshot.siteVisits})
+        ON CONFLICT (key) DO UPDATE SET
+          count = GREATEST(analytics.count, EXCLUDED.count)
+      `;
+    }
+  } else {
+    const db = getSqlite();
+    for (const enq of snapshot.enquiries ?? []) {
+      db.prepare(
+        "INSERT INTO enquiries (id, name, email, enquiry_type, subject, message, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET name = excluded.name, email = excluded.email, enquiry_type = excluded.enquiry_type, subject = excluded.subject, message = excluded.message, status = excluded.status"
+      ).run(
+        enq.id,
+        enq.name,
+        enq.email,
+        enq.enquiryType,
+        enq.subject,
+        enq.message,
+        enq.status,
+        enq.createdAt
+      );
+      restoredEnquiries++;
+    }
+    for (const sub of snapshot.subscribers ?? []) {
+      db.prepare(
+        "INSERT INTO subscribers (id, email, name, preferred_language, book_interests, created_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET name = excluded.name, preferred_language = excluded.preferred_language, book_interests = excluded.book_interests"
+      ).run(
+        sub.id,
+        sub.email,
+        sub.name,
+        sub.preferredLanguage,
+        JSON.stringify(sub.bookInterests ?? []),
+        sub.createdAt
+      );
+      restoredSubscribers++;
+    }
+    if (typeof snapshot.siteVisits === "number" && snapshot.siteVisits >= 0) {
+      db.prepare(
+        "INSERT INTO analytics (key, count) VALUES ('site_visits', ?) ON CONFLICT(key) DO UPDATE SET count = MAX(analytics.count, excluded.count)"
+      ).run(snapshot.siteVisits);
+    }
+  }
+
+  return {
+    restored: {
+      settings: restoredSettings,
+      books: snapshot.books?.length ?? 0,
+      stories: snapshot.stories?.length ?? 0,
+      journey: snapshot.journey?.length ?? 0,
+      reviews: snapshot.reviews?.length ?? 0,
+      enquiries: restoredEnquiries,
+      subscribers: restoredSubscribers,
+    },
   };
 }

@@ -1,8 +1,8 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { deleteStory, getStories, saveStory } from "@/lib/db";
-import type { Story } from "@/lib/types";
+import { storySchema } from "@/lib/security";
 
 export async function GET(request: NextRequest) {
   const includeAll =
@@ -16,14 +16,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const body = (await request.json()) as Story;
-    if (!body.slug || !body.title || !body.content) {
+    const raw = await request.json();
+    const parsed = storySchema.safeParse(raw);
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Slug, title, and content are required." },
+        {
+          error:
+            parsed.error.issues[0]?.message ||
+            "Slug, title, and content are required.",
+        },
         { status: 400 }
       );
     }
-    const saved = await saveStory(body);
+    const saved = await saveStory(parsed.data);
+    revalidateTag("stories", "max");
     revalidatePath("/", "layout");
     revalidatePath("/stories");
     revalidatePath(`/stories/${saved.slug}`);
@@ -45,6 +51,7 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 });
   }
   await deleteStory(id);
+  revalidateTag("stories", "max");
   revalidatePath("/", "layout");
   revalidatePath("/stories");
   return NextResponse.json({ deleted: true });

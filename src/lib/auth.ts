@@ -1,20 +1,45 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { timingSafeEqualString } from "./security";
 
 export const ADMIN_COOKIE_NAME = "anurag_author_admin_session";
 
-function getSecret(): string {
-  return (
-    process.env.SESSION_SECRET ||
-    "anurag-verma-literary-secret-key-change-in-production"
-  );
+function getSecret(): string | null {
+  const secret = process.env.SESSION_SECRET?.trim();
+  return secret ? secret : null;
 }
 
-export function getExpectedAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "anurag-author-2026";
+export function getExpectedAdminPassword(): string | null {
+  const password = process.env.ADMIN_PASSWORD?.trim();
+  return password ? password : null;
+}
+
+export function verifyAdminPassword(candidate: string): {
+  ok: boolean;
+  configured: boolean;
+} {
+  const expected = getExpectedAdminPassword();
+  const secret = getSecret();
+  if (!expected || !secret) {
+    return { ok: false, configured: false };
+  }
+  const normalized = candidate.trim();
+  if (!normalized) {
+    return { ok: false, configured: true };
+  }
+  return {
+    ok:
+      timingSafeEqualString(candidate, expected) ||
+      timingSafeEqualString(normalized, expected),
+    configured: true,
+  };
 }
 
 export function createSessionToken(): string {
+  const secret = getSecret();
+  if (!secret) {
+    throw new Error("SESSION_SECRET environment variable is not configured.");
+  }
   const payload = JSON.stringify({
     role: "author_admin",
     iat: Date.now(),
@@ -22,18 +47,19 @@ export function createSessionToken(): string {
   });
   const encoded = Buffer.from(payload).toString("base64url");
   const sig = crypto
-    .createHmac("sha256", getSecret())
+    .createHmac("sha256", secret)
     .update(encoded)
     .digest("base64url");
   return `${encoded}.${sig}`;
 }
 
 export function verifySessionToken(token: string | undefined): boolean {
-  if (!token || !token.includes(".")) return false;
+  const secret = getSecret();
+  if (!secret || !token || !token.includes(".")) return false;
   const [encoded, sig] = token.split(".");
   if (!encoded || !sig) return false;
   const expectedSig = crypto
-    .createHmac("sha256", getSecret())
+    .createHmac("sha256", secret)
     .update(encoded)
     .digest("base64url");
   const sigBuf = Buffer.from(sig);

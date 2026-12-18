@@ -107,6 +107,16 @@ export interface AuthorFact {
   value: BilingualText;
 }
 
+export interface MediaAppearance {
+  id: string;
+  kind: "release" | "interview" | "podcast" | "press" | "event";
+  date: string;
+  outlet: string;
+  title: BilingualText;
+  description: BilingualText;
+  url: string;
+}
+
 export interface SiteSettings {
   authorName: BilingualText;
   authorTitle: BilingualText;
@@ -135,6 +145,7 @@ export interface SiteSettings {
   seoTitle: string;
   seoDescription: string;
   copyrightNotice: BilingualText;
+  mediaAppearances?: MediaAppearance[];
   copyOverrides?: Record<string, BilingualText>;
 }
 
