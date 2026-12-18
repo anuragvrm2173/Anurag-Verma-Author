@@ -123,7 +123,17 @@ async function run() {
     await page.getByRole("button", { name: "EN" }).first().click();
     await page.waitForTimeout(300);
 
-    // 4. Books filters check
+    // 4. Books filters & sample excerpt modal check
+    await page.goto(`${BASE_URL}/books/the-last-goodbye-i-never-got`, {
+      waitUntil: "networkidle",
+    });
+    const sampleBtn = page.getByRole("button", { name: /Read Sample|Preview Excerpt/i });
+    if (await sampleBtn.isVisible()) {
+      await sampleBtn.click();
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(150);
+    }
+
     await page.goto(`${BASE_URL}/books`, { waitUntil: "networkidle" });
     await page.getByRole("main").getByRole("button", { name: "Published" }).click();
     const publishedCount = await page.locator("h2").count();
@@ -157,15 +167,20 @@ async function run() {
       failures.push("Media & Press Desk section not visible on /about");
     }
 
-    // 7. Mobile (375x812) responsive check across core pages
-    await page.setViewportSize({ width: 375, height: 812 });
-    for (const route of ["/", "/about", "/books", "/stories", "/contact", "/terms"]) {
-      await page.goto(`${BASE_URL}${route}`, { waitUntil: "networkidle" });
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
-      );
-      if (overflow) {
-        failures.push(`Mobile (375px) horizontal overflow on ${route}`);
+    // 7. Tablet (768x1024) & Mobile (375x812) responsive check across core pages
+    for (const vp of [
+      { label: "Tablet (768px)", width: 768, height: 1024 },
+      { label: "Mobile (375px)", width: 375, height: 812 },
+    ]) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      for (const route of ["/", "/about", "/books", "/stories", "/journey", "/contact", "/terms"]) {
+        await page.goto(`${BASE_URL}${route}`, { waitUntil: "networkidle" });
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+        );
+        if (overflow) {
+          failures.push(`${vp.label} horizontal overflow on ${route}`);
+        }
       }
     }
 

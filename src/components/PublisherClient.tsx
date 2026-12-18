@@ -64,7 +64,7 @@ export function PublisherClient({
           </p>
         </div>
 
-        <div className="mt-12 rounded-3xl border border-[#2E6F5E]/25 bg-gradient-to-br from-[#EAF6F1]/75 via-white to-[#FFF8EE] p-8 shadow-sm sm:p-12">
+        <div className="literary-card mt-12 rounded-3xl p-8 sm:p-12">
           <div className="grid gap-8 md:grid-cols-12 md:items-center">
             <div className="flex flex-col items-center gap-3 md:col-span-4">
               {activeSettings.publisherLogoUrl ? (

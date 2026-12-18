@@ -11,20 +11,6 @@ import { SmartImage } from "./SmartImage";
 import { pickText, UI_COPY } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/types";
 
-const BIO_CARD_ACCENTS = [
-  { badge: "bg-[#FFF1E6] text-[#C2592B]", bar: "from-[#C2592B] to-[#E08A48]" },
-  { badge: "bg-[#EEF4FC] text-[#2B4C7E]", bar: "from-[#2B4C7E] to-[#4D77B8]" },
-  { badge: "bg-[#FCEEF2] text-[#9E3B52]", bar: "from-[#9E3B52] to-[#C85C75]" },
-  { badge: "bg-[#EAF6F1] text-[#2E6F5E]", bar: "from-[#2E6F5E] to-[#4A9A84]" },
-];
-
-const INTEREST_CHIPS = [
-  "border-[#C2592B]/25 bg-[#FFF6EE] text-[#9A421D]",
-  "border-[#2B4C7E]/25 bg-[#EEF4FC] text-[#233F6B]",
-  "border-[#9E3B52]/25 bg-[#FCEEF2] text-[#832C41]",
-  "border-[#2E6F5E]/25 bg-[#EAF6F1] text-[#225849]",
-];
-
 export function AboutClient({
   settings: initialSettings,
 }: {
@@ -96,7 +82,7 @@ export function AboutClient({
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-4">
             <div className="overflow-hidden rounded-2xl border border-[#DFD1BE] bg-white p-2.5 shadow-[0_18px_45px_-20px_rgba(45,32,18,0.2)]">
-              <div className="aspect-[4/5] overflow-hidden rounded-xl bg-gradient-to-b from-[#FFF4E8] via-[#FCEEF2] to-[#EEF4FC]">
+              <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#F4ECE0]">
                 <AuthorPortraitWithAlbum
                   primarySrc={
                     activeSettings.authorPhotoUrl ||
@@ -157,20 +143,13 @@ export function AboutClient({
             </p>
 
             <div className="space-y-7 border-t border-[#E5DACB] pt-10">
-              {activeSettings.bioSections.map((section, idx) => {
-                const accent = BIO_CARD_ACCENTS[idx % BIO_CARD_ACCENTS.length];
-                return (
+              {activeSettings.bioSections.map((section, idx) => (
                   <article
                     key={section.id}
-                    className="literary-card relative overflow-hidden rounded-2xl p-7 sm:p-8"
+                    className="literary-card rounded-2xl p-7 sm:p-8"
                   >
-                    <div
-                      className={`absolute top-0 right-0 left-0 h-1 bg-gradient-to-r ${accent.bar}`}
-                    />
                     <div className="flex items-center justify-between">
-                      <span
-                        className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-[0.18em] uppercase ${accent.badge}`}
-                      >
+                      <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#C2592B] uppercase">
                         <Feather className="h-3.5 w-3.5" />
                         <span>0{idx + 1}</span>
                       </span>
@@ -217,8 +196,7 @@ export function AboutClient({
                       />
                     </p>
                   </article>
-                );
-              })}
+                ))}
 
               {editMode && (
                 <button
@@ -263,9 +241,7 @@ export function AboutClient({
                     (interest, idx) => (
                       <div
                         key={idx}
-                        className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-sm font-medium ${
-                          INTEREST_CHIPS[idx % INTEREST_CHIPS.length]
-                        }`}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[#DFD1BE] bg-[#FBF7F0] px-4 py-3 text-sm font-medium text-[#1F1B18]"
                       >
                         <EditableBilingual
                           value={interest}
@@ -498,7 +474,7 @@ export function AboutClient({
             )}
 
             {/* Direct Contact the Author Card inside About Page */}
-            <div className="rounded-3xl border border-[#C2592B]/25 bg-gradient-to-br from-[#FFF1E6]/80 via-white to-[#FCEEF2]/50 p-7 shadow-sm sm:p-8">
+            <div className="literary-card rounded-3xl p-7 sm:p-8">
               <div className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-[#C2592B] uppercase">
                 <Mail className="h-4 w-4" />
                 <span>

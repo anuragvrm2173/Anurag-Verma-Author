@@ -45,7 +45,7 @@ export function BookCoverCard({
   return (
     <div className="flex flex-col items-center">
       <div className={`book-stage relative ${dimensions}`}>
-        <div className="book-3d relative h-full w-full overflow-hidden rounded-r-md rounded-l-[3px] border border-[#D4C5A5]/30 bg-[#191817] gold-glow">
+        <div className="book-3d relative h-full w-full overflow-hidden rounded-r-md rounded-l-[3px] border border-[#DFD1BE] bg-[#F4ECE0] shadow-[0_18px_40px_-18px_rgba(31,27,24,0.24)]">
           {side === "front" ? (
             <>
               {edition.frontCoverUrl ? (
@@ -57,7 +57,7 @@ export function BookCoverCard({
                   className="object-cover"
                 />
               ) : (
-                <div className="h-full w-full bg-gradient-to-br from-[#292725] to-[#151515]" />
+                <div className="h-full w-full bg-[#24201C]" />
               )}
               <div className="book-spine-shadow pointer-events-none absolute inset-0" />
 
@@ -144,13 +144,13 @@ export function BookCoverCard({
       </div>
 
       {allowFlip && (
-        <div className="mt-4 inline-flex items-center gap-1 rounded-full border border-[#DFD1BE] bg-[#F4ECE0] p-1 text-[11px] shadow-sm">
+        <div className="mt-4 inline-flex items-center gap-1 rounded-full border border-[#DFD1BE] bg-[#FFFDF9] p-1 text-[11px]">
           <button
             type="button"
             onClick={() => setSide("front")}
             className={`rounded-full px-3.5 py-1 transition ${
               side === "front"
-                ? "bg-[#C2592B] font-semibold text-white shadow-sm"
+                ? "bg-[#1F1B18] font-semibold text-[#FFFDF9]"
                 : "text-[#4E463F] hover:text-[#1F1B18]"
             }`}
           >
@@ -161,7 +161,7 @@ export function BookCoverCard({
             onClick={() => setSide("back")}
             className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 transition ${
               side === "back"
-                ? "bg-[#2B4C7E] font-semibold text-white shadow-sm"
+                ? "bg-[#1F1B18] font-semibold text-[#FFFDF9]"
                 : "text-[#4E463F] hover:text-[#1F1B18]"
             }`}
           >

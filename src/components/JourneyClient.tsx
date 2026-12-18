@@ -13,33 +13,6 @@ import {
 import { UI_COPY } from "@/lib/i18n";
 import type { JourneyMilestone } from "@/lib/types";
 
-const STEP_PALETTE = [
-  {
-    pill: "bg-[#FFF1E6] text-[#C2592B]",
-    dot: "border-[#C2592B] bg-[#FFF1E6]",
-    inner: "bg-[#C2592B]",
-    highlight: "border-[#E8D7C3] bg-[#FFF8EE] text-[#C2592B]",
-  },
-  {
-    pill: "bg-[#EEF4FC] text-[#2B4C7E]",
-    dot: "border-[#2B4C7E] bg-[#EEF4FC]",
-    inner: "bg-[#2B4C7E]",
-    highlight: "border-[#D4DFEE] bg-[#EEF4FC] text-[#2B4C7E]",
-  },
-  {
-    pill: "bg-[#EAF6F1] text-[#2E6F5E]",
-    dot: "border-[#2E6F5E] bg-[#EAF6F1]",
-    inner: "bg-[#2E6F5E]",
-    highlight: "border-[#CCE4DB] bg-[#EAF6F1] text-[#2E6F5E]",
-  },
-  {
-    pill: "bg-[#FCEEF2] text-[#9E3B52]",
-    dot: "border-[#9E3B52] bg-[#FCEEF2]",
-    inner: "bg-[#9E3B52]",
-    highlight: "border-[#EDD1DA] bg-[#FCEEF2] text-[#9E3B52]",
-  },
-];
-
 export function JourneyClient({
   milestones: initialMilestones,
 }: {
@@ -114,24 +87,19 @@ export function JourneyClient({
           </p>
         </div>
 
-        <div className="relative mt-12 space-y-8 pl-8 before:absolute before:top-2 before:bottom-2 before:left-[11px] before:w-[2px] before:bg-gradient-to-b before:from-[#C2592B] before:via-[#2B4C7E] before:to-[#2E6F5E] sm:mt-16 sm:space-y-10 sm:pl-12 sm:before:left-[19px]">
-          {milestones.map((item, idx) => {
-            const p = STEP_PALETTE[idx % STEP_PALETTE.length];
+        <div className="relative mt-12 space-y-8 pl-8 before:absolute before:top-2 before:bottom-2 before:left-[11px] before:w-[2px] before:bg-[#DFD1BE] sm:mt-16 sm:space-y-10 sm:pl-12 sm:before:left-[19px]">
+          {milestones.map((item) => {
             return (
               <div
                 key={item.id}
                 className="literary-card relative rounded-2xl p-5 sm:p-9"
               >
-                <span
-                  className={`absolute top-7 -left-[28px] flex h-4 w-4 items-center justify-center rounded-full border-2 sm:top-8 sm:-left-[36px] ${p.dot}`}
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${p.inner}`} />
+                <span className="absolute top-7 -left-[28px] flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#C2592B] bg-[#FFFDF9] sm:top-8 sm:-left-[36px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C2592B]" />
                 </span>
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span
-                    className={`rounded-full px-3.5 py-1 text-xs font-semibold tracking-[0.18em] uppercase ${p.pill}`}
-                  >
+                  <span className="rounded-full bg-[#FFF1E6] px-3.5 py-1 text-xs font-semibold tracking-[0.18em] text-[#C2592B] uppercase">
                     <EditableBilingual
                       value={item.phase}
                       label="Phase"
@@ -214,9 +182,7 @@ export function JourneyClient({
                     }}
                   />
                 </p>
-                <p
-                  className={`mt-4 inline-block rounded-full border px-3.5 py-1 text-[11px] font-semibold tracking-wider ${p.highlight}`}
-                >
+                <p className="mt-4 inline-block rounded-full border border-[#DFD1BE] bg-[#FBF7F0] px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[#2E6F5E]">
                   <EditableBilingual
                     value={item.highlight}
                     label="Milestone Highlight"

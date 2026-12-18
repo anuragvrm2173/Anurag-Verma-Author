@@ -34,10 +34,10 @@ export const UI_COPY = {
   en: {
     nav: {
       home: "Home",
-      about: "About the Author",
-      books: "My Books",
-      stories: "Stories & Writings",
-      journey: "My Journey",
+      about: "About",
+      books: "Books",
+      stories: "Writing",
+      journey: "Journey",
       publisher: "Publisher",
       contact: "Contact",
     },
@@ -198,10 +198,10 @@ export const UI_COPY = {
   hi: {
     nav: {
       home: "मुखपृष्ठ",
-      about: "लेखक परिचय",
-      books: "मेरी पुस्तकें",
-      stories: "कहानियाँ एवं लेख",
-      journey: "मेरी यात्रा",
+      about: "परिचय",
+      books: "पुस्तकें",
+      stories: "लेखन",
+      journey: "यात्रा",
       publisher: "प्रकाशन",
       contact: "संपर्क",
     },

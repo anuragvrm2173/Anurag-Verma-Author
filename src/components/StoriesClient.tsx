@@ -9,35 +9,12 @@ import { StoryInlineEditorButton } from "./inline/StoryInlineModal";
 import { STORY_CATEGORIES, UI_COPY } from "@/lib/i18n";
 import type { Story, StoryCategory } from "@/lib/types";
 
-const CATEGORY_COLORS: Record<
-  StoryCategory,
-  { badge: string; bar: string; pillActive: string }
-> = {
-  short_stories: {
-    badge: "bg-[#EEF4FC] text-[#2B4C7E]",
-    bar: "from-[#2B4C7E] to-[#4E7BC2]",
-    pillActive: "border-[#2B4C7E] bg-[#2B4C7E] text-white",
-  },
-  emotional_writings: {
-    badge: "bg-[#FCEEF2] text-[#9E3B52]",
-    bar: "from-[#9E3B52] to-[#C85C75]",
-    pillActive: "border-[#9E3B52] bg-[#9E3B52] text-white",
-  },
-  life_relationships: {
-    badge: "bg-[#FFF1E6] text-[#C2592B]",
-    bar: "from-[#C2592B] to-[#E08A48]",
-    pillActive: "border-[#C2592B] bg-[#C2592B] text-white",
-  },
-  poetry_shayari: {
-    badge: "bg-[#F5EEFA] text-[#7A3E8F]",
-    bar: "from-[#7A3E8F] to-[#A65EBF]",
-    pillActive: "border-[#7A3E8F] bg-[#7A3E8F] text-white",
-  },
-  reflections: {
-    badge: "bg-[#EAF6F1] text-[#2E6F5E]",
-    bar: "from-[#2E6F5E] to-[#4A9A84]",
-    pillActive: "border-[#2E6F5E] bg-[#2E6F5E] text-white",
-  },
+const CATEGORY_TEXT: Record<StoryCategory, string> = {
+  short_stories: "text-[#2B4C7E]",
+  emotional_writings: "text-[#9E3B52]",
+  life_relationships: "text-[#C2592B]",
+  poetry_shayari: "text-[#7A3E8F]",
+  reflections: "text-[#2E6F5E]",
 };
 
 export function StoriesClient({
@@ -162,14 +139,13 @@ export function StoriesClient({
               onClick={() => setCategory("all")}
               className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider whitespace-nowrap uppercase transition ${
                 category === "all"
-                  ? "border-[#C2592B] bg-[#C2592B] text-white"
-                  : "border-[#DFD1BE] bg-white text-[#4E463F] hover:border-[#C2592B]"
+                  ? "border-[#1F1B18] bg-[#1F1B18] text-[#FFFDF9]"
+                  : "border-[#DFD1BE] bg-[#FFFDF9] text-[#4E463F] hover:border-[#C2592B] hover:text-[#C2592B]"
               }`}
             >
               {t.allCategories}
             </button>
             {categories.map((cat) => {
-              const col = CATEGORY_COLORS[cat];
               return (
                 <button
                   key={cat}
@@ -177,8 +153,8 @@ export function StoriesClient({
                   onClick={() => setCategory(cat)}
                   className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wider whitespace-nowrap uppercase transition ${
                     category === cat
-                      ? col.pillActive
-                      : "border-[#DFD1BE] bg-white text-[#4E463F] hover:border-[#C2592B]"
+                      ? "border-[#1F1B18] bg-[#1F1B18] text-[#FFFDF9]"
+                      : "border-[#DFD1BE] bg-[#FFFDF9] text-[#4E463F] hover:border-[#C2592B] hover:text-[#C2592B]"
                   }`}
                 >
                   {STORY_CATEGORIES[cat][locale]}
@@ -195,24 +171,21 @@ export function StoriesClient({
         ) : (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((story) => {
-              const col =
-                CATEGORY_COLORS[story.category] ?? CATEGORY_COLORS.short_stories;
+              const catColor =
+                CATEGORY_TEXT[story.category] ?? "text-[#2B4C7E]";
               return (
                 <Link
                   key={story.id}
                   href={`/stories/${story.slug}`}
-                  className="literary-card group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-7 hover:-translate-y-1"
+                  className="literary-card group flex h-full flex-col justify-between rounded-2xl p-7"
                 >
-                  <div
-                    className={`absolute top-0 right-0 left-0 h-1 bg-gradient-to-r ${col.bar}`}
-                  />
                   <div>
                     <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] uppercase">
-                      <span className={`rounded-full px-3 py-0.5 ${col.badge}`}>
+                      <span className={catColor}>
                         {STORY_CATEGORIES[story.category]?.[locale] ??
                           story.category}
                       </span>
-                      <span className="rounded-full border border-[#DFD1BE] bg-[#FBF7F0] px-2.5 py-0.5 text-[10px] text-[#5C534A]">
+                      <span className="text-[#7A6F64]">
                         {story.language === "hi" ? "हिंदी" : "English"}
                       </span>
                     </div>

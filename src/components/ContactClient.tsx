@@ -291,7 +291,7 @@ export function ContactClient({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="space-y-6 rounded-3xl border border-[#DFD1BE] bg-gradient-to-br from-[#FFF6EB] via-white to-[#EEF4FC]/60 p-7 shadow-sm sm:p-9">
+            <div className="literary-card space-y-6 rounded-3xl p-7 sm:p-9">
               <h2 className="font-literary text-2xl font-semibold text-[#1F1B18]">
                 {t.directChannels}
               </h2>
