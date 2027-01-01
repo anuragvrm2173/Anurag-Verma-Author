@@ -17,6 +17,7 @@ import {
 import { useLocale } from "./LocaleProvider";
 import { useAdminEdit } from "./AdminEditProvider";
 import { BookCoverCard } from "./BookCoverCard";
+import { BehindThePagesSection } from "./BehindThePagesSection";
 import { SmartImage } from "./SmartImage";
 import { NewsletterForm } from "./NewsletterForm";
 import {
@@ -705,6 +706,19 @@ export function HomeClient({
                               </span>
                               <ArrowRight className="h-3.5 w-3.5" />
                             </Link>
+                            {book.slug === "the-missing-chapters" && (
+                              <Link
+                                href="/behind-the-pages"
+                                className="inline-flex items-center gap-1 rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] px-3 py-1 text-[11px] font-semibold text-[#2B4C7E] transition hover:bg-[#2B4C7E] hover:text-white"
+                              >
+                                <span>
+                                  {locale === "hi"
+                                    ? "पन्नों के पीछे देखें"
+                                    : "Behind the Pages"}
+                                </span>
+                                <ArrowRight className="h-3 w-3" />
+                              </Link>
+                            )}
                             <BookInlineEditorButton
                               book={book}
                               onSaved={(saved) =>
@@ -720,6 +734,14 @@ export function HomeClient({
                       </div>
                     );
                   })}
+                </div>
+
+                {/* Compact Behind the Pages & Letters Between the Pages Spotlight */}
+                <div className="mt-10">
+                  <BehindThePagesSection
+                    settings={activeSettings}
+                    compact
+                  />
                 </div>
               </div>
             )}

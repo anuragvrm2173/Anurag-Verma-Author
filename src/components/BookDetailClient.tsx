@@ -20,6 +20,7 @@ import { AudioReadingPlayer } from "./AudioReadingPlayer";
 import { QuoteCardButton } from "./QuoteCardModal";
 import { EditableBilingual, EditableText } from "./inline/EditableText";
 import { BookInlineEditorButton } from "./inline/BookInlineModal";
+import { BehindThePagesSection } from "./BehindThePagesSection";
 import { SmartImage } from "./SmartImage";
 import { useDialogA11y } from "@/lib/useDialogA11y";
 import { pickText, UI_COPY } from "@/lib/i18n";
@@ -433,6 +434,10 @@ export function BookDetailClient({
             )}
           </div>
         </div>
+
+        {book.slug === "the-missing-chapters" && (
+          <BehindThePagesSection settings={activeSettings} />
+        )}
       </div>
 
       {excerptOpen && (

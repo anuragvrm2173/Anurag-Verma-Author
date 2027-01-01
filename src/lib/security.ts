@@ -257,6 +257,36 @@ export const mediaAppearanceSchema = z.object({
   url: optionalSafeUrlString,
 });
 
+export const bookDevelopmentStageSchema = z.object({
+  id: z.string().trim().min(1).max(120),
+  stage: bilingualTextSchema,
+  detail: bilingualTextSchema,
+  status: z.enum(["completed", "in_progress", "upcoming"]),
+  sortOrder: z.number().int().min(0).max(999),
+});
+
+export const behindPagesUpdateSchema = z.object({
+  id: z.string().trim().min(1).max(120),
+  category: z.enum([
+    "announcement",
+    "writing_progress",
+    "about_book",
+    "author_note",
+    "sneak_peek",
+    "behind_the_pages",
+    "chapter_revisited",
+    "manuscript_words",
+    "story_behind_story",
+    "cover_reveal",
+    "publishing_diary",
+  ]),
+  date: z.string().trim().max(80),
+  title: bilingualTextSchema,
+  body: bilingualTextSchema,
+  excerptQuote: bilingualTextSchema.optional(),
+  pinned: z.boolean().optional(),
+});
+
 export const siteSettingsSchema = z.object({
   authorName: bilingualTextSchema,
   authorTitle: bilingualTextSchema,
@@ -299,6 +329,8 @@ export const siteSettingsSchema = z.object({
   seoDescription: z.string().trim().min(1).max(500),
   copyrightNotice: bilingualTextSchema,
   mediaAppearances: z.array(mediaAppearanceSchema).optional(),
+  missingChaptersStages: z.array(bookDevelopmentStageSchema).optional(),
+  lettersBetweenPages: z.array(behindPagesUpdateSchema).optional(),
   copyOverrides: z.record(z.string(), bilingualTextSchema).optional(),
 }) satisfies z.ZodType<SiteSettings>;
 

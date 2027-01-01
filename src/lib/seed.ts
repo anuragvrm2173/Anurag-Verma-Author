@@ -247,6 +247,146 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
       url: "/contact?type=publisher_media",
     },
   ],
+  missingChaptersStages: [
+    {
+      id: "mc-stage-1",
+      stage: { en: "Writing", hi: "लेखन" },
+      detail: {
+        en: "Chapter drafting — 22 chapters drafted",
+        hi: "अध्याय लेखन — 22 अध्याय ड्राफ्ट पूर्ण",
+      },
+      status: "completed",
+      sortOrder: 1,
+    },
+    {
+      id: "mc-stage-2",
+      stage: { en: "Final Editing", hi: "अंतिम संपादन" },
+      detail: {
+        en: "Chapter revision, language polishing & proofreading (in progress)",
+        hi: "अध्याय पुनरीक्षण, भाषा निखार एवं प्रूफ़रीडिंग (प्रगति पर)",
+      },
+      status: "in_progress",
+      sortOrder: 2,
+    },
+    {
+      id: "mc-stage-3",
+      stage: { en: "Interior Formatting", hi: "आंतरिक लेआउट" },
+      detail: {
+        en: "6×9 book typography & interior layout preparation",
+        hi: "6×9 मुद्रण टाइपोग्राफी एवं आंतरिक सज्जा",
+      },
+      status: "upcoming",
+      sortOrder: 3,
+    },
+    {
+      id: "mc-stage-4",
+      stage: { en: "Cover Finalization", hi: "आवरण अंतिम रूप" },
+      detail: {
+        en: "Print-ready front, spine & back cover refinement",
+        hi: "प्रिंट के लिए मुखपृष्ठ एवं पृष्ठ आवरण का अंतिम रूप",
+      },
+      status: "upcoming",
+      sortOrder: 4,
+    },
+    {
+      id: "mc-stage-5",
+      stage: { en: "Publishing", hi: "प्रकाशन" },
+      detail: {
+        en: "ISBN allocation, printing & official launch announcement",
+        hi: "ISBN आवंटन, मुद्रण एवं विमोचन तिथि घोषणा",
+      },
+      status: "upcoming",
+      sortOrder: 5,
+    },
+  ],
+  lettersBetweenPages: [
+    {
+      id: "bp-update-01",
+      category: "announcement",
+      date: "Update 01",
+      pinned: true,
+      title: {
+        en: "A New Story Is Taking Shape…",
+        hi: "एक नई कहानी आकार ले रही है…",
+      },
+      body: {
+        en: "Every story has two sides. Some stories tell us what happened, while others reveal everything that remained unspoken.\n\nAfter The Last Goodbye I Never Got, I began working on another book — not to rewrite the past, but to explore the chapters that existed beyond that goodbye.\n\nThis book takes readers through childhood, family, friendships, dreams, responsibilities, love, mistakes and the experiences that slowly shape a person.\n\nSome pages carry happiness. Some carry regrets. And some hold memories that time could never completely erase.\n\nThe manuscript is taking shape. A new journey is coming soon.",
+        hi: "हर कहानी के दो पहलू होते हैं। कुछ कहानियाँ बताती हैं कि क्या हुआ, और कुछ वे सब अनकहे हिस्से सामने लाती हैं जो शब्दों से बाहर रह गए थे।\n\nThe Last Goodbye I Never Got के बाद मैंने एक नई किताब पर काम शुरू किया — अतीत को दोबारा लिखने के लिए नहीं, बल्कि उन अध्यायों को जगह देने के लिए जो उस अलविदा के पार मौजूद थे।\n\nयह किताब पाठकों को बचपन, परिवार, दोस्ती, सपनों, ज़िम्मेदारियों, प्रेम, गलतियों और उन अनुभवों से होकर ले जाती है जो धीरे-धीरे एक इंसान को गढ़ते हैं।\n\nकुछ पन्नों में खुशियाँ हैं, कुछ में पछतावे, और कुछ में वे यादें जिन्हें समय कभी पूरी तरह मिटा नहीं सका।\n\nपांडुलिपि आकार ले रही है। एक नया सफ़र जल्द आ रहा है।",
+      },
+      excerptQuote: {
+        en: "The manuscript is taking shape. A new journey is coming soon.",
+        hi: "पांडुलिपि आकार ले रही है। एक नया सफ़र जल्द आ रहा है।",
+      },
+    },
+    {
+      id: "bp-update-02",
+      category: "writing_progress",
+      date: "Update 02",
+      title: {
+        en: "Writing Update: The Manuscript Is Taking Shape",
+        hi: "लेखन अपडेट: पांडुलिपि अपने अगले चरण में",
+      },
+      body: {
+        en: "A book is not written in a single moment. It takes memories, patience, revisions and countless decisions to turn scattered thoughts into a complete story.\n\nThe manuscript of The Missing Chapters has moved through its chapter-writing stage and is now progressing towards refinement and final preparation.\n\nThe focus is on preserving the authenticity of every memory while making the storytelling more meaningful, mature and emotionally connected.\n\nEvery chapter is being revisited to ensure that the story remains honest to the experiences behind it.",
+        hi: "कोई किताब एक पल में नहीं लिखी जाती। बिखरे हुए विचारों को एक पूरी कहानी का रूप देने में यादें, धैर्य, बार-बार किए गए सुधार और अनगिनत निर्णय लगते हैं।\n\nThe Missing Chapters की पांडुलिपि अपने अध्याय-लेखन चरण से आगे बढ़कर अब निखार और अंतिम तैयारी की दिशा में बढ़ रही है।\n\nमेरा पूरा ध्यान हर याद की सच्चाई को सुरक्षित रखते हुए कहानी को अधिक संवेदनशील, परिपक्व और भावनात्मक रूप से गहरा बनाने पर है।\n\nहर अध्याय को दोबारा देखा जा रहा है ताकि कहानी अपने पीछे के अनुभवों के प्रति पूरी तरह ईमानदार रहे।",
+      },
+      excerptQuote: {
+        en: "One chapter at a time. One memory at a time.",
+        hi: "एक समय में एक अध्याय। एक समय में एक स्मृति।",
+      },
+    },
+    {
+      id: "bp-update-03",
+      category: "about_book",
+      date: "Update 03",
+      title: {
+        en: "What Is The Missing Chapters About?",
+        hi: "The Missing Chapters किस बारे में है?",
+      },
+      body: {
+        en: "The Last Goodbye I Never Got was a story of love, separation and incomplete emotions. But there was a life beyond that story.\n\nThe Missing Chapters explores that life. It takes readers through the memories of a childhood home, family bonds, friendships, education, dreams, responsibilities, relationships and the mistakes that eventually lead to self-understanding.\n\nIt is not just a continuation of an earlier story. It is an attempt to uncover the experiences that shaped the person behind it.\n\nBecause sometimes, to understand one goodbye, we must first understand the entire journey that came before it.",
+        hi: "The Last Goodbye I Never Got प्रेम, बिछोह और अधूरी भावनाओं की कहानी थी। लेकिन उस कहानी के पार भी एक पूरा जीवन था।\n\nThe Missing Chapters उसी जीवन को सामने लाती है। यह पाठकों को बचपन के घर, पारिवारिक रिश्तों, दोस्ती, पढ़ाई, सपनों, ज़िम्मेदारियों, संबंधों और उन गलतियों से होकर ले जाती है जो अंततः आत्मबोध तक पहुँचाती हैं।\n\nयह केवल पिछली कहानी का विस्तार नहीं है, बल्कि उन अनुभवों को समझने की कोशिश है जिन्होंने उसके पीछे के इंसान को गढ़ा।\n\nक्योंकि कभी-कभी किसी एक अलविदा को समझने के लिए उससे पहले के पूरे सफ़र को समझना ज़रूरी होता है।",
+      },
+      excerptQuote: {
+        en: "Sometimes, to understand one goodbye, we must first understand the entire journey that came before it.",
+        hi: "कभी-कभी किसी एक अलविदा को समझने के लिए उससे पहले के पूरे सफ़र को समझना ज़रूरी होता है।",
+      },
+    },
+    {
+      id: "bp-update-04",
+      category: "author_note",
+      date: "Update 04",
+      title: {
+        en: "A Note from the Author",
+        hi: "लेखक की ओर से एक नोट",
+      },
+      body: {
+        en: "Writing this book has been a journey of looking back without losing sight of the present.\n\nSome memories were easy to revisit. Others required patience, honesty and the courage to accept things as they were.\n\nI didn't want to create a perfect version of my past. I wanted to write an honest one. There are people who made life beautiful, people who taught difficult lessons, and moments that changed the way I understand relationships and myself.\n\nThis book is my attempt to give those experiences a place. Not every memory needs to be forgotten. Some simply need to be understood.",
+        hi: "इस किताब को लिखना वर्तमान को खोए बिना अतीत की ओर मुड़कर देखने की एक यात्रा रही है।\n\nकुछ यादों के पास लौटना आसान था, लेकिन कुछ के लिए धैर्य, ईमानदारी और चीज़ों को वैसा ही स्वीकार करने के साहस की ज़रूरत पड़ी जैसी वे वास्तव में थीं।\n\nमैं अपने अतीत का कोई आदर्श रूप नहीं गढ़ना चाहता था — मैं उसका एक ईमानदार रूप लिखना चाहता था। इस सफ़र में वे लोग हैं जिन्होंने जीवन को सुंदर बनाया, वे भी जिन्होंने कठिन सबक सिखाए, और वे पल भी जिन्होंने रिश्तों और स्वयं को देखने का मेरा नजरिया बदल दिया।\n\nहर याद को भुलाना ज़रूरी नहीं होता। कुछ को केवल समझे जाने की ज़रूरत होती है।",
+      },
+      excerptQuote: {
+        en: "Not every memory needs to be forgotten. Some simply need to be understood.",
+        hi: "हर याद को भुलाना ज़रूरी नहीं होता। कुछ को केवल समझे जाने की ज़रूरत होती है।",
+      },
+    },
+    {
+      id: "bp-update-05",
+      category: "sneak_peek",
+      date: "Update 05",
+      title: {
+        en: "A Few Words Before the Book — First Sneak Peek",
+        hi: "किताब से पहले कुछ शब्द — पहली झलक",
+      },
+      body: {
+        en: "“Every story does not end where the final page comes to a close. Some thoughts continue walking in the mind long after. Some memories remain outside the bound book. And some experiences take years before a person can finally understand them.\n\nPerhaps that is why some stories do not need to be rewritten… only their missing pages need to be given a place.”",
+        hi: "“हर कहानी का अंत उस जगह नहीं होता, जहाँ आख़िरी पन्ना खत्म होता है।\n\nकुछ बातें उसके बाद भी मन में चलती रहती हैं। कुछ यादें किताब से बाहर रह जाती हैं। और कुछ अनुभव ऐसे होते हैं, जिन्हें समझने में इंसान को सालों लग जाते हैं।\n\nशायद इसी वजह से कुछ कहानियों को दोबारा लिखना नहीं पड़ता… बस उनके छूटे हुए पन्नों को जगह देनी पड़ती है।”",
+      },
+      excerptQuote: {
+        en: "Some stories do not need to be rewritten… only their missing pages need to be given a place.",
+        hi: "शायद कुछ कहानियों को दोबारा लिखना नहीं पड़ता… बस उनके छूटे हुए पन्नों को जगह देनी पड़ती है।",
+      },
+    },
+  ],
   copyOverrides: {},
 };
 

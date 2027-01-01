@@ -117,6 +117,37 @@ export interface MediaAppearance {
   url: string;
 }
 
+export interface BookDevelopmentStage {
+  id: string;
+  stage: BilingualText;
+  detail: BilingualText;
+  status: "completed" | "in_progress" | "upcoming";
+  sortOrder: number;
+}
+
+export type BehindPagesCategory =
+  | "announcement"
+  | "writing_progress"
+  | "about_book"
+  | "author_note"
+  | "sneak_peek"
+  | "behind_the_pages"
+  | "chapter_revisited"
+  | "manuscript_words"
+  | "story_behind_story"
+  | "cover_reveal"
+  | "publishing_diary";
+
+export interface BehindPagesUpdate {
+  id: string;
+  category: BehindPagesCategory;
+  date: string;
+  title: BilingualText;
+  body: BilingualText;
+  excerptQuote?: BilingualText;
+  pinned?: boolean;
+}
+
 export interface SiteSettings {
   authorName: BilingualText;
   authorTitle: BilingualText;
@@ -146,6 +177,8 @@ export interface SiteSettings {
   seoDescription: string;
   copyrightNotice: BilingualText;
   mediaAppearances?: MediaAppearance[];
+  missingChaptersStages?: BookDevelopmentStage[];
+  lettersBetweenPages?: BehindPagesUpdate[];
   copyOverrides?: Record<string, BilingualText>;
 }
 

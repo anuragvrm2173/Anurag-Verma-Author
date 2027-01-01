@@ -44,6 +44,8 @@ async function run() {
     "/about",
     "/books",
     "/books/the-last-goodbye-i-never-got",
+    "/books/the-missing-chapters",
+    "/behind-the-pages",
     "/stories",
     "/stories/why-i-wrote-the-last-goodbye",
     "/journey",
@@ -160,11 +162,23 @@ async function run() {
       failures.push("Escape key did not dismiss Quote Card modal");
     }
 
-    // 6. Media section & Author Album modal on /about
+    // 6. Media section on /about + Behind the Pages & Letters Between the Pages
     await page.goto(`${BASE_URL}/about`, { waitUntil: "networkidle" });
     const mediaHeading = await page.getByText(/Publications, Talks & Press Desk/i).isVisible();
     if (!mediaHeading) {
       failures.push("Media & Press Desk section not visible on /about");
+    }
+
+    await page.goto(`${BASE_URL}/behind-the-pages`, { waitUntil: "networkidle" });
+    const lettersVisible = await page.getByRole("heading", { name: /Letters Between the Pages/i }).isVisible();
+    if (!lettersVisible) {
+      failures.push("Letters Between the Pages heading not visible on /behind-the-pages");
+    }
+
+    await page.goto(`${BASE_URL}/books/the-missing-chapters`, { waitUntil: "networkidle" });
+    const trackerVisible = await page.getByText(/1 of 5 Stages Completed/i).isVisible();
+    if (!trackerVisible) {
+      failures.push("Development tracker stage summary not visible on /books/the-missing-chapters");
     }
 
     // 7. Tablet (768x1024) & Mobile (375x812) responsive check across core pages
@@ -173,7 +187,7 @@ async function run() {
       { label: "Mobile (375px)", width: 375, height: 812 },
     ]) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      for (const route of ["/", "/about", "/books", "/stories", "/journey", "/contact", "/terms"]) {
+      for (const route of ["/", "/about", "/books", "/behind-the-pages", "/stories", "/journey", "/contact", "/terms"]) {
         await page.goto(`${BASE_URL}${route}`, { waitUntil: "networkidle" });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > document.documentElement.clientWidth

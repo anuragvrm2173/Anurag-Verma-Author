@@ -26,7 +26,10 @@ import { useAdminEdit } from "./AdminEditProvider";
 import { SmartImage } from "./SmartImage";
 import { uploadMediaFile } from "@/lib/clientUpload";
 import type {
+  BehindPagesCategory,
+  BehindPagesUpdate,
   Book,
+  BookDevelopmentStage,
   Enquiry,
   JourneyMilestone,
   MediaAppearance,
@@ -597,6 +600,69 @@ export function AdminDashboardClient({
     setSettings({
       ...settings,
       mediaAppearances: existing.filter((m) => m.id !== id),
+    });
+  }
+
+  function handleAddMissingStage() {
+    const existing = settings.missingChaptersStages ?? [];
+    const nextStage: BookDevelopmentStage = {
+      id: `mc-stage-${Date.now().toString().slice(-5)}`,
+      stage: { en: "New Stage", hi: "नया चरण" },
+      detail: { en: "Stage details...", hi: "चरण का विवरण..." },
+      status: "upcoming",
+      sortOrder: existing.length + 1,
+    };
+    setSettings({
+      ...settings,
+      missingChaptersStages: [...existing, nextStage],
+    });
+  }
+
+  function handleDeleteMissingStage(id: string) {
+    const existing = settings.missingChaptersStages ?? [];
+    setSettings({
+      ...settings,
+      missingChaptersStages: existing.filter((s) => s.id !== id),
+    });
+  }
+
+  function handleAddBehindPagesUpdate(category: BehindPagesCategory = "behind_the_pages") {
+    const existing = settings.lettersBetweenPages ?? [];
+    const presets: Record<BehindPagesCategory, { en: string; hi: string }> = {
+      announcement: { en: "Book Announcement", hi: "पुस्तक घोषणा" },
+      writing_progress: { en: "Writing Progress", hi: "लेखन प्रगति" },
+      about_book: { en: "About the Book", hi: "पुस्तक परिचय" },
+      author_note: { en: "A Note from the Author", hi: "लेखक की ओर से नोट" },
+      sneak_peek: { en: "Words from the Manuscript", hi: "पांडुलिपि की पहली झलक" },
+      behind_the_pages: { en: "Behind the Pages", hi: "पन्नों के पीछे" },
+      chapter_revisited: { en: "A Chapter Revisited", hi: "अध्याय पुनरीक्षण" },
+      manuscript_words: { en: "Words from the Manuscript", hi: "पांडुलिपि के चुनिंदा शब्द" },
+      story_behind_story: { en: "The Story Behind the Story", hi: "कहानी के पीछे की कहानी" },
+      cover_reveal: { en: "Cover Reveal", hi: "आवरण की पहली झलक" },
+      publishing_diary: { en: "Publishing Diary", hi: "प्रकाशन डायरी" },
+    };
+    const nextItem: BehindPagesUpdate = {
+      id: `bp-${Date.now().toString().slice(-6)}`,
+      category,
+      date: new Date().toISOString().slice(0, 10),
+      title: presets[category] || { en: "Behind the Pages", hi: "पन्नों के पीछे" },
+      body: {
+        en: "Share what you worked on today, why a chapter was revised, or a reflection from the manuscript...",
+        hi: "आज पांडुलिपि के किस हिस्से पर काम हुआ, या इस अध्याय के पीछे क्या भावना है...",
+      },
+      excerptQuote: { en: "", hi: "" },
+    };
+    setSettings({
+      ...settings,
+      lettersBetweenPages: [nextItem, ...existing],
+    });
+  }
+
+  function handleDeleteBehindPagesUpdate(id: string) {
+    const existing = settings.lettersBetweenPages ?? [];
+    setSettings({
+      ...settings,
+      lettersBetweenPages: existing.filter((u) => u.id !== id),
     });
   }
 
@@ -2155,6 +2221,238 @@ export function AdminDashboardClient({
                           const copy = [...(settings.mediaAppearances ?? [])];
                           copy[mIdx] = { ...item, url: e.target.value };
                           setSettings({ ...settings, mediaAppearances: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* The Missing Chapters — Progress Tracker & Letters Between the Pages */}
+              <div className="border-t border-[#E5DACB] pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-literary text-xl font-semibold text-[#C2592B]">
+                      The Missing Chapters — Book Development Tracker
+                    </h3>
+                    <p className="text-xs text-[#7A6F64]">
+                      Update stages only when completed, then click Save All Settings.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleAddMissingStage}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C2592B]/30 bg-[#FFF1E6] px-4 py-1.5 text-[11px] font-semibold text-[#C2592B] uppercase transition hover:bg-[#C2592B] hover:text-white"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Stage</span>
+                  </button>
+                </div>
+
+                <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {(settings.missingChaptersStages ?? []).map((st, sIdx) => (
+                    <div
+                      key={st.id}
+                      className="space-y-2 rounded-2xl border border-[#E5DACB] bg-[#FBF7F0] p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <select
+                          value={st.status}
+                          onChange={(e) => {
+                            const copy = [...(settings.missingChaptersStages ?? [])];
+                            copy[sIdx] = {
+                              ...st,
+                              status: e.target.value as BookDevelopmentStage["status"],
+                            };
+                            setSettings({ ...settings, missingChaptersStages: copy });
+                          }}
+                          className="rounded-lg border border-[#DFD1BE] bg-white px-2.5 py-1 text-xs font-medium text-[#1F1B18]"
+                        >
+                          <option value="completed">Completed</option>
+                          <option value="in_progress">In Progress</option>
+                          <option value="upcoming">Upcoming</option>
+                        </select>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteMissingStage(st.id)}
+                          aria-label="Remove stage"
+                          className="rounded-full p-1 text-[#9E3B52] hover:bg-[#FCEEF2]"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={st.stage.en}
+                        placeholder="Stage (EN)"
+                        onChange={(e) => {
+                          const copy = [...(settings.missingChaptersStages ?? [])];
+                          copy[sIdx] = { ...st, stage: { ...st.stage, en: e.target.value } };
+                          setSettings({ ...settings, missingChaptersStages: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
+                      />
+                      <input
+                        type="text"
+                        value={st.stage.hi}
+                        placeholder="Stage (HI)"
+                        onChange={(e) => {
+                          const copy = [...(settings.missingChaptersStages ?? [])];
+                          copy[sIdx] = { ...st, stage: { ...st.stage, hi: e.target.value } };
+                          setSettings({ ...settings, missingChaptersStages: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
+                      />
+                      <input
+                        type="text"
+                        value={st.detail.en}
+                        placeholder="Detail (EN)"
+                        onChange={(e) => {
+                          const copy = [...(settings.missingChaptersStages ?? [])];
+                          copy[sIdx] = { ...st, detail: { ...st.detail, en: e.target.value } };
+                          setSettings({ ...settings, missingChaptersStages: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-t border-[#E5DACB] pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-literary text-xl font-semibold text-[#2B4C7E]">
+                      Letters Between the Pages — Regular Book Updates
+                    </h3>
+                    <p className="text-xs text-[#7A6F64]">
+                      Publish short behind-the-pages notes, revised chapter reflections, or sneak peeks.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleAddBehindPagesUpdate("behind_the_pages")}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#2B4C7E]/30 bg-[#EEF4FC] px-4 py-1.5 text-[11px] font-semibold text-[#2B4C7E] uppercase transition hover:bg-[#2B4C7E] hover:text-white"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>New Update / Note</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  {(settings.lettersBetweenPages ?? []).map((upd, uIdx) => (
+                    <div
+                      key={upd.id}
+                      className="space-y-2.5 rounded-2xl border border-[#E5DACB] bg-[#FBF7F0] p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-2">
+                          <select
+                            value={upd.category}
+                            onChange={(e) => {
+                              const copy = [...(settings.lettersBetweenPages ?? [])];
+                              copy[uIdx] = {
+                                ...upd,
+                                category: e.target.value as BehindPagesCategory,
+                              };
+                              setSettings({ ...settings, lettersBetweenPages: copy });
+                            }}
+                            className="rounded-lg border border-[#DFD1BE] bg-white px-2.5 py-1 text-xs text-[#1F1B18]"
+                          >
+                            <option value="behind_the_pages">Behind the Pages</option>
+                            <option value="chapter_revisited">A Chapter Revisited</option>
+                            <option value="manuscript_words">Words from Manuscript</option>
+                            <option value="story_behind_story">Story Behind Story</option>
+                            <option value="cover_reveal">Cover Reveal</option>
+                            <option value="publishing_diary">Publishing Diary</option>
+                            <option value="announcement">Book Announcement</option>
+                            <option value="writing_progress">Writing Progress</option>
+                            <option value="about_book">About the Book</option>
+                            <option value="author_note">Author Note</option>
+                            <option value="sneak_peek">First Sneak Peek</option>
+                          </select>
+                          <input
+                            type="text"
+                            value={upd.date}
+                            placeholder="Update label / date"
+                            onChange={(e) => {
+                              const copy = [...(settings.lettersBetweenPages ?? [])];
+                              copy[uIdx] = { ...upd, date: e.target.value };
+                              setSettings({ ...settings, lettersBetweenPages: copy });
+                            }}
+                            className="w-28 rounded-lg border border-[#DFD1BE] bg-white px-2.5 py-1 text-xs text-[#1F1B18]"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteBehindPagesUpdate(upd.id)}
+                          aria-label="Remove update"
+                          className="rounded-full p-1 text-[#9E3B52] hover:bg-[#FCEEF2]"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={upd.title.en}
+                        placeholder="Title (EN)"
+                        onChange={(e) => {
+                          const copy = [...(settings.lettersBetweenPages ?? [])];
+                          copy[uIdx] = { ...upd, title: { ...upd.title, en: e.target.value } };
+                          setSettings({ ...settings, lettersBetweenPages: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs font-medium text-[#1F1B18]"
+                      />
+                      <input
+                        type="text"
+                        value={upd.title.hi}
+                        placeholder="Title (HI)"
+                        onChange={(e) => {
+                          const copy = [...(settings.lettersBetweenPages ?? [])];
+                          copy[uIdx] = { ...upd, title: { ...upd.title, hi: e.target.value } };
+                          setSettings({ ...settings, lettersBetweenPages: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
+                      />
+                      <textarea
+                        rows={3}
+                        value={upd.body.en}
+                        placeholder="Update Body (EN)"
+                        onChange={(e) => {
+                          const copy = [...(settings.lettersBetweenPages ?? [])];
+                          copy[uIdx] = { ...upd, body: { ...upd.body, en: e.target.value } };
+                          setSettings({ ...settings, lettersBetweenPages: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
+                      />
+                      <textarea
+                        rows={3}
+                        value={upd.body.hi}
+                        placeholder="Update Body (HI)"
+                        onChange={(e) => {
+                          const copy = [...(settings.lettersBetweenPages ?? [])];
+                          copy[uIdx] = { ...upd, body: { ...upd.body, hi: e.target.value } };
+                          setSettings({ ...settings, lettersBetweenPages: copy });
+                        }}
+                        className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
+                      />
+                      <input
+                        type="text"
+                        value={upd.excerptQuote?.en || ""}
+                        placeholder="Optional Quote Highlight (EN)"
+                        onChange={(e) => {
+                          const copy = [...(settings.lettersBetweenPages ?? [])];
+                          copy[uIdx] = {
+                            ...upd,
+                            excerptQuote: {
+                              en: e.target.value,
+                              hi: upd.excerptQuote?.hi || "",
+                            },
+                          };
+                          setSettings({ ...settings, lettersBetweenPages: copy });
                         }}
                         className="w-full rounded-lg border border-[#DFD1BE] bg-white px-3 py-1.5 text-xs text-[#1F1B18]"
                       />

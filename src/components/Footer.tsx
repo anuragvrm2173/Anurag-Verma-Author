@@ -178,6 +178,14 @@ export function Footer({ books }: { books: Book[] }) {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/behind-the-pages"
+                  className="transition hover:text-[#C2592B]"
+                >
+                  {locale === "hi" ? "पन्नों के पीछे" : "Behind the Pages"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/journey" className="transition hover:text-[#C2592B]">
                   {t.nav.journey}
                 </Link>
